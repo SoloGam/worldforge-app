@@ -39,7 +39,7 @@ final class Contract {
     Contract(Path root) throws Exception {
         schema = (Map<String, Object>) Json.parse(Files.readAllBytes(root.resolve("schema/worldforge-export-v1.schema.json")));
         map = (Map<String, Object>) Json.parse(Files.readAllBytes(root.resolve("schema/field-categories-v1.json")));
-        for (Object d : (List<Object>) map.get("denylist")) deny.add(((String) d).toLowerCase());
+        for (Object d : (List<Object>) map.get("denylist")) deny.add(((String) d).toLowerCase(java.util.Locale.ROOT));
         for (Map.Entry<String, Object> e : ((Map<String, Object>) map.get("eventTypes")).entrySet()) {
             Map<String, Object> t = (Map<String, Object>) e.getValue();
             if (Boolean.TRUE.equals(t.get("defined"))) defined.add(e.getKey());
