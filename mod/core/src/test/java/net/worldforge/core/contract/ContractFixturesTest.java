@@ -471,7 +471,7 @@ class ContractFixturesTest {
         long guardian = parityManifest(root.resolve("schema/parity/guardian-fuzz")).size();
         long order = parityManifest(root.resolve("schema/parity/rejection-order")).size();
         assertEquals(100, guardian, "Guardian parity corpus size");
-        assertEquals(27, order, "rejection-order corpus size");
+        assertEquals(39, order, "rejection-order corpus size");
         assertEquals(guardian + order, javaParity.size(), "parity corpus size");
         // D3: each rejection-order case reports the first reason required by CONTRACT-v1 §12.
         Map<String, String> javaByName = new HashMap<>();

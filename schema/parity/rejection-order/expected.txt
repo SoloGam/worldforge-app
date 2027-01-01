@@ -16,6 +16,7 @@ o15-bad-format-lone-surrogate-loader	reject:lone-surrogate	bad format + lone \uD
 o16-major2-epoch10000-compact	reject:epoch-cap	schemaVersion 2.0.0 + epoch 10000 (Sentinel b)
 o17-bad-format-offset-0.0	reject:schema	bad format + offset 0.0 (Sentinel c)
 o18-lone-surrogate-offset-1.0	reject:lone-surrogate	lone surrogate in loader (first) + event offset 1.0 (after)
+o19-bundle-null	reject:schema	bundle input null
 o20-epoch-1.0-lone-surrogate	reject:lone-surrogate	envelope epoch 1.0 (first) + lone surrogate (after)
 o21-bundle-surrogate-before-fromoffset-1.0	reject:lone-surrogate	bundle: lone surrogate value first, fromOffset 1.0 last
 o22-bundle-surrogate-after-fromoffset-1.0	reject:lone-surrogate	bundle: fromOffset 1.0 first, lone surrogate value last
@@ -25,3 +26,14 @@ o25-bundle-fromoffset-1.0-epoch10000-surrogate	reject:lone-surrogate	bundle: fro
 o26-bundle-epoch10000-surrogate-fromoffset-1.0	reject:lone-surrogate	bundle: epoch 10000, lone surrogate, fromOffset 1.0
 o27-bundle-surrogate-key-before-fromoffset-1.0	reject:lone-surrogate	bundle: lone surrogate key first, fromOffset 1.0 last
 o28-bundle-surrogate-key-after-fromoffset-1.0	reject:lone-surrogate	bundle: fromOffset 1.0 first, lone surrogate key last
+o29-bundle-array	reject:schema	bundle input array: []
+o30-bundle-number	reject:schema	bundle input number: 42
+o31-bundle-string	reject:schema	bundle input string: "text"
+o32-bundle-true	reject:schema	bundle input true: true
+o33-bundle-false	reject:schema	bundle input false: false
+o34-event-null	reject:schema	single-event input null: null
+o35-event-array	reject:schema	single-event input array: []
+o36-event-number	reject:schema	single-event input number: 42
+o37-event-string	reject:schema	single-event input string: "text"
+o38-event-true	reject:schema	single-event input true: true
+o39-event-false	reject:schema	single-event input false: false

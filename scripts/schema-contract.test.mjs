@@ -425,7 +425,7 @@ test("parity corpus: Guardian's 100 fuzz cases are committed under schema/parity
 test("rejection order (D3, ask-u6nwb2): multi-error cases report the first reason required by CONTRACT-v1 §12", () => {
   const got = new Map(parityDir(ORDER).map((l) => l.split("\t")).map(([n, v]) => [n, v]));
   const exp = readFileSync(`${ORDER}/expected.txt`, "utf8").split("\n").filter((l) => l.trim() !== "");
-  assert.equal(exp.length, 27);
+  assert.equal(exp.length, 39);
   assert.equal(got.size, exp.length);
   for (const line of exp) {
     const [n, v] = line.split("\t");

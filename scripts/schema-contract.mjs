@@ -381,6 +381,8 @@ function checkContinuity(events) {
 
 /** N8: epochs are 0..9999 (cap of 10 000 epochs per world, §7). */
 function checkEpochCap(doc, isBundle) {
+  // R2: a non-object has no epoch fields; it is rejected with schema at §12 step 4.
+  if (!isObj(doc)) return;
   const over = (o, k) => isObj(o) && typeof o[k] === "number" && o[k] > 9999;
   const ev = (e) => {
     if (!isObj(e)) return;
@@ -424,6 +426,8 @@ function checkWellFormed(v) {
 }
 
 function checkIntegerLexical(doc, isBundle) {
+  // R2: a non-object has no integer fields; it is rejected with schema at §12 step 4.
+  if (!isObj(doc)) return;
   const bad = (o, k) => isObj(o) && k in o && isNonIntegerLexical(o, k);
   const checkEvent = (e) => {
     if (!isObj(e)) return;

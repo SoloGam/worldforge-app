@@ -1,7 +1,7 @@
 {
   "corpus": "rejection-order",
   "note": "ask-s7e7zk: per-file SHA-256 and expected verdict[:reason] and output digest. Source of truth for this corpus; cases.txt is kept in sync and checked against it.",
-  "count": 27,
+  "count": 39,
   "cases": [
     {
       "name": "o01-bom-lone-surrogate-major2",
@@ -130,6 +130,13 @@
       "output": "-"
     },
     {
+      "name": "o19-bundle-null",
+      "kind": "bundle",
+      "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "verdict": "reject:schema",
+      "output": "-"
+    },
+    {
       "name": "o20-epoch-1.0-lone-surrogate",
       "kind": "bundle",
       "sha256": "e0b14ffc89ea5750fc690e105ed030dbb675bc7df93c5459c9f4e31464297793",
@@ -190,6 +197,83 @@
       "kind": "bundle",
       "sha256": "09f1301e82b58d83d112c51b8f3b66e0857f4574a8357dd86dda6173c526725c",
       "verdict": "reject:lone-surrogate",
+      "output": "-"
+    },
+    {
+      "name": "o29-bundle-array",
+      "kind": "bundle",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "verdict": "reject:schema",
+      "output": "-"
+    },
+    {
+      "name": "o30-bundle-number",
+      "kind": "bundle",
+      "sha256": "73475cb40a568e8da8a045ced110137e159f890ac4da883b6b17dc651b3a8049",
+      "verdict": "reject:schema",
+      "output": "-"
+    },
+    {
+      "name": "o31-bundle-string",
+      "kind": "bundle",
+      "sha256": "1e1d0f251d3a76fa2b1bfc81164078572623403887db02988b504b0492e9f076",
+      "verdict": "reject:schema",
+      "output": "-"
+    },
+    {
+      "name": "o32-bundle-true",
+      "kind": "bundle",
+      "sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "verdict": "reject:schema",
+      "output": "-"
+    },
+    {
+      "name": "o33-bundle-false",
+      "kind": "bundle",
+      "sha256": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+      "verdict": "reject:schema",
+      "output": "-"
+    },
+    {
+      "name": "o34-event-null",
+      "kind": "event",
+      "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "verdict": "reject:schema",
+      "output": "-"
+    },
+    {
+      "name": "o35-event-array",
+      "kind": "event",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "verdict": "reject:schema",
+      "output": "-"
+    },
+    {
+      "name": "o36-event-number",
+      "kind": "event",
+      "sha256": "73475cb40a568e8da8a045ced110137e159f890ac4da883b6b17dc651b3a8049",
+      "verdict": "reject:schema",
+      "output": "-"
+    },
+    {
+      "name": "o37-event-string",
+      "kind": "event",
+      "sha256": "1e1d0f251d3a76fa2b1bfc81164078572623403887db02988b504b0492e9f076",
+      "verdict": "reject:schema",
+      "output": "-"
+    },
+    {
+      "name": "o38-event-true",
+      "kind": "event",
+      "sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "verdict": "reject:schema",
+      "output": "-"
+    },
+    {
+      "name": "o39-event-false",
+      "kind": "event",
+      "sha256": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+      "verdict": "reject:schema",
       "output": "-"
     }
   ]
