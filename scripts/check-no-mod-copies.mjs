@@ -39,6 +39,10 @@ export const ZIP_MAGIC = Buffer.from([0x50, 0x4b, 0x03, 0x04]);
  * The only archive the repo legitimately tracks: the Gradle wrapper jar.
  * It is exempt only if its content hashes to this value, so swapping in a
  * different archive under that name is still caught.
+ *
+ * A Gradle wrapper upgrade replaces gradle-wrapper.jar, so it MUST also update
+ * this pinned SHA-256 (e.g. `sha256sum mod/gradle/wrapper/gradle-wrapper.jar`),
+ * otherwise the guard fails on the new wrapper jar.
  */
 export const ALLOWED_ARCHIVES = new Map([
   [
