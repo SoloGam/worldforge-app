@@ -383,3 +383,13 @@ test("non-ASCII keys are rejected in TS (ask-3cbc73): dotted/dotless i, fullwidt
   // JS and Java agree on the ASCII-only inputs; non-ASCII lowercasing is never relied on.
   assert.equal(normaliseKey("Player-Id"), "playerid");
 });
+
+test("F2 (ask-r6s4pn): JSON numbers accept ASCII digits 0-9 only", () => {
+  const chat = readFileSync(`${FIX}/${byId.V03.file}`, "utf8");
+  for (const bad of ["1\u0660.5", "\u0661.5", "1.\uFF15", "1e\u0662", "-\u0967", "\u0E51"]) {
+    const raw = chat.replace("12.5", bad);
+    assert.notEqual(raw, chat);
+    assert.throws(() => parseStrict(Buffer.from(raw, "utf8")), (e) => e instanceof Reject && e.reason === "bad-json", JSON.stringify(bad));
+  }
+  assert.equal(typeof parseStrict(Buffer.from(chat, "utf8")), "object");
+});

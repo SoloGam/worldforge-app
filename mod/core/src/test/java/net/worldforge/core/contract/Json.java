@@ -68,21 +68,26 @@ final class Json {
             return number();
         }
 
+        /** JSON numbers use ASCII digits 0-9 only (RFC 8259); Character.isDigit would accept Unicode digits. */
+        static boolean asciiDigit(char c) {
+            return c >= '0' && c <= '9';
+        }
+
         Object number() {
             int start = i;
             if (i < s.length() && s.charAt(i) == '-') i++;
-            if (i >= s.length() || !Character.isDigit(s.charAt(i))) throw new Reject("bad-json");
+            if (i >= s.length() || !asciiDigit(s.charAt(i))) throw new Reject("bad-json");
             if (s.charAt(i) == '0') {
                 i++;
             } else {
-                while (i < s.length() && Character.isDigit(s.charAt(i))) i++;
+                while (i < s.length() && asciiDigit(s.charAt(i))) i++;
             }
             boolean fractional = false;
             if (i < s.length() && s.charAt(i) == '.') {
                 fractional = true;
                 i++;
                 int d = i;
-                while (i < s.length() && Character.isDigit(s.charAt(i))) i++;
+                while (i < s.length() && asciiDigit(s.charAt(i))) i++;
                 if (d == i) throw new Reject("bad-json");
             }
             if (i < s.length() && (s.charAt(i) == 'e' || s.charAt(i) == 'E')) {
@@ -90,11 +95,16 @@ final class Json {
                 i++;
                 if (i < s.length() && (s.charAt(i) == '+' || s.charAt(i) == '-')) i++;
                 int d = i;
-                while (i < s.length() && Character.isDigit(s.charAt(i))) i++;
+                while (i < s.length() && asciiDigit(s.charAt(i))) i++;
                 if (d == i) throw new Reject("bad-json");
             }
             String t = s.substring(start, i);
-            double d = Double.parseDouble(t);
+            double d;
+            try {
+                d = Double.parseDouble(t);
+            } catch (NumberFormatException ex) {
+                throw new Reject("bad-json");
+            }
             if (!Double.isFinite(d)) throw new Reject("bad-json");
             if (!fractional) {
                 try {

@@ -475,4 +475,16 @@ class ContractFixturesTest {
         }
         assertEquals("playerid", Contract.normaliseKey("Player-Id"));
     }
+
+    @Test
+    void unicodeDigitsRejectedInNumbers() throws IOException {
+        String chat = Files.readString(fix.resolve((String) byId("V03").get("file")));
+        for (String bad : List.of("1\u0660.5", "\u0661.5", "1.\uFF15", "1e\u0662", "-\u0967", "\u0E51")) {
+            String raw = chat.replace("12.5", bad);
+            assertFalse(raw.equals(chat));
+            Json.Reject r = assertThrows(Json.Reject.class, () -> Json.parse(raw.getBytes(StandardCharsets.UTF_8)), bad);
+            assertEquals("bad-json", r.reason, bad);
+        }
+        Json.parse(chat.getBytes(StandardCharsets.UTF_8));
+    }
 }
