@@ -302,6 +302,8 @@ function checkKnownEvent(c, e) {
   const ids = e.causeIds;
   if (Array.isArray(ids)) {
     if (ids.length > 16) reject("too-many-causes");
+    // S-N2: type-check every element before any ordering comparison ("5" >= 2 would coerce).
+    for (const id of ids) if (!Number.isSafeInteger(id) || id < 0) reject("schema", "causeIds element");
     for (let i = 0; i < ids.length; i++) {
       if (ids[i] >= e.offset) reject("cause-not-earlier");
       if (i > 0 && ids[i] <= ids[i - 1]) reject("cause-order");

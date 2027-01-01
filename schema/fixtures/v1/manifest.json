@@ -1,7 +1,7 @@
 {
   "contract": "CONTRACT-v1",
   "fixtureSet": "v1",
-  "count": 101,
+  "count": 102,
   "fixtures": [
     {
       "id": "V01",
@@ -1415,6 +1415,16 @@
       "rejectReason": "epoch-without-rollback",
       "scope": "contract",
       "note": "S-N1 (ask-vs47gd): envelope epoch 0, WorldStarted ep0, placeholder, WorldStopped ep5"
+    },
+    {
+      "id": "I68",
+      "file": "invalid/cause-id-string.json",
+      "kind": "event",
+      "context": {},
+      "expect": "reject",
+      "rejectReason": "schema",
+      "scope": "contract",
+      "note": "S-N2 (ask-vs47gd): causeIds element is the string \"1\""
     }
   ]
 }
