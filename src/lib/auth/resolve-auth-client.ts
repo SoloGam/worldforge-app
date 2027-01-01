@@ -2,8 +2,9 @@
  * Pick the broker OAuth client for `server.ts` (pure, dependency-free, so it is
  * unit-testable without loading Better Auth / pg / PGLite).
  *
- * - `VITE_AUTH_ENABLED` not "true" (see `isAuthEnabled` in `./flag`: only the
- *   string "true", any case, trimmed) -> auth off, fail closed.
+ * - `VITE_AUTH_ENABLED` is "false" (see `isAuthEnabled` in `./flag`: `String(value)`
+ *   trimmed and lower-cased equals "false") -> auth off. Any other value,
+ *   including unset, leaves sign-in on, subject to the credential rules below.
  * - Both `GROK_AUTH_CLIENT_ID` and `GROK_AUTH_CLIENT_SECRET` set -> per-app client.
  * - Only one of them set -> fail closed. Never mixed with the preview values.
  * - Neither set -> the shared preview client ONLY in the sandbox live preview or

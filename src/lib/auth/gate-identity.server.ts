@@ -5,6 +5,7 @@ import {
   type JWTVerifyGetKey,
 } from "jose";
 import { env, isWorkspacePreview } from "../env.server.ts";
+import { isAuthEnabled } from "./flag.ts";
 
 export const GATE_IDENTITY_HEADER = "x-grok-identity";
 export const GATE_JWKS_PATH = "/__gate/identity-key";
@@ -27,7 +28,7 @@ export type GateJwks = { keys: JWK[] };
 export type JwksFetch = (url: string) => Promise<GateJwks | null>;
 
 export function gateIdentityEnabled(): boolean {
-  return env("VITE_AUTH_ENABLED") !== "false";
+  return isAuthEnabled(process.env.VITE_AUTH_ENABLED);
 }
 
 export function gateTokenAudience(): string {

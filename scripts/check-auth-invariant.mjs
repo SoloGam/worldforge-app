@@ -14,7 +14,7 @@
  *  - **build**: what the wrapper hands `vite build` / `vite preview`.
  *
  * The built bundle is not read: Vite inlines the flag and the minifier folds
- * `"false" !== "false"` away, so the built client JS carries no marker to
+ * `the flag check` away, so the built client JS carries no marker to
  * compare against unless the app is made to emit one.
  *
  * `scripts/browser-smoke.mjs` runs the comparison on every smoke; run it
@@ -24,12 +24,13 @@
  */
 import { APP_ENV_ROUTE } from "./app-env-plugin.mjs";
 import { isMainModule, mergeAppEnv, projectRoot, readAppEnv } from "./with-app-env.mjs";
+import { isAuthEnabled } from "../src/lib/auth/flag.ts";
 
 const DEFAULT_DEV_URL = "http://127.0.0.1:8080";
 
-/** The predicate `src/lib/auth/{client,server}.ts` apply to the flag. */
+/** The shared predicate every reader applies to the flag (`src/lib/auth/flag.ts`). */
 export function authEnabledFromEnvValue(value) {
-  return value !== "false";
+  return isAuthEnabled(value);
 }
 
 /**

@@ -7,9 +7,9 @@ import { isAuthEnabled } from "@/lib/auth/flag";
 // broker redirects back to; it is handed to Better Auth's `/callback/:id`.
 //
 // AGENTS.md: auth routes only when accounts are enabled. Sign-in is off by
-// default (VITE_AUTH_ENABLED=false), so unless the build-time flag is "true"
-// (isAuthEnabled: case-insensitive, trimmed) every method gets 404 and the auth server is never loaded. The
-// comparison is inline so the bundler can drop the dynamic import (and
+// default (VITE_AUTH_ENABLED=false), so when the build-time flag is "false"
+// (isAuthEnabled: String(value) trimmed and lower-cased) every method gets 404 and the auth server is never loaded. The
+// the worldforge:auth-flag-build plugin folds the helper call so the bundler can drop the dynamic import (and
 // everything it pulls in) from an auth-off build.
 //
 // Methods: TanStack Start picks handlers["HEAD"] ?? handlers["GET"] for HEAD,

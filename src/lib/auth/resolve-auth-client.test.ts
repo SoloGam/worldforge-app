@@ -12,7 +12,7 @@ const APP = { GROK_AUTH_CLIENT_ID: "app-client-id", GROK_AUTH_CLIENT_SECRET: "ap
 
 // `vite dev` (sandbox live preview via startup.sh -> `npm run dev`, or local dev).
 const VITE_DEV = { NODE_ENV: "development" };
-// LOW-4: auth is on only when VITE_AUTH_ENABLED is "true" (see ./flag).
+// WF-RB-002f: auth is off only when VITE_AUTH_ENABLED is "false" (see ./flag).
 const AUTH_ON = { VITE_AUTH_ENABLED: "true" };
 const sandbox = { workspacePreview: true };
 const deployed = { workspacePreview: false }; // GROK_PROJECT_ID set by the deployer
@@ -116,8 +116,8 @@ describe("resolveAuthClient", () => {
     }
   });
 
-  it("LOW-4: anything but 'true' (undefined, '1', 'yes', 'false') is off, even with GROK_AUTH_*", () => {
-    for (const flag of [undefined, "", "1", "yes", "false", "FALSE"]) {
+  it("WF-RB-002f: only 'false' (any case, trimmed) is off, even with GROK_AUTH_*", () => {
+    for (const flag of ["false", "FALSE", " False "]) {
       for (const creds of [{}, APP]) {
         const r = resolveAuthClient(
           { ...VITE_DEV, ...creds, ...(flag === undefined ? {} : { VITE_AUTH_ENABLED: flag }) },
@@ -129,8 +129,8 @@ describe("resolveAuthClient", () => {
     }
   });
 
-  it("LOW-4: 'TRUE' and ' true ' count as on", () => {
-    for (const flag of ["TRUE", " true "]) {
+  it("WF-RB-002f: undefined (deleted), '', '1', 'yes', 'TRUE' and ' true ' count as on", () => {
+    for (const flag of [undefined, "", "1", "yes", "TRUE", " true "]) {
       const r = resolveAuthClient({ ...VITE_DEV, VITE_AUTH_ENABLED: flag }, PREVIEW, sandbox);
       assert.ok(r.configured && r.source === "preview", flag);
     }
