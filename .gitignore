@@ -6,3 +6,6 @@ node_modules/
 # Local QA preview runtime files (written by scripts/preview.mjs)
 .grok/preview.log
 .grok/preview.pid
+
+# WorldForge per-world pseudonym key and sync secret (CONTRACT-v1 §8, G4). Never commit.
+config/worldforge-sync-secrets.json
