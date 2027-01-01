@@ -301,7 +301,8 @@ function crossFields(c, type) {
 
 function applyCategories(c, e, kind, enabled) {
   if (kind === "placeholder") return { offset: e.offset };
-  if (kind === "opaque") return { offset: e.offset, epoch: e.epoch, type: e.type };
+  // F1: an opaque record whose (wire) category is disabled becomes an offset-only placeholder.
+  if (kind === "opaque") return enabled[e.category] === false ? { offset: e.offset } : { offset: e.offset, epoch: e.epoch, type: e.type };
   if (!enabled[e.category]) return { offset: e.offset };
   if (isObj(e.payload)) {
     for (const [f, cat] of crossFields(c, e.type)) if (!enabled[cat]) delete e.payload[f];

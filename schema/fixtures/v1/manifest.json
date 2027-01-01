@@ -1,7 +1,7 @@
 {
   "contract": "CONTRACT-v1",
   "fixtureSet": "v1",
-  "count": 87,
+  "count": 88,
   "fixtures": [
     {
       "id": "V01",
@@ -1188,6 +1188,64 @@
       },
       "note": "N5: stored locally as opaque record; forwarded or re-exported form is {offset} only",
       "scope": "contract"
+    },
+    {
+      "id": "V33",
+      "file": "valid/opaque-disabled-category.json",
+      "kind": "bundle",
+      "context": {
+        "receiverCategories": {
+          "core": true,
+          "npc": false,
+          "player_ref": true,
+          "position_exact": true,
+          "chat": true
+        }
+      },
+      "expect": "accept",
+      "expectedOutput": {
+        "format": "worldforge-export",
+        "schemaVersion": "1.2.0",
+        "worldId": "0b6f3c2e-7d7a-4c55-9a51-2f7f1d7c9e10",
+        "epoch": 0,
+        "fromOffset": 0,
+        "categories": {
+          "core": true,
+          "npc": true,
+          "player_ref": true,
+          "position_exact": true,
+          "chat": true
+        },
+        "modVersion": "2.0.0-alpha.1",
+        "loader": "neoforge",
+        "mcVersion": "1.21.1",
+        "exportedAt": 1798822800000,
+        "snapshots": [],
+        "events": [
+          {
+            "offset": 0,
+            "epoch": 0,
+            "type": "WorldStarted",
+            "category": "core",
+            "causeIds": [],
+            "tick": 0,
+            "time": 1798822800000,
+            "payload": {
+              "worldId": "0b6f3c2e-7d7a-4c55-9a51-2f7f1d7c9e10",
+              "modVersion": "2.0.0-alpha.1",
+              "loader": "neoforge",
+              "mcVersion": "1.21.1",
+              "logFormat": 1
+            }
+          },
+          {
+            "offset": 1
+          }
+        ],
+        "knowledge": {}
+      },
+      "scope": "contract",
+      "note": "F1 (ask-r6s4pn): unknown same-major type whose category (npc) is disabled at the receiver is stored as {offset} only"
     },
     {
       "id": "I52",

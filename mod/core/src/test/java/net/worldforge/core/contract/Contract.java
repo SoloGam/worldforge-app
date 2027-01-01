@@ -380,6 +380,12 @@ final class Contract {
             return ph;
         }
         if (kind.equals("opaque")) {
+            // F1: an opaque record whose (wire) category is disabled becomes an offset-only placeholder.
+            if (Boolean.FALSE.equals(enabled.get((String) e.get("category")))) {
+                Map<String, Object> ph = new LinkedHashMap<>();
+                ph.put("offset", e.get("offset"));
+                return ph;
+            }
             Map<String, Object> op = new LinkedHashMap<>();
             op.put("offset", e.get("offset"));
             op.put("epoch", e.get("epoch"));
