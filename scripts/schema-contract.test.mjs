@@ -393,3 +393,11 @@ test("F2 (ask-r6s4pn): JSON numbers accept ASCII digits 0-9 only", () => {
   }
   assert.equal(typeof parseStrict(Buffer.from(chat, "utf8")), "object");
 });
+
+test("F4 (ask-r6s4pn): single-event validation reports accept-stripped when category rules change the event", () => {
+  const e = readFileSync(`${FIX}/${byId.V03.file}`);
+  for (const rc of [{ position_exact: false }, { player_ref: false }, { chat: false }]) {
+    assert.equal(validateEventBytes(c, e, { receiverCategories: rc }).verdict, "accept-stripped", JSON.stringify(rc));
+  }
+  assert.equal(validateEventBytes(c, e, {}).verdict, "accept");
+});

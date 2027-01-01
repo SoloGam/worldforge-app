@@ -459,8 +459,10 @@ export function validateEventBytes(c, bytes, context = {}) {
   } else {
     for (const k of ["offset", "epoch"]) if (!Number.isSafeInteger(e[k]) || e[k] < 0 || e[k] > SAFE_MAX) reject("schema", k);
   }
+  // F4: snapshot before applyCategories, which mutates the event in place (as the bundle path does).
+  const beforeCategories = JSON.stringify(e);
   const output = applyCategories(c, e, kind, enabled);
-  const categoryChanged = kind === "event" && JSON.stringify(output) !== JSON.stringify(e);
+  const categoryChanged = kind === "event" && JSON.stringify(output) !== beforeCategories;
   return { verdict: stripped > 0 || categoryChanged ? "accept-stripped" : "accept", output, stripped };
 }
 
