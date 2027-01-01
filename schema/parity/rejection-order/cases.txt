@@ -12,3 +12,6 @@ o11-event-lone-surrogate-tag-mismatch	event
 o12-event-int-1.0-denylist	event	
 o13-bom-bad-format	bundle	
 o14-epoch10000-denylist	bundle	
+o15-bad-format-lone-surrogate-loader	bundle	
+o16-major2-epoch10000-compact	bundle	
+o17-bad-format-offset-0.0	bundle	

@@ -12,3 +12,6 @@ o11-event-lone-surrogate-tag-mismatch	reject:lone-surrogate	single event: lone s
 o12-event-int-1.0-denylist	reject:schema	single event: integer offset 1.0 + denylisted key
 o13-bom-bad-format	reject:bom	BOM + bad format
 o14-epoch10000-denylist	reject:epoch-cap	epoch 10000 + denylisted key
+o15-bad-format-lone-surrogate-loader	reject:lone-surrogate	bad format + lone \uD800 in loader (Sentinel a)
+o16-major2-epoch10000-compact	reject:epoch-cap	schemaVersion 2.0.0 + epoch 10000 (Sentinel b)
+o17-bad-format-offset-0.0	reject:schema	bad format + offset 0.0 (Sentinel c)
