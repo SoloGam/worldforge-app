@@ -65,6 +65,10 @@ jobs:
       - name: ./gradlew build
         working-directory: mod
         run: ./gradlew build --no-daemon
+      # `build` does not start GameTestServer; run the GameTests explicitly (same check name).
+      - name: ./gradlew runGameTestServer
+        working-directory: mod
+        run: ./gradlew runGameTestServer --no-daemon
       # The jar name carries the mod version from mod/gradle.properties, so find it
       # by glob instead of hardcoding a version. Exactly one mod jar is expected
       # (core/build/libs holds the plain core jar, which is bundled into the mod jar).
