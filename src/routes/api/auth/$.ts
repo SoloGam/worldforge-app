@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { authApiNotFound, authApiOtherMethodResponse } from "@/lib/auth/api-route-gate";
+import { isAuthEnabled } from "@/lib/auth/flag";
 
 // Mounts this app's Better Auth at `/api/auth/*` (see the auth skill wiring).
 // `/api/auth/oauth2/callback/:id` is the path the shared preview client on the
@@ -7,7 +8,7 @@ import { authApiNotFound, authApiOtherMethodResponse } from "@/lib/auth/api-rout
 //
 // AGENTS.md: auth routes only when accounts are enabled. Sign-in is off by
 // default (VITE_AUTH_ENABLED=false), so unless the build-time flag is "true"
-// "true" every method gets 404 and the auth server is never loaded. The
+// (isAuthEnabled: case-insensitive, trimmed) every method gets 404 and the auth server is never loaded. The
 // comparison is inline so the bundler can drop the dynamic import (and
 // everything it pulls in) from an auth-off build.
 //
@@ -22,7 +23,7 @@ import { authApiNotFound, authApiOtherMethodResponse } from "@/lib/auth/api-rout
 //   every OPTIONS request with 204 first (also on "/"). In the built server
 //   output OPTIONS falls through to ANY.
 async function handle({ request }: { request: Request }): Promise<Response> {
-  if (import.meta.env.VITE_AUTH_ENABLED === "true") {
+  if (isAuthEnabled(import.meta.env.VITE_AUTH_ENABLED)) {
     const { handleAuthApiRequest } = await import("@/lib/auth/api-route.server");
     return handleAuthApiRequest(request);
   }
@@ -30,7 +31,7 @@ async function handle({ request }: { request: Request }): Promise<Response> {
 }
 
 function otherMethods(): Response {
-  return authApiOtherMethodResponse(import.meta.env.VITE_AUTH_ENABLED === "true");
+  return authApiOtherMethodResponse(isAuthEnabled(import.meta.env.VITE_AUTH_ENABLED));
 }
 
 export const Route = createFileRoute("/api/auth/$")({

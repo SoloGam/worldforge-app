@@ -32,7 +32,7 @@ test("route wires GET/POST to the handler and HEAD/ANY to the method policy", ()
   assert.match(src, /POST: handle/);
   assert.match(src, /HEAD: otherMethods/);
   assert.match(src, /ANY: otherMethods/);
-  const guard = src.indexOf('if (import.meta.env.VITE_AUTH_ENABLED === "true") {');
+  const guard = src.indexOf('if (isAuthEnabled(import.meta.env.VITE_AUTH_ENABLED)) {');
   const dyn = src.indexOf('await import("@/lib/auth/api-route.server")');
   assert.ok(guard >= 0, "build-time guard missing");
   assert.ok(dyn > guard, "dynamic import must sit inside the guarded branch");

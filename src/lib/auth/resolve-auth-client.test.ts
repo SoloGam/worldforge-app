@@ -12,12 +12,14 @@ const APP = { GROK_AUTH_CLIENT_ID: "app-client-id", GROK_AUTH_CLIENT_SECRET: "ap
 
 // `vite dev` (sandbox live preview via startup.sh -> `npm run dev`, or local dev).
 const VITE_DEV = { NODE_ENV: "development" };
+// LOW-4: auth is on only when VITE_AUTH_ENABLED is "true" (see ./flag).
+const AUTH_ON = { VITE_AUTH_ENABLED: "true" };
 const sandbox = { workspacePreview: true };
 const deployed = { workspacePreview: false }; // GROK_PROJECT_ID set by the deployer
 
 describe("resolveAuthClient", () => {
   it("sandbox live preview (vite dev, no GROK_*) uses the preview client", () => {
-    const r = resolveAuthClient({ ...VITE_DEV }, PREVIEW, sandbox);
+    const r = resolveAuthClient({ ...VITE_DEV, ...AUTH_ON }, PREVIEW, sandbox);
     assert.equal(r.configured, true);
     assert.ok(r.configured && r.source === "preview");
     assert.ok(r.configured && r.clientId === PREVIEW.clientId);
@@ -36,21 +38,21 @@ describe("resolveAuthClient", () => {
   });
 
   it("production with GROK_AUTH_* set uses the env client", () => {
-    const r = resolveAuthClient({ NODE_ENV: "production", ...APP }, PREVIEW, deployed);
+    const r = resolveAuthClient({ NODE_ENV: "production", ...APP, ...AUTH_ON }, PREVIEW, deployed);
     assert.ok(r.configured && r.source === "env");
     assert.ok(r.configured && r.clientId === APP.GROK_AUTH_CLIENT_ID);
     assert.ok(r.configured && r.clientSecret === APP.GROK_AUTH_CLIENT_SECRET);
   });
 
   it("GROK_AUTH_* set also wins in dev", () => {
-    const r = resolveAuthClient({ ...VITE_DEV, ...APP }, PREVIEW, sandbox);
+    const r = resolveAuthClient({ ...VITE_DEV, ...APP, ...AUTH_ON }, PREVIEW, sandbox);
     assert.ok(r.configured && r.source === "env");
   });
 
   it("production with GROK_AUTH_* unset fails closed", () => {
     for (const nodeEnv of ["production", undefined, "", "test", "staging"]) {
       for (const opts of [sandbox, deployed]) {
-        const r = resolveAuthClient({ NODE_ENV: nodeEnv }, PREVIEW, opts);
+        const r = resolveAuthClient({ NODE_ENV: nodeEnv, ...AUTH_ON }, PREVIEW, opts);
         assert.equal(r.configured, false, `NODE_ENV=${nodeEnv} ${JSON.stringify(opts)}`);
         assert.ok(!r.configured && r.reason === "missing-env");
       }
@@ -58,7 +60,7 @@ describe("resolveAuthClient", () => {
   });
 
   it("dev mode with the deployer marker (GROK_PROJECT_ID) fails closed", () => {
-    const r = resolveAuthClient({ ...VITE_DEV }, PREVIEW, deployed);
+    const r = resolveAuthClient({ ...VITE_DEV, ...AUTH_ON }, PREVIEW, deployed);
     assert.ok(!r.configured && r.reason === "missing-env");
   });
 
@@ -73,7 +75,7 @@ describe("resolveAuthClient", () => {
         [VITE_DEV, sandbox],
         [{ NODE_ENV: "production" }, deployed],
       ] as const) {
-        const r = resolveAuthClient({ ...base, ...partial }, PREVIEW, opts);
+        const r = resolveAuthClient({ ...base, ...partial, ...AUTH_ON }, PREVIEW, opts);
         assert.equal(r.configured, false, Object.keys(partial).join("+"));
         assert.ok(!r.configured && r.reason === "partial-env");
       }
@@ -92,7 +94,7 @@ describe("resolveAuthClient", () => {
 
   it("whitespace-only env values count as unset", () => {
     const r = resolveAuthClient(
-      { NODE_ENV: "production", GROK_AUTH_CLIENT_ID: " ", GROK_AUTH_CLIENT_SECRET: "" },
+      { NODE_ENV: "production", GROK_AUTH_CLIENT_ID: " ", GROK_AUTH_CLIENT_SECRET: "", ...AUTH_ON },
       PREVIEW,
       deployed,
     );
@@ -101,9 +103,9 @@ describe("resolveAuthClient", () => {
 
   it("fail-closed log messages never contain a secret", () => {
     const outcomes = [
-      resolveAuthClient({ NODE_ENV: "production" }, PREVIEW, deployed),
-      resolveAuthClient({ ...VITE_DEV, GROK_AUTH_CLIENT_SECRET: "app-secret" }, PREVIEW, sandbox),
-      resolveAuthClient({ GROK_AUTH_CLIENT_ID: "app-client-id" }, PREVIEW, deployed),
+      resolveAuthClient({ NODE_ENV: "production", ...AUTH_ON }, PREVIEW, deployed),
+      resolveAuthClient({ ...VITE_DEV, ...AUTH_ON, GROK_AUTH_CLIENT_SECRET: "app-secret" }, PREVIEW, sandbox),
+      resolveAuthClient({ ...AUTH_ON, GROK_AUTH_CLIENT_ID: "app-client-id" }, PREVIEW, deployed),
     ];
     for (const r of outcomes) {
       assert.ok(!r.configured && typeof r.message === "string" && r.message.length > 0);
@@ -111,6 +113,26 @@ describe("resolveAuthClient", () => {
       assert.equal(message.includes(PREVIEW.clientSecret), false);
       assert.equal(message.includes(APP.GROK_AUTH_CLIENT_SECRET), false);
       assert.equal(message.includes(PREVIEW.clientId), false);
+    }
+  });
+
+  it("LOW-4: anything but 'true' (undefined, '1', 'yes', 'false') is off, even with GROK_AUTH_*", () => {
+    for (const flag of [undefined, "", "1", "yes", "false", "FALSE"]) {
+      for (const creds of [{}, APP]) {
+        const r = resolveAuthClient(
+          { ...VITE_DEV, ...creds, ...(flag === undefined ? {} : { VITE_AUTH_ENABLED: flag }) },
+          PREVIEW,
+          sandbox,
+        );
+        assert.ok(!r.configured && r.reason === "disabled", `flag=${flag} ${JSON.stringify(creds)}`);
+      }
+    }
+  });
+
+  it("LOW-4: 'TRUE' and ' true ' count as on", () => {
+    for (const flag of ["TRUE", " true "]) {
+      const r = resolveAuthClient({ ...VITE_DEV, VITE_AUTH_ENABLED: flag }, PREVIEW, sandbox);
+      assert.ok(r.configured && r.source === "preview", flag);
     }
   });
 });
