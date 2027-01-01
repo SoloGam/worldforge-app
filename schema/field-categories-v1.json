@@ -1,0 +1,670 @@
+{
+  "mapVersion": "1.0.0",
+  "contract": "CONTRACT-v1",
+  "categories": [
+    "core",
+    "npc",
+    "player_ref",
+    "position_exact",
+    "chat"
+  ],
+  "alwaysOn": [
+    "core"
+  ],
+  "denylist": [
+    "uuid",
+    "playerUuid",
+    "player_uuid",
+    "mojangUuid",
+    "name",
+    "playerName",
+    "player_name",
+    "username",
+    "user_name",
+    "displayName",
+    "display_name",
+    "nickname",
+    "ip",
+    "ipAddress",
+    "ip_address",
+    "address",
+    "remoteAddress",
+    "skin",
+    "skinUrl",
+    "email",
+    "mail"
+  ],
+  "opaqueTypePattern": "^[A-Za-z][A-Za-z0-9_]{0,63}$",
+  "eventTypes": {
+    "WorldStarted": {
+      "milestone": "M1",
+      "primaryCategory": "core",
+      "defined": true
+    },
+    "WorldStopped": {
+      "milestone": "M1",
+      "primaryCategory": "core",
+      "defined": true
+    },
+    "Rollback": {
+      "milestone": "M1",
+      "primaryCategory": "core",
+      "defined": true
+    },
+    "PlayerJoined": {
+      "milestone": "M1",
+      "primaryCategory": "player_ref",
+      "defined": true
+    },
+    "PlayerLeft": {
+      "milestone": "M1",
+      "primaryCategory": "player_ref",
+      "defined": true
+    },
+    "PlayerPositionSample": {
+      "milestone": "M1",
+      "primaryCategory": "position_exact",
+      "defined": true
+    },
+    "ChatMessage": {
+      "milestone": "M1",
+      "primaryCategory": "chat",
+      "defined": true
+    },
+    "NpcMemoryRecorded": {
+      "milestone": "M5",
+      "primaryCategory": "npc",
+      "defined": false,
+      "reserved": true
+    },
+    "SuggestionOffered": {
+      "milestone": "M6",
+      "primaryCategory": "core",
+      "defined": false,
+      "reserved": true
+    },
+    "ModificationPreviewed": {
+      "milestone": "M6",
+      "primaryCategory": "core",
+      "defined": false,
+      "reserved": true
+    },
+    "ModificationApplied": {
+      "milestone": "M6",
+      "primaryCategory": "core",
+      "defined": false,
+      "reserved": true
+    },
+    "ModificationUndoRequested": {
+      "milestone": "M6",
+      "primaryCategory": "core",
+      "defined": false,
+      "reserved": true
+    },
+    "ModificationUndoRefused": {
+      "milestone": "M6",
+      "primaryCategory": "core",
+      "defined": false,
+      "reserved": true
+    },
+    "ModificationUndone": {
+      "milestone": "M6",
+      "primaryCategory": "core",
+      "defined": false,
+      "reserved": true
+    }
+  },
+  "fields": [
+    {
+      "path": "bundle.format",
+      "category": "core",
+      "type": "string"
+    },
+    {
+      "path": "bundle.schemaVersion",
+      "category": "core",
+      "type": "string"
+    },
+    {
+      "path": "bundle.worldId",
+      "category": "core",
+      "type": "uuid"
+    },
+    {
+      "path": "bundle.epoch",
+      "category": "core",
+      "type": "integer"
+    },
+    {
+      "path": "bundle.fromOffset",
+      "category": "core",
+      "type": "integer"
+    },
+    {
+      "path": "bundle.categories",
+      "category": "core",
+      "type": "object"
+    },
+    {
+      "path": "bundle.categories.core",
+      "category": "core",
+      "type": "boolean"
+    },
+    {
+      "path": "bundle.categories.npc",
+      "category": "core",
+      "type": "boolean"
+    },
+    {
+      "path": "bundle.categories.player_ref",
+      "category": "core",
+      "type": "boolean"
+    },
+    {
+      "path": "bundle.categories.position_exact",
+      "category": "core",
+      "type": "boolean"
+    },
+    {
+      "path": "bundle.categories.chat",
+      "category": "core",
+      "type": "boolean"
+    },
+    {
+      "path": "bundle.modVersion",
+      "category": "core",
+      "type": "string"
+    },
+    {
+      "path": "bundle.loader",
+      "category": "core",
+      "type": "string"
+    },
+    {
+      "path": "bundle.mcVersion",
+      "category": "core",
+      "type": "string"
+    },
+    {
+      "path": "bundle.packFingerprint",
+      "category": "core",
+      "type": "string"
+    },
+    {
+      "path": "bundle.exportedAt",
+      "category": "core",
+      "type": "integer"
+    },
+    {
+      "path": "bundle.snapshots",
+      "category": "core",
+      "type": "array"
+    },
+    {
+      "path": "bundle.events",
+      "category": "core",
+      "type": "array"
+    },
+    {
+      "path": "bundle.knowledge",
+      "category": "core",
+      "type": "object"
+    },
+    {
+      "path": "event.offset",
+      "category": "core",
+      "type": "integer"
+    },
+    {
+      "path": "event.epoch",
+      "category": "core",
+      "type": "integer"
+    },
+    {
+      "path": "event.type",
+      "category": "core",
+      "type": "string"
+    },
+    {
+      "path": "event.category",
+      "category": "core",
+      "type": "category"
+    },
+    {
+      "path": "event.causeIds",
+      "category": "core",
+      "type": "array"
+    },
+    {
+      "path": "event.tick",
+      "category": "core",
+      "type": "integer"
+    },
+    {
+      "path": "event.time",
+      "category": "core",
+      "type": "integer"
+    },
+    {
+      "path": "event.payload",
+      "category": "core",
+      "type": "object"
+    },
+    {
+      "path": "placeholder.offset",
+      "category": "core",
+      "type": "integer"
+    },
+    {
+      "path": "event.WorldStarted.payload.worldId",
+      "category": "core",
+      "type": "uuid"
+    },
+    {
+      "path": "event.WorldStarted.payload.modVersion",
+      "category": "core",
+      "type": "string"
+    },
+    {
+      "path": "event.WorldStarted.payload.loader",
+      "category": "core",
+      "type": "string"
+    },
+    {
+      "path": "event.WorldStarted.payload.mcVersion",
+      "category": "core",
+      "type": "string"
+    },
+    {
+      "path": "event.WorldStarted.payload.packFingerprint",
+      "category": "core",
+      "type": "string"
+    },
+    {
+      "path": "event.WorldStarted.payload.logFormat",
+      "category": "core",
+      "type": "integer"
+    },
+    {
+      "path": "event.WorldStopped.payload.reason",
+      "category": "core",
+      "type": "string"
+    },
+    {
+      "path": "event.Rollback.payload.fromEpoch",
+      "category": "core",
+      "type": "integer"
+    },
+    {
+      "path": "event.Rollback.payload.toEpoch",
+      "category": "core",
+      "type": "integer"
+    },
+    {
+      "path": "event.Rollback.payload.targetOffset",
+      "category": "core",
+      "type": "integer"
+    },
+    {
+      "path": "event.Rollback.payload.branchFromOffset",
+      "category": "core",
+      "type": "integer"
+    },
+    {
+      "path": "event.Rollback.payload.requestedBy",
+      "category": "player_ref",
+      "type": "pseudonym",
+      "crossCategory": true
+    },
+    {
+      "path": "event.Rollback.payload.reason",
+      "category": "core",
+      "type": "string"
+    },
+    {
+      "path": "event.PlayerJoined.payload.player",
+      "category": "player_ref",
+      "type": "pseudonym"
+    },
+    {
+      "path": "event.PlayerLeft.payload.player",
+      "category": "player_ref",
+      "type": "pseudonym"
+    },
+    {
+      "path": "event.PlayerPositionSample.payload.player",
+      "category": "player_ref",
+      "type": "pseudonym",
+      "crossCategory": true
+    },
+    {
+      "path": "event.PlayerPositionSample.payload.dimension",
+      "category": "position_exact",
+      "type": "string"
+    },
+    {
+      "path": "event.PlayerPositionSample.payload.x",
+      "category": "position_exact",
+      "type": "number"
+    },
+    {
+      "path": "event.PlayerPositionSample.payload.y",
+      "category": "position_exact",
+      "type": "number"
+    },
+    {
+      "path": "event.PlayerPositionSample.payload.z",
+      "category": "position_exact",
+      "type": "number"
+    },
+    {
+      "path": "event.ChatMessage.payload.player",
+      "category": "player_ref",
+      "type": "pseudonym",
+      "crossCategory": true
+    },
+    {
+      "path": "event.ChatMessage.payload.dimension",
+      "category": "position_exact",
+      "type": "string",
+      "crossCategory": true
+    },
+    {
+      "path": "event.ChatMessage.payload.x",
+      "category": "position_exact",
+      "type": "number",
+      "crossCategory": true
+    },
+    {
+      "path": "event.ChatMessage.payload.y",
+      "category": "position_exact",
+      "type": "number",
+      "crossCategory": true
+    },
+    {
+      "path": "event.ChatMessage.payload.z",
+      "category": "position_exact",
+      "type": "number",
+      "crossCategory": true
+    },
+    {
+      "path": "event.ChatMessage.payload.text",
+      "category": "chat",
+      "type": "string"
+    },
+    {
+      "path": "event.NpcMemoryRecorded.payload.npcGroup",
+      "category": "npc",
+      "type": "string",
+      "reserved": true
+    },
+    {
+      "path": "event.NpcMemoryRecorded.payload.memory",
+      "category": "npc",
+      "type": "object",
+      "reserved": true
+    },
+    {
+      "path": "event.NpcMemoryRecorded.payload.causeNote",
+      "category": "npc",
+      "type": "string",
+      "reserved": true
+    },
+    {
+      "path": "event.SuggestionOffered.payload.suggestionId",
+      "category": "core",
+      "type": "string",
+      "reserved": true
+    },
+    {
+      "path": "event.SuggestionOffered.payload.kind",
+      "category": "core",
+      "type": "string",
+      "reserved": true
+    },
+    {
+      "path": "event.SuggestionOffered.payload.citedOffsets",
+      "category": "core",
+      "type": "array",
+      "reserved": true
+    },
+    {
+      "path": "event.SuggestionOffered.payload.targetPlayer",
+      "category": "player_ref",
+      "type": "pseudonym",
+      "reserved": true,
+      "crossCategory": true
+    },
+    {
+      "path": "event.ModificationPreviewed.payload.modId",
+      "category": "core",
+      "type": "string",
+      "reserved": true
+    },
+    {
+      "path": "event.ModificationPreviewed.payload.actionType",
+      "category": "core",
+      "type": "string",
+      "reserved": true
+    },
+    {
+      "path": "event.ModificationPreviewed.payload.dimension",
+      "category": "position_exact",
+      "type": "string",
+      "reserved": true,
+      "crossCategory": true
+    },
+    {
+      "path": "event.ModificationPreviewed.payload.bbox",
+      "category": "position_exact",
+      "type": "object",
+      "reserved": true,
+      "crossCategory": true
+    },
+    {
+      "path": "event.ModificationPreviewed.payload.blockCount",
+      "category": "core",
+      "type": "integer",
+      "reserved": true
+    },
+    {
+      "path": "event.ModificationPreviewed.payload.previewHash",
+      "category": "core",
+      "type": "string",
+      "reserved": true
+    },
+    {
+      "path": "event.ModificationApplied.payload.modId",
+      "category": "core",
+      "type": "string",
+      "reserved": true
+    },
+    {
+      "path": "event.ModificationApplied.payload.actionType",
+      "category": "core",
+      "type": "string",
+      "reserved": true
+    },
+    {
+      "path": "event.ModificationApplied.payload.blockCount",
+      "category": "core",
+      "type": "integer",
+      "reserved": true
+    },
+    {
+      "path": "event.ModificationApplied.payload.diffRef",
+      "category": "core",
+      "type": "string",
+      "reserved": true
+    },
+    {
+      "path": "event.ModificationApplied.payload.diffHash",
+      "category": "core",
+      "type": "string",
+      "reserved": true
+    },
+    {
+      "path": "event.ModificationApplied.payload.approverLevel",
+      "category": "core",
+      "type": "integer",
+      "reserved": true
+    },
+    {
+      "path": "event.ModificationApplied.payload.approver",
+      "category": "player_ref",
+      "type": "pseudonym",
+      "reserved": true,
+      "crossCategory": true
+    },
+    {
+      "path": "event.ModificationApplied.payload.dimension",
+      "category": "position_exact",
+      "type": "string",
+      "reserved": true,
+      "crossCategory": true
+    },
+    {
+      "path": "event.ModificationApplied.payload.bbox",
+      "category": "position_exact",
+      "type": "object",
+      "reserved": true,
+      "crossCategory": true
+    },
+    {
+      "path": "event.ModificationUndoRequested.payload.modId",
+      "category": "core",
+      "type": "string",
+      "reserved": true
+    },
+    {
+      "path": "event.ModificationUndoRequested.payload.approver",
+      "category": "player_ref",
+      "type": "pseudonym",
+      "reserved": true,
+      "crossCategory": true
+    },
+    {
+      "path": "event.ModificationUndoRequested.payload.approverLevel",
+      "category": "core",
+      "type": "integer",
+      "reserved": true
+    },
+    {
+      "path": "event.ModificationUndoRefused.payload.modId",
+      "category": "core",
+      "type": "string",
+      "reserved": true
+    },
+    {
+      "path": "event.ModificationUndoRefused.payload.approver",
+      "category": "player_ref",
+      "type": "pseudonym",
+      "reserved": true,
+      "crossCategory": true
+    },
+    {
+      "path": "event.ModificationUndoRefused.payload.reasons",
+      "category": "core",
+      "type": "array",
+      "reserved": true
+    },
+    {
+      "path": "event.ModificationUndoRefused.payload.blockingPositions",
+      "category": "position_exact",
+      "type": "array",
+      "reserved": true,
+      "crossCategory": true
+    },
+    {
+      "path": "event.ModificationUndone.payload.modId",
+      "category": "core",
+      "type": "string",
+      "reserved": true
+    },
+    {
+      "path": "event.ModificationUndone.payload.approver",
+      "category": "player_ref",
+      "type": "pseudonym",
+      "reserved": true,
+      "crossCategory": true
+    },
+    {
+      "path": "event.ModificationUndone.payload.restoredCount",
+      "category": "core",
+      "type": "integer",
+      "reserved": true
+    },
+    {
+      "path": "event.ModificationPreviewed.payload.bbox.minX",
+      "category": "position_exact",
+      "type": "integer",
+      "reserved": true
+    },
+    {
+      "path": "event.ModificationApplied.payload.bbox.minX",
+      "category": "position_exact",
+      "type": "integer",
+      "reserved": true
+    },
+    {
+      "path": "event.ModificationPreviewed.payload.bbox.minY",
+      "category": "position_exact",
+      "type": "integer",
+      "reserved": true
+    },
+    {
+      "path": "event.ModificationApplied.payload.bbox.minY",
+      "category": "position_exact",
+      "type": "integer",
+      "reserved": true
+    },
+    {
+      "path": "event.ModificationPreviewed.payload.bbox.minZ",
+      "category": "position_exact",
+      "type": "integer",
+      "reserved": true
+    },
+    {
+      "path": "event.ModificationApplied.payload.bbox.minZ",
+      "category": "position_exact",
+      "type": "integer",
+      "reserved": true
+    },
+    {
+      "path": "event.ModificationPreviewed.payload.bbox.maxX",
+      "category": "position_exact",
+      "type": "integer",
+      "reserved": true
+    },
+    {
+      "path": "event.ModificationApplied.payload.bbox.maxX",
+      "category": "position_exact",
+      "type": "integer",
+      "reserved": true
+    },
+    {
+      "path": "event.ModificationPreviewed.payload.bbox.maxY",
+      "category": "position_exact",
+      "type": "integer",
+      "reserved": true
+    },
+    {
+      "path": "event.ModificationApplied.payload.bbox.maxY",
+      "category": "position_exact",
+      "type": "integer",
+      "reserved": true
+    },
+    {
+      "path": "event.ModificationPreviewed.payload.bbox.maxZ",
+      "category": "position_exact",
+      "type": "integer",
+      "reserved": true
+    },
+    {
+      "path": "event.ModificationApplied.payload.bbox.maxZ",
+      "category": "position_exact",
+      "type": "integer",
+      "reserved": true
+    }
+  ]
+}

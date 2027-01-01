@@ -1,0 +1,499 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://worldforge.invalid/schema/worldforge-export-v1.schema.json",
+  "title": "WorldForge export / sync batch, contract v1",
+  "description": "CONTRACT-v1. Structural validation of a bundle after denylist rejection (R1) and stripping of unknown fields. Cross-field rules (contiguity, epochs, tag match, causeIds, denylist, category stripping) are checked by the validators, not by JSON Schema. Unknown fields are allowed here because same-major unknown fields are stripped, not rejected.",
+  "$ref": "#/$defs/bundle",
+  "$defs": {
+    "safeInt": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "uuid": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+    },
+    "semver": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+    },
+    "category": {
+      "enum": [
+        "core",
+        "npc",
+        "player_ref",
+        "position_exact",
+        "chat"
+      ]
+    },
+    "pseudonym": {
+      "type": "string",
+      "pattern": "^p_[A-Za-z0-9_-]{43}$"
+    },
+    "dimension": {
+      "type": "string",
+      "pattern": "^[a-z0-9_.-]+:[a-z0-9_./-]+$",
+      "maxLength": 128
+    },
+    "coordinate": {
+      "type": "number"
+    },
+    "shortString": {
+      "type": "string",
+      "maxLength": 64
+    },
+    "packFingerprint": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "categories": {
+      "type": "object",
+      "required": [
+        "core",
+        "npc",
+        "player_ref",
+        "position_exact",
+        "chat"
+      ],
+      "properties": {
+        "core": {
+          "const": true
+        },
+        "npc": {
+          "type": "boolean"
+        },
+        "player_ref": {
+          "type": "boolean"
+        },
+        "position_exact": {
+          "type": "boolean"
+        },
+        "chat": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "bundle": {
+      "type": "object",
+      "required": [
+        "format",
+        "schemaVersion",
+        "worldId",
+        "epoch",
+        "fromOffset",
+        "categories",
+        "modVersion",
+        "loader",
+        "mcVersion",
+        "exportedAt",
+        "snapshots",
+        "events",
+        "knowledge"
+      ],
+      "properties": {
+        "format": {
+          "const": "worldforge-export"
+        },
+        "schemaVersion": {
+          "$ref": "#/$defs/semver"
+        },
+        "worldId": {
+          "$ref": "#/$defs/uuid"
+        },
+        "epoch": {
+          "$ref": "#/$defs/safeInt"
+        },
+        "fromOffset": {
+          "$ref": "#/$defs/safeInt"
+        },
+        "categories": {
+          "$ref": "#/$defs/categories"
+        },
+        "modVersion": {
+          "$ref": "#/$defs/shortString"
+        },
+        "loader": {
+          "$ref": "#/$defs/shortString"
+        },
+        "mcVersion": {
+          "$ref": "#/$defs/shortString"
+        },
+        "packFingerprint": {
+          "$ref": "#/$defs/packFingerprint"
+        },
+        "exportedAt": {
+          "$ref": "#/$defs/safeInt"
+        },
+        "snapshots": {
+          "type": "array",
+          "maxItems": 0
+        },
+        "events": {
+          "type": "array",
+          "maxItems": 500,
+          "items": {
+            "$ref": "#/$defs/eventOrPlaceholder"
+          }
+        },
+        "knowledge": {
+          "type": "object",
+          "maxProperties": 0
+        }
+      }
+    },
+    "placeholder": {
+      "type": "object",
+      "required": [
+        "offset"
+      ],
+      "properties": {
+        "offset": {
+          "$ref": "#/$defs/safeInt"
+        }
+      },
+      "additionalProperties": false
+    },
+    "eventOrPlaceholder": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/placeholder"
+        },
+        {
+          "$ref": "#/$defs/event"
+        },
+        {
+          "$ref": "#/$defs/opaqueRecord"
+        }
+      ]
+    },
+    "eventEnvelope": {
+      "type": "object",
+      "required": [
+        "offset",
+        "epoch",
+        "type",
+        "category",
+        "causeIds",
+        "tick",
+        "time",
+        "payload"
+      ],
+      "properties": {
+        "offset": {
+          "$ref": "#/$defs/safeInt"
+        },
+        "epoch": {
+          "$ref": "#/$defs/safeInt"
+        },
+        "category": {
+          "$ref": "#/$defs/category"
+        },
+        "causeIds": {
+          "type": "array",
+          "maxItems": 16,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/safeInt"
+          }
+        },
+        "tick": {
+          "$ref": "#/$defs/safeInt"
+        },
+        "time": {
+          "$ref": "#/$defs/safeInt"
+        }
+      }
+    },
+    "event": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/eventEnvelope"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "enum": [
+                "WorldStarted",
+                "WorldStopped",
+                "Rollback",
+                "PlayerJoined",
+                "PlayerLeft",
+                "PlayerPositionSample",
+                "ChatMessage"
+              ]
+            }
+          },
+          "required": [
+            "type"
+          ]
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "WorldStarted"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "payload": {
+                "$ref": "#/$defs/payloadWorldStarted"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "WorldStopped"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "payload": {
+                "$ref": "#/$defs/payloadWorldStopped"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "Rollback"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "payload": {
+                "$ref": "#/$defs/payloadRollback"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "enum": [
+                  "PlayerJoined",
+                  "PlayerLeft"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "payload": {
+                "$ref": "#/$defs/payloadPlayer"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "PlayerPositionSample"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "payload": {
+                "$ref": "#/$defs/payloadPositionSample"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "ChatMessage"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "payload": {
+                "$ref": "#/$defs/payloadChatMessage"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "opaqueRecord": {
+      "type": "object",
+      "required": [
+        "offset",
+        "epoch",
+        "type"
+      ],
+      "properties": {
+        "offset": {
+          "$ref": "#/$defs/safeInt"
+        },
+        "epoch": {
+          "$ref": "#/$defs/safeInt"
+        },
+        "type": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_]{0,63}$",
+          "not": {
+            "enum": [
+              "WorldStarted",
+              "WorldStopped",
+              "Rollback",
+              "PlayerJoined",
+              "PlayerLeft",
+              "PlayerPositionSample",
+              "ChatMessage"
+            ]
+          }
+        }
+      }
+    },
+    "payloadWorldStarted": {
+      "type": "object",
+      "required": [
+        "worldId",
+        "modVersion",
+        "loader",
+        "mcVersion",
+        "logFormat"
+      ],
+      "properties": {
+        "worldId": {
+          "$ref": "#/$defs/uuid"
+        },
+        "modVersion": {
+          "$ref": "#/$defs/shortString"
+        },
+        "loader": {
+          "$ref": "#/$defs/shortString"
+        },
+        "mcVersion": {
+          "$ref": "#/$defs/shortString"
+        },
+        "packFingerprint": {
+          "$ref": "#/$defs/packFingerprint"
+        },
+        "logFormat": {
+          "const": 1
+        }
+      }
+    },
+    "payloadWorldStopped": {
+      "type": "object",
+      "properties": {
+        "reason": {
+          "enum": [
+            "stop",
+            "shutdown"
+          ]
+        }
+      }
+    },
+    "payloadRollback": {
+      "type": "object",
+      "required": [
+        "fromEpoch",
+        "toEpoch",
+        "targetOffset",
+        "branchFromOffset"
+      ],
+      "properties": {
+        "fromEpoch": {
+          "$ref": "#/$defs/safeInt"
+        },
+        "toEpoch": {
+          "$ref": "#/$defs/safeInt"
+        },
+        "targetOffset": {
+          "$ref": "#/$defs/safeInt"
+        },
+        "branchFromOffset": {
+          "$ref": "#/$defs/safeInt"
+        },
+        "requestedBy": {
+          "$ref": "#/$defs/pseudonym"
+        },
+        "reason": {
+          "const": "command"
+        }
+      }
+    },
+    "payloadPlayer": {
+      "type": "object",
+      "required": [
+        "player"
+      ],
+      "properties": {
+        "player": {
+          "$ref": "#/$defs/pseudonym"
+        }
+      }
+    },
+    "payloadPositionSample": {
+      "type": "object",
+      "required": [
+        "dimension",
+        "x",
+        "y",
+        "z"
+      ],
+      "properties": {
+        "player": {
+          "$ref": "#/$defs/pseudonym"
+        },
+        "dimension": {
+          "$ref": "#/$defs/dimension"
+        },
+        "x": {
+          "$ref": "#/$defs/coordinate"
+        },
+        "y": {
+          "$ref": "#/$defs/coordinate"
+        },
+        "z": {
+          "$ref": "#/$defs/coordinate"
+        }
+      }
+    },
+    "payloadChatMessage": {
+      "type": "object",
+      "required": [
+        "text"
+      ],
+      "properties": {
+        "player": {
+          "$ref": "#/$defs/pseudonym"
+        },
+        "dimension": {
+          "$ref": "#/$defs/dimension"
+        },
+        "x": {
+          "$ref": "#/$defs/coordinate"
+        },
+        "y": {
+          "$ref": "#/$defs/coordinate"
+        },
+        "z": {
+          "$ref": "#/$defs/coordinate"
+        },
+        "text": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}
