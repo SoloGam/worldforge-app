@@ -1,7 +1,7 @@
 {
   "contract": "CONTRACT-v1",
   "fixtureSet": "v1",
-  "count": 104,
+  "count": 107,
   "fixtures": [
     {
       "id": "V01",
@@ -1445,6 +1445,35 @@
       "rejectReason": "multiple-epoch-boundaries",
       "scope": "contract",
       "note": "N7 (ask-vs47gd): two Rollback events in one batch"
+    },
+    {
+      "id": "V35",
+      "file": "valid/epoch-9999.json",
+      "kind": "bundle",
+      "context": {},
+      "expect": "accept",
+      "scope": "contract",
+      "note": "N8 (ask-vs47gd): epoch 9999 is the highest allowed epoch"
+    },
+    {
+      "id": "I71",
+      "file": "invalid/epoch-cap-envelope.json",
+      "kind": "bundle",
+      "context": {},
+      "expect": "reject",
+      "rejectReason": "epoch-cap",
+      "scope": "contract",
+      "note": "N8 (ask-vs47gd): envelope and event epoch 10000"
+    },
+    {
+      "id": "I72",
+      "file": "invalid/epoch-cap-event.json",
+      "kind": "bundle",
+      "context": {},
+      "expect": "reject",
+      "rejectReason": "epoch-cap",
+      "scope": "contract",
+      "note": "N8 (ask-vs47gd): event epoch 10000"
     }
   ]
 }

@@ -377,6 +377,21 @@ function checkContinuity(events) {
   }
 }
 
+
+/** N8: epochs are 0..9999 (cap of 10 000 epochs per world, §7). */
+function checkEpochCap(doc, isBundle) {
+  const over = (o, k) => isObj(o) && typeof o[k] === "number" && o[k] > 9999;
+  const ev = (e) => {
+    if (!isObj(e)) return;
+    if (over(e, "epoch")) reject("epoch-cap");
+    if (isObj(e.payload) && (over(e.payload, "fromEpoch") || over(e.payload, "toEpoch"))) reject("epoch-cap");
+  };
+  if (isBundle) {
+    if (over(doc, "epoch")) reject("epoch-cap");
+    if (Array.isArray(doc.events)) doc.events.forEach(ev);
+  } else ev(doc);
+}
+
 function schemaView(c, doc) {
   if (!Array.isArray(doc.events)) return doc;
   const events = doc.events.map((e) =>
@@ -427,6 +442,7 @@ export function validateBundleBytes(c, bytes, context = {}) {
   const doc = parseStrict(bytes);
   checkWellFormed(doc);
   checkIntegerLexical(doc, true);
+  checkEpochCap(doc, true);
   return validateBundle(c, doc, context);
 }
 
@@ -485,6 +501,7 @@ export function validateEventBytes(c, bytes, context = {}) {
   const e = parseStrict(bytes);
   checkWellFormed(e);
   checkIntegerLexical(e, false);
+  checkEpochCap(e, false);
   if (!isObj(e)) reject("schema", "event is not an object");
   checkDenylist(c, e);
   const stripped = stripEvent(c, e);

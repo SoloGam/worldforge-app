@@ -175,6 +175,22 @@ final class Contract {
         }
     }
 
+    /** N8: epochs are 0..9999 (cap of 10 000 epochs per world, §7). */
+    static void checkEpochCap(Object doc, boolean bundle) {
+        if (!isObj(doc)) return;
+        Map<String, Object> d = obj(doc);
+        if (bundle) {
+            if (d.get("epoch") instanceof Long l && l > 9999) reject("epoch-cap");
+            if (d.get("events") instanceof List<?> evs) for (Object e : evs) checkEpochCap(e, false);
+            return;
+        }
+        if (d.get("epoch") instanceof Long l && l > 9999) reject("epoch-cap");
+        if (isObj(d.get("payload"))) {
+            Map<String, Object> p = obj(d.get("payload"));
+            for (String k : List.of("fromEpoch", "toEpoch")) if (p.get(k) instanceof Long l && l > 9999) reject("epoch-cap");
+        }
+    }
+
     void checkDenylist(Object v) {
         if (v instanceof List<?> l) {
             for (Object x : l) checkDenylist(x);
@@ -490,6 +506,7 @@ final class Contract {
         if (!(doc.get("schemaVersion") instanceof String sv) || !SEMVER.matcher(sv).matches()) reject("bad-schema-version");
         if (!((String) doc.get("schemaVersion")).split("\\.")[0].equals("1")) reject("unsupported-major");
         checkWellFormed(doc);
+        checkEpochCap(doc, true);
         checkDenylist(doc);
         int stripped = stripUnknown(doc);
         List<Object> events = doc.get("events") instanceof List<?> l ? arr(doc.get("events")) : new ArrayList<>();
@@ -548,6 +565,7 @@ final class Contract {
             if (!isObj(e0)) reject("schema");
             Map<String, Object> e = obj(e0);
             checkWellFormed(e);
+            checkEpochCap(e, false);
             checkDenylist(e);
             int stripped = stripEvent(e);
             Map<String, Boolean> enabled = receiverCategories(context);
