@@ -470,7 +470,7 @@ class ContractFixturesTest {
         List<String> tsParity = Files.readAllLines(tsp);
         long guardian = Files.readAllLines(root.resolve("schema/parity/guardian-fuzz/cases.txt")).stream().filter(l -> !l.isBlank()).count();
         long order = Files.readAllLines(root.resolve("schema/parity/rejection-order/cases.txt")).stream().filter(l -> !l.isBlank()).count();
-        assertEquals(57, guardian, "Guardian parity corpus size");
+        assertEquals(100, guardian, "Guardian parity corpus size");
         assertEquals(14, order, "rejection-order corpus size");
         assertEquals(guardian + order, javaParity.size(), "parity corpus size");
         // D3: each rejection-order case reports the first reason required by CONTRACT-v1 §12.

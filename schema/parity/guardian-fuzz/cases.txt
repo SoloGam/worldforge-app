@@ -55,3 +55,46 @@ placeholder-extra-unknown	bundle
 obj-65-keys	bundle	
 chat-pos-and-pref-off	event	{"receiverCategories":{"position_exact":false,"player_ref":false}}
 chat-cat-off	event	{"receiverCategories":{"chat":false}}
+bom-middle	bundle	
+bom-middle-bytes	bundle	
+utf16le-bom	bundle	
+utf16be-bom	bundle	
+bom-leading-again	bundle	
+int-offset--0	bundle	
+int-offset-1E2	bundle	
+int-offset-1.0	bundle	
+int-offset-1e0	bundle	
+int-offset--0.0	bundle	
+float-x--0	event	
+float-x-1E2	event	
+float-x-1.0	event	
+float-x-1e0	event	
+int-tick-1.0	event	
+int-time-1e0	event	
+keys-64	bundle	
+keys-65	bundle	
+keys-64-plus-dup	bundle	
+keys-65-plus-dup	bundle	
+key-del	bundle	
+key-space	bundle	
+key-tab	bundle	
+key-lone-high	bundle	
+key-lone-low	bundle	
+key-pair	bundle	
+chat-pair-256	event	
+chat-pair-257	event	
+chat-ascii-256	event	
+epoch-9999	bundle	
+epoch-10000	bundle	
+rollback-fixture	bundle	
+cause-string-name	event	
+cause-string-uuid	event	
+opaque-extra-keys	bundle	
+opaque-extra-denylist	bundle	
+bad-format-lone-surrogate	bundle	
+opaque-disabled-again	bundle	{"receiverCategories":{"npc":false}}
+two-epoch-boundaries	bundle	
+placeholder-between	bundle	
+placeholder-with-epoch	bundle	
+epoch-jump-across-placeholder	bundle	
+placeholder-epoch-backwards	bundle	

@@ -375,9 +375,9 @@ function parityDir(dir) {
   });
 }
 
-test("parity corpus: Guardian's 57 fuzz cases are committed under schema/parity", () => {
+test("parity corpus: Guardian's 100 fuzz cases are committed under schema/parity", () => {
   const rows = readFileSync(`${PARITY}/cases.txt`, "utf8").split("\n").filter((l) => l.trim() !== "");
-  assert.equal(rows.length, 57);
+  assert.equal(rows.length, 100);
   for (const line of rows) assert.ok(existsSync(`${PARITY}/${line.split("\t")[0]}.bin`), line);
   for (const l of parityLines()) assert.ok(!l.includes("CRASH"), l);
 });
