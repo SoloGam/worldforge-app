@@ -1,7 +1,7 @@
 {
   "corpus": "rejection-order",
   "note": "ask-s7e7zk: per-file SHA-256 and expected verdict[:reason] and output digest. Source of truth for this corpus; cases.txt is kept in sync and checked against it.",
-  "count": 17,
+  "count": 27,
   "cases": [
     {
       "name": "o01-bom-lone-surrogate-major2",
@@ -120,6 +120,76 @@
       "kind": "bundle",
       "sha256": "c9c6a53a6b86810e0a75183cfb280144995e580d72b2d4d5c44d20cd8d47cc4d",
       "verdict": "reject:schema",
+      "output": "-"
+    },
+    {
+      "name": "o18-lone-surrogate-offset-1.0",
+      "kind": "bundle",
+      "sha256": "64a977d878000be4d03b6790b52e5940daf817fe5f0f662b42beac8203f35cfb",
+      "verdict": "reject:lone-surrogate",
+      "output": "-"
+    },
+    {
+      "name": "o20-epoch-1.0-lone-surrogate",
+      "kind": "bundle",
+      "sha256": "e0b14ffc89ea5750fc690e105ed030dbb675bc7df93c5459c9f4e31464297793",
+      "verdict": "reject:lone-surrogate",
+      "output": "-"
+    },
+    {
+      "name": "o21-bundle-surrogate-before-fromoffset-1.0",
+      "kind": "bundle",
+      "sha256": "eee6e485ef8dde9201c08d13fa72a4c533e261ec943df367a66613f7658604d9",
+      "verdict": "reject:lone-surrogate",
+      "output": "-"
+    },
+    {
+      "name": "o22-bundle-surrogate-after-fromoffset-1.0",
+      "kind": "bundle",
+      "sha256": "5fc6af5d22ee0e7218ce5615eaa267475eb7b8e767fd0b692c9ac2672c18144c",
+      "verdict": "reject:lone-surrogate",
+      "output": "-"
+    },
+    {
+      "name": "o23-bundle-surrogate-fromoffset-1.0-epoch10000",
+      "kind": "bundle",
+      "sha256": "ede17bcbb01e7e0786a2142c6b54424ce89fb0b6db630c069deb807b2ae4b183",
+      "verdict": "reject:lone-surrogate",
+      "output": "-"
+    },
+    {
+      "name": "o24-bundle-epoch10000-fromoffset-1.0-surrogate",
+      "kind": "bundle",
+      "sha256": "063764419954d2685b7bdd1b1287eff60acb09e7d79b08f74f042413e2f8c01b",
+      "verdict": "reject:lone-surrogate",
+      "output": "-"
+    },
+    {
+      "name": "o25-bundle-fromoffset-1.0-epoch10000-surrogate",
+      "kind": "bundle",
+      "sha256": "cc175735a8caaa7af1a68ffe22f8b053ee88f560ea1d434bd5298e715ec671df",
+      "verdict": "reject:lone-surrogate",
+      "output": "-"
+    },
+    {
+      "name": "o26-bundle-epoch10000-surrogate-fromoffset-1.0",
+      "kind": "bundle",
+      "sha256": "04212a4114871db91eeb0851b85958bf7725f2317b8b652b71a8a3cebb5b7c60",
+      "verdict": "reject:lone-surrogate",
+      "output": "-"
+    },
+    {
+      "name": "o27-bundle-surrogate-key-before-fromoffset-1.0",
+      "kind": "bundle",
+      "sha256": "e8c612085341f65e4e3da6a3d56eb42898551cfac3e4748974d16ece91eae8b7",
+      "verdict": "reject:lone-surrogate",
+      "output": "-"
+    },
+    {
+      "name": "o28-bundle-surrogate-key-after-fromoffset-1.0",
+      "kind": "bundle",
+      "sha256": "09f1301e82b58d83d112c51b8f3b66e0857f4574a8357dd86dda6173c526725c",
+      "verdict": "reject:lone-surrogate",
       "output": "-"
     }
   ]

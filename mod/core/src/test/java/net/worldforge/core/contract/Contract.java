@@ -522,8 +522,6 @@ final class Contract {
         try {
             if (bytes.length > MAX_BYTES) reject("too-large");
             Object doc = Json.parse(bytes);
-            // §12 step 3: lexical checks on the received bytes, before the format and version checks.
-            checkIntegerLexical(doc, true);
             return validateBundle(doc, context);
         } catch (Json.Reject r) {
             return Result.reject(r.reason);
@@ -531,8 +529,9 @@ final class Contract {
     }
 
     Result validateBundle(Object doc0, Map<String, Object> context) {
-        // §12 step 3: lone surrogates and the epoch cap, before the format and version checks.
+        // §12 step 3: three whole-document passes before the format and version checks.
         checkWellFormed(doc0);
+        checkIntegerLexical(doc0, true);
         checkEpochCap(doc0, true);
         if (!isObj(doc0)) reject("schema");
         Map<String, Object> doc = obj(doc0);
