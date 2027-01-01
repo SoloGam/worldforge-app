@@ -199,3 +199,23 @@ jobs:
         with:
           node-version-file: .nvmrc
       - run: npm run check:no-mod-copies
+      # ADR-008: this check also validates schema/ fixtures. npm test runs every contract
+      # fixture against its manifest expectation and writes mod/core/build/contract/ts-verdicts.tsv.
+      - run: npm ci
+      - run: npm test
+      - uses: actions/setup-java@de7274f081f381c8f8158605e0321c36c376e2e6 # v6.0.1
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: gradle
+          cache-dependency-path: |
+            mod/*.gradle
+            mod/core/*.gradle
+            mod/gradle.properties
+            mod/gradle/wrapper/gradle-wrapper.properties
+      # Java runs every fixture too and fails on any verdict mismatch or a missing ts-verdicts.tsv.
+      - name: Java contract tests and Java/TS agreement
+        working-directory: mod
+        env:
+          WF_CONTRACT_REQUIRE_TS: "1"
+        run: ./gradlew :core:test --no-daemon

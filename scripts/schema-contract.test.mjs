@@ -331,8 +331,8 @@ test("secretsFileGitignored (G4)", () => {
 
 test("javaAndTsAgree: write TS verdicts for the Java test", async () => {
   const { mkdirSync, writeFileSync } = await import("node:fs");
-  const out = process.env.WF_CONTRACT_VERDICTS;
-  if (!out) return;
+  // Always written (default mod/core/build/contract), so the Java comparison can require it.
+  const out = process.env.WF_CONTRACT_VERDICTS || ROOT + "/mod/core/build/contract";
   mkdirSync(out, { recursive: true });
   const lines = manifest.fixtures.map((f) => {
     const r = evaluate(f);

@@ -435,19 +435,28 @@ class ContractFixturesTest {
         }
     }
 
-    /** Writes Java verdicts; when WF_CONTRACT_VERDICTS points at the TS output, asserts javaAndTsAgree. */
+    /**
+     * javaAndTsAgree: always compares the Java verdicts with ts-verdicts.tsv written by
+     * scripts/schema-contract.test.mjs (npm test). Fails on a missing file, a missing or extra
+     * fixture, or any verdict mismatch. WF_CONTRACT_VERDICTS overrides the directory.
+     * CI sets WF_CONTRACT_REQUIRE_TS=1 so a missing ts-verdicts.tsv fails; without it a standalone
+     * ./gradlew build (mod job) skips the comparison when npm test has not run.
+     */
     @Test
     void javaAndTsAgree() throws IOException {
         StringBuilder sb = new StringBuilder();
         for (Map<String, Object> f : fixtures) sb.append(f.get("id")).append('\t').append(evaluate(f).key()).append('\n');
         String dir = System.getenv("WF_CONTRACT_VERDICTS");
-        Path out = dir != null ? Path.of(dir) : root.resolve("mod/core/build/contract");
+        Path out = dir != null && !dir.isBlank() ? Path.of(dir) : root.resolve("mod/core/build/contract");
         Files.createDirectories(out);
         Files.writeString(out.resolve("java-verdicts.tsv"), sb.toString());
         Path ts = out.resolve("ts-verdicts.tsv");
-        if (dir != null) {
-            assertTrue(Files.exists(ts), "ts-verdicts.tsv missing");
-            assertEquals(Files.readString(ts), sb.toString());
-        }
+        boolean required = "1".equals(System.getenv("WF_CONTRACT_REQUIRE_TS"));
+        if (!Files.exists(ts) && !required) return; // standalone ./gradlew build without a prior npm test
+        assertTrue(Files.exists(ts), "ts-verdicts.tsv missing in " + out + " (run npm test first)");
+        List<String> tsLines = Files.readAllLines(ts);
+        List<String> javaLines = sb.toString().lines().toList();
+        assertEquals(fixtures.size(), tsLines.size(), "TS verdict count differs from manifest");
+        assertEquals(tsLines, javaLines, "Java and TS verdicts differ");
     }
 }
