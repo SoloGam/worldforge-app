@@ -147,6 +147,9 @@ function string(p) {
 }
 
 // ---------- contract ----------
+/** N1: lowercase, then remove every "_" and "-". */
+export const normaliseKey = (k) => k.toLowerCase().replace(/[_-]/g, "");
+
 const isObj = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
 const cpLen = (s) => [...s].length;
 
@@ -181,7 +184,7 @@ function checkDenylist(c, v) {
     for (const x of v) checkDenylist(c, x);
   } else if (isObj(v)) {
     for (const k of Object.keys(v)) {
-      if (c.deny.has(k.toLowerCase())) reject("denylisted-field", k);
+      if (c.deny.has(normaliseKey(k))) reject("denylisted-field", k);
       checkDenylist(c, v[k]);
     }
   }
@@ -253,7 +256,7 @@ const PSEUDONYM_FIELDS = {
 };
 
 /** Normalise one event entry in place. Returns "placeholder" | "opaque" | "event". */
-function checkEntry(c, e, enabled) {
+function checkEntry(c, e, _enabled) {
   if (!isObj(e)) reject("schema", "event is not an object");
   if (!("type" in e)) {
     checkPlaceholderShape(e);
@@ -265,7 +268,8 @@ function checkEntry(c, e, enabled) {
     if (!c.opaqueType.test(e.type)) reject("opaque-type", e.type);
     if (typeof e.category !== "string" || !c.categories.has(e.category)) reject("unknown-category", String(e.category));
     for (const k of ["offset", "epoch"]) if (!Number.isSafeInteger(e[k]) || e[k] < 0) reject("schema", k);
-    return enabled[e.category] ? "opaque" : "placeholder";
+    // N5: an unknown type is kept locally as an opaque record; forwarding turns it into a placeholder.
+    return "opaque";
   }
   return "event";
 }
@@ -420,4 +424,16 @@ export function validateEventBytes(c, bytes, context = {}) {
   const output = applyCategories(c, e, kind, enabled);
   const categoryChanged = kind === "event" && JSON.stringify(output) !== JSON.stringify(e);
   return { verdict: stripped > 0 || categoryChanged ? "accept-stripped" : "accept", output, stripped };
+}
+
+/** N5: the form forwarded downstream or re-exported: every locally stored opaque record becomes { offset }. */
+export function forwardedForm(c, output) {
+  const fwd = structuredClone(output);
+  const fix = (e) => {
+    if (isObj(e) && typeof e.type === "string" && !c.defined.has(e.type) && "epoch" in e) return { offset: e.offset };
+    return e;
+  };
+  if (Array.isArray(fwd.events)) fwd.events = fwd.events.map(fix);
+  else return fix(fwd);
+  return fwd;
 }

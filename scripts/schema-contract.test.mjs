@@ -6,7 +6,7 @@ import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
-import { loadContract, parseStrict, validateBundle, validateBundleBytes, validateEventBytes, Reject } from "./schema-contract.mjs";
+import { loadContract, parseStrict, validateBundle, validateBundleBytes, validateEventBytes, forwardedForm, normaliseKey, Reject } from "./schema-contract.mjs";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url)).replace(/\/$/, "");
 const FIX = `${ROOT}/schema/fixtures/v1`;
@@ -125,15 +125,15 @@ export function evaluate(f) {
 
 const results = {};
 
-test("manifest lists all 76 fixtures (31 valid, 45 invalid) and every file exists", () => {
-  assert.equal(manifest.fixtures.length, 76);
-  assert.equal(manifest.fixtures.filter((f) => f.file.startsWith("valid/")).length, 31);
-  assert.equal(manifest.fixtures.filter((f) => f.file.startsWith("invalid/")).length, 45);
-  assert.equal(new Set(manifest.fixtures.map((f) => f.file)).size, 76);
+test("manifest lists all 83 fixtures (32 valid, 51 invalid) and every file exists", () => {
+  assert.equal(manifest.fixtures.length, 83);
+  assert.equal(manifest.fixtures.filter((f) => f.file.startsWith("valid/")).length, 32);
+  assert.equal(manifest.fixtures.filter((f) => f.file.startsWith("invalid/")).length, 51);
+  assert.equal(new Set(manifest.fixtures.map((f) => f.file)).size, 83);
   for (const f of manifest.fixtures) assert.ok(existsSync(`${FIX}/${f.file}`), f.file);
   const ids = manifest.fixtures.map((f) => f.id);
-  for (let i = 1; i <= 31; i++) assert.ok(ids.includes(`V${String(i).padStart(2, "0")}`));
-  for (let i = 1; i <= 45; i++) assert.ok(ids.includes(`I${String(i).padStart(2, "0")}`));
+  for (let i = 1; i <= 32; i++) assert.ok(ids.includes(`V${String(i).padStart(2, "0")}`));
+  for (let i = 1; i <= 51; i++) assert.ok(ids.includes(`I${String(i).padStart(2, "0")}`));
 });
 
 for (const f of manifest.fixtures) {
@@ -154,6 +154,7 @@ for (const f of manifest.fixtures) {
     }
     assert.equal(r.verdict, f.expect, `${f.id}: ${r.reason ?? ""}`);
     if (f.expect === "reject") assert.equal(r.reason, f.rejectReason, f.id);
+    if (f.forwardedOutput !== undefined) assert.ok(deepEqual(forwardedForm(c, r.output), f.forwardedOutput), `${f.id}: forwarded form differs`);
     if (f.expectedOutput !== undefined && typeof f.expectedOutput === "object" && !Array.isArray(f.expectedOutput) && "events" in f.expectedOutput) {
       assert.ok(deepEqual(r.output, f.expectedOutput), `${f.id}: output differs`);
     }
@@ -221,7 +222,8 @@ test("mapHasNoPositionCoarse", () => {
 
 test("mapHasNoDenylistedFieldNames", () => {
   const deny = new Set(c.map.denylist.map((d) => d.toLowerCase()));
-  assert.equal(deny.size, 21);
+  assert.equal(deny.size, 26);
+  for (const d of deny) assert.equal(normaliseKey(d), d, `denylist entry not normalised: ${d}`);
   for (const f of c.map.fields) for (const seg of f.path.split(".")) assert.ok(!deny.has(seg.toLowerCase()), f.path);
 });
 
@@ -258,7 +260,7 @@ test("mapListsCrossCategoryFieldsExplicitly (G5)", () => {
 });
 
 test("R1: denylisted names rejected before stripping (I15, I35-I40)", () => {
-  for (const id of ["I15", "I35", "I36", "I37", "I38", "I39", "I40"]) {
+  for (const id of ["I15", "I35", "I36", "I37", "I38", "I39", "I40", "I46"]) {
     const r = evaluate(byId[id]);
     assert.deepEqual([r.verdict, r.reason], ["reject", "denylisted-field"], id);
   }
@@ -337,4 +339,32 @@ test("javaAndTsAgree: write TS verdicts for the Java test", async () => {
     return `${f.id}\t${r.reason ? `${r.verdict}:${r.reason}` : r.verdict}`;
   });
   writeFileSync(`${out}/ts-verdicts.tsv`, lines.join("\n") + "\n");
+});
+
+test("N1 (ask-wf7ksr): keys are normalised (lowercase, remove _ and -) before the denylist match", () => {
+  for (const id of ["I47", "I48", "I49", "I50", "I51"]) {
+    const r = evaluate(byId[id]);
+    assert.deepEqual([r.verdict, r.reason], ["reject", "denylisted-field"], id);
+  }
+  const base = jsonOf(byId.V01);
+  for (const key of ["player_id", "Game-Profile", "PLAYER-TEXTURES", "Textures", "player_nick-name", "Ip_Addr", "remote-address"]) {
+    const b = structuredClone(base);
+    b.events[0].payload[key] = "x";
+    assert.throws(() => validateBundle(c, b), (e) => e.reason === "denylisted-field", key);
+  }
+  // Separators other than _ and - are not removed, and near names stay unknown fields.
+  for (const key of ["player.name", "player name", "names", "profileId"]) {
+    const b = structuredClone(base);
+    b.events[0].payload[key] = "x";
+    assert.equal(validateBundle(c, b).verdict, "accept-stripped", key);
+  }
+  assert.equal(normaliseKey("Game-Profile"), "gameprofile");
+});
+
+test("N5: opaque records are stored locally and forwarded as offset-only placeholders (V32)", () => {
+  const r = evaluate(byId.V32);
+  assert.equal(r.verdict, "accept");
+  assert.ok(deepEqual(r.output, byId.V32.expectedOutput));
+  assert.ok(deepEqual(forwardedForm(c, r.output), byId.V32.forwardedOutput));
+  assert.deepEqual(forwardedForm(c, r.output).events[1], { offset: 1 });
 });

@@ -1,7 +1,7 @@
 {
   "contract": "CONTRACT-v1",
   "fixtureSet": "v1",
-  "count": 76,
+  "count": 83,
   "fixtures": [
     {
       "id": "V01",
@@ -1034,6 +1034,159 @@
       "context": {},
       "expect": "reject",
       "rejectReason": "placeholder-shape",
+      "scope": "contract"
+    },
+    {
+      "id": "I46",
+      "file": "invalid/denylist-inside-unknown-type.json",
+      "kind": "bundle",
+      "context": {},
+      "expect": "reject",
+      "rejectReason": "denylisted-field",
+      "note": "denylist runs on the full document before opaque reduction",
+      "scope": "contract"
+    },
+    {
+      "id": "I47",
+      "file": "invalid/denylist-player-dash-name.json",
+      "kind": "event",
+      "context": {},
+      "expect": "reject",
+      "rejectReason": "denylisted-field",
+      "note": "N1: player-name normalises to playername",
+      "scope": "contract"
+    },
+    {
+      "id": "I48",
+      "file": "invalid/denylist-playerid.json",
+      "kind": "event",
+      "context": {},
+      "expect": "reject",
+      "rejectReason": "denylisted-field",
+      "note": "N1: PlayerId normalises to playerid",
+      "scope": "contract"
+    },
+    {
+      "id": "I49",
+      "file": "invalid/denylist-textures-profile-nested.json",
+      "kind": "bundle",
+      "context": {},
+      "expect": "reject",
+      "rejectReason": "denylisted-field",
+      "note": "N1 extra: Game-Profile nested inside an unknown object",
+      "scope": "contract"
+    },
+    {
+      "id": "I50",
+      "file": "invalid/denylist-textures-in-array.json",
+      "kind": "bundle",
+      "context": {},
+      "expect": "reject",
+      "rejectReason": "denylisted-field",
+      "note": "N1 extra: PLAYER_TEXTURES inside nested unknown arrays",
+      "scope": "contract"
+    },
+    {
+      "id": "I51",
+      "file": "invalid/denylist-profile-unknown-type.json",
+      "kind": "bundle",
+      "context": {},
+      "expect": "reject",
+      "rejectReason": "denylisted-field",
+      "note": "N1 extra: profile inside an unknown event type payload",
+      "scope": "contract"
+    },
+    {
+      "id": "V32",
+      "file": "valid/opaque-forwarded-as-placeholder.json",
+      "kind": "bundle",
+      "context": {},
+      "expect": "accept",
+      "expectedOutput": {
+        "format": "worldforge-export",
+        "schemaVersion": "1.2.0",
+        "worldId": "0b6f3c2e-7d7a-4c55-9a51-2f7f1d7c9e10",
+        "epoch": 0,
+        "fromOffset": 0,
+        "categories": {
+          "core": true,
+          "npc": true,
+          "player_ref": true,
+          "position_exact": true,
+          "chat": true
+        },
+        "modVersion": "2.0.0-alpha.1",
+        "loader": "neoforge",
+        "mcVersion": "1.21.1",
+        "exportedAt": 1798822800000,
+        "snapshots": [],
+        "events": [
+          {
+            "offset": 0,
+            "epoch": 0,
+            "type": "WorldStarted",
+            "category": "core",
+            "causeIds": [],
+            "tick": 0,
+            "time": 1798822800000,
+            "payload": {
+              "worldId": "0b6f3c2e-7d7a-4c55-9a51-2f7f1d7c9e10",
+              "modVersion": "2.0.0-alpha.1",
+              "loader": "neoforge",
+              "mcVersion": "1.21.1",
+              "logFormat": 1
+            }
+          },
+          {
+            "offset": 1,
+            "epoch": 0,
+            "type": "NpcMoodChanged"
+          }
+        ],
+        "knowledge": {}
+      },
+      "forwardedOutput": {
+        "format": "worldforge-export",
+        "schemaVersion": "1.2.0",
+        "worldId": "0b6f3c2e-7d7a-4c55-9a51-2f7f1d7c9e10",
+        "epoch": 0,
+        "fromOffset": 0,
+        "categories": {
+          "core": true,
+          "npc": true,
+          "player_ref": true,
+          "position_exact": true,
+          "chat": true
+        },
+        "modVersion": "2.0.0-alpha.1",
+        "loader": "neoforge",
+        "mcVersion": "1.21.1",
+        "exportedAt": 1798822800000,
+        "snapshots": [],
+        "events": [
+          {
+            "offset": 0,
+            "epoch": 0,
+            "type": "WorldStarted",
+            "category": "core",
+            "causeIds": [],
+            "tick": 0,
+            "time": 1798822800000,
+            "payload": {
+              "worldId": "0b6f3c2e-7d7a-4c55-9a51-2f7f1d7c9e10",
+              "modVersion": "2.0.0-alpha.1",
+              "loader": "neoforge",
+              "mcVersion": "1.21.1",
+              "logFormat": 1
+            }
+          },
+          {
+            "offset": 1
+          }
+        ],
+        "knowledge": {}
+      },
+      "note": "N5: stored locally as opaque record; forwarded or re-exported form is {offset} only",
       "scope": "contract"
     }
   ]
