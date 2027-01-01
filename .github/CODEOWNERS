@@ -30,3 +30,7 @@
 /package.json                   @SoloGam
 /package-lock.json              @SoloGam
 /.nvmrc                         @SoloGam
+
+# CI guard that keeps the v1 mod copies (worldforge-mod/, zips/archives, MOD_SOURCE) out.
+/scripts/check-no-mod-copies.mjs       @SoloGam
+/scripts/check-no-mod-copies.test.mjs  @SoloGam
