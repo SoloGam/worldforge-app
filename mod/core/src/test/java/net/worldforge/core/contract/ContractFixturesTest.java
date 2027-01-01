@@ -468,8 +468,8 @@ class ContractFixturesTest {
         assertEquals(new HashSet<>(javaLines), new HashSet<>(tsLines), "Java/TS verdict sets differ");
         List<String> javaParity = pb.toString().lines().toList();
         List<String> tsParity = Files.readAllLines(tsp);
-        long guardian = Files.readAllLines(root.resolve("schema/parity/guardian-fuzz/cases.txt")).stream().filter(l -> !l.isBlank()).count();
-        long order = Files.readAllLines(root.resolve("schema/parity/rejection-order/cases.txt")).stream().filter(l -> !l.isBlank()).count();
+        long guardian = parityManifest(root.resolve("schema/parity/guardian-fuzz")).size();
+        long order = parityManifest(root.resolve("schema/parity/rejection-order")).size();
         assertEquals(100, guardian, "Guardian parity corpus size");
         assertEquals(17, order, "rejection-order corpus size");
         assertEquals(guardian + order, javaParity.size(), "parity corpus size");
@@ -505,25 +505,96 @@ class ContractFixturesTest {
         return out;
     }
 
+    static String sha256Hex(byte[] b) throws IOException {
+        try {
+            byte[] h = java.security.MessageDigest.getInstance("SHA-256").digest(b);
+            StringBuilder sb = new StringBuilder();
+            for (byte x : h) sb.append(String.format("%02x", x));
+            return sb.toString();
+        } catch (java.security.NoSuchAlgorithmException e) {
+            throw new IOException(e);
+        }
+    }
+
+    /**
+     * ask-s7e7zk: manifest.json is the source of truth for a parity corpus (SHA-256, expected verdict[:reason]
+     * and output digest per case). cases.txt is kept only as a copy that must match the manifest. Fails on a
+     * missing manifest, a missing, truncated or modified .bin, an extra unlisted .bin, a duplicate name, or a
+     * cases.txt drift.
+     */
+    @SuppressWarnings("unchecked")
+    List<Map<String, Object>> parityManifest(Path dir) throws IOException {
+        String label = dir.getFileName().toString();
+        Path mf = dir.resolve("manifest.json");
+        assertTrue(Files.exists(mf), label + ": manifest.json missing");
+        Map<String, Object> m = obj(Json.parse(Files.readAllBytes(mf)));
+        assertTrue(m.get("cases") instanceof List<?>, label + ": manifest has no cases");
+        List<Map<String, Object>> cases = new ArrayList<>();
+        for (Object o : (List<?>) m.get("cases")) cases.add(obj(o));
+        assertTrue(!cases.isEmpty(), label + ": manifest has no cases");
+        assertEquals((long) cases.size(), Contract.lng(m.get("count")), label + ": manifest count differs from its case list");
+        Set<String> listed = new HashSet<>();
+        for (Map<String, Object> k : cases) {
+            String name = String.valueOf(k.get("name"));
+            assertTrue(name.matches("[A-Za-z0-9._-]+"), label + ": bad case name " + name);
+            assertTrue(listed.add(name), label + ": duplicate case " + name);
+            assertTrue("bundle".equals(k.get("kind")) || "event".equals(k.get("kind")), label + ": bad kind for " + name);
+            assertTrue(String.valueOf(k.get("sha256")).matches("[0-9a-f]{64}"), label + ": bad sha256 for " + name);
+        }
+        List<String> extra = new ArrayList<>();
+        try (java.util.stream.Stream<Path> files = Files.list(dir)) {
+            for (Path f : files.sorted().toList()) {
+                String fn = f.getFileName().toString();
+                if (fn.endsWith(".bin") && !listed.contains(fn.substring(0, fn.length() - 4))) extra.add(fn);
+            }
+        }
+        assertEquals(List.of(), extra, label + ": unlisted .bin files");
+        for (Map<String, Object> k : cases) {
+            Path f = dir.resolve(k.get("name") + ".bin");
+            assertTrue(Files.exists(f), label + ": " + k.get("name") + ".bin missing");
+            assertEquals(k.get("sha256"), sha256Hex(Files.readAllBytes(f)), label + ": " + k.get("name") + ".bin SHA-256 differs from manifest");
+        }
+        // cases.txt kept in sync: same names, order, kinds and contexts as the manifest.
+        Path ct = dir.resolve("cases.txt");
+        assertTrue(Files.exists(ct), label + ": cases.txt missing");
+        List<String> rows = new ArrayList<>();
+        for (String line : Files.readAllLines(ct)) {
+            if (line.isBlank()) continue;
+            String[] parts = line.split("\t", -1);
+            String ctx = parts.length > 2 && !parts[2].isEmpty() ? canonicalCtx(Json.parse(parts[2].getBytes(StandardCharsets.UTF_8))) : "{}";
+            rows.add(parts[0] + "\t" + parts[1] + "\t" + ctx);
+        }
+        List<String> fromManifest = new ArrayList<>();
+        for (Map<String, Object> k : cases) fromManifest.add(k.get("name") + "\t" + k.get("kind") + "\t" + canonicalCtx(k.get("context")));
+        assertEquals(fromManifest, rows, label + ": cases.txt differs from manifest.json");
+        return cases;
+    }
+
+    static String canonicalCtx(Object ctx) {
+        if (!Contract.isObj(ctx)) return "{}";
+        return ParityCanonical.canonical(ctx);
+    }
+
     @SuppressWarnings("unchecked")
     List<String> parityDir(Path dir) throws IOException {
         List<String> out = new ArrayList<>();
-        for (String line : Files.readAllLines(dir.resolve("cases.txt"))) {
-            if (line.isBlank()) continue;
-            String[] parts = line.split("\t", -1);
-            String name = parts[0];
-            String kind = parts[1];
-            Map<String, Object> ctx = parts.length > 2 && !parts[2].isEmpty()
-                    ? obj(Json.parse(parts[2].getBytes(StandardCharsets.UTF_8))) : Map.of();
+        for (Map<String, Object> k : parityManifest(dir)) {
+            String name = (String) k.get("name");
+            String kind = (String) k.get("kind");
+            Map<String, Object> ctx = Contract.isObj(k.get("context")) ? obj(k.get("context")) : Map.of();
             byte[] bytes = Files.readAllBytes(dir.resolve(name + ".bin"));
             Contract.Result res = kind.equals("event") ? c.validateEventBytes(bytes, ctx) : c.validateBundleBytes(bytes, ctx);
+            String line;
             if (res.reason != null || res.output == null) {
-                out.add(name + "\treject:" + res.reason + "\t-");
+                line = name + "\treject:" + res.reason + "\t-";
             } else {
                 boolean bundle = kind.equals("bundle");
-                out.add(name + "\t" + res.verdict + "\t"
-                        + ParityCanonical.outputDigest(res.output, bundle ? c.forwardedForm(res.output) : null, bundle));
+                line = name + "\t" + res.verdict + "\t"
+                        + ParityCanonical.outputDigest(res.output, bundle ? c.forwardedForm(res.output) : null, bundle);
             }
+            assertEquals(name + "\t" + k.get("verdict") + "\t" + k.get("output"), line,
+                    dir.getFileName() + ": " + name + " differs from manifest expectation");
+            out.add(line);
         }
         return out;
     }

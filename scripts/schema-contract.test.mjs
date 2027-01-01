@@ -3,7 +3,8 @@
 // checked for shape here and executed in T2/T5; log and GameTest fixtures in T3/T6.
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { createHash } from "node:crypto";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { outputDigest } from "./parity-canonical.mjs";
@@ -358,27 +359,66 @@ const ORDER = `${ROOT}/schema/parity/rejection-order`;
 function parityLines() {
   return [...parityDir(PARITY), ...parityDir(ORDER)];
 }
-function parityDir(dir) {
-  const rows = readFileSync(`${dir}/cases.txt`, "utf8").split("\n").filter((l) => l.trim() !== "");
-  return rows.map((line) => {
+/**
+ * ask-s7e7zk: manifest.json is the source of truth for a parity corpus. It lists every case with its kind,
+ * optional context, the SHA-256 of the .bin and the expected verdict[:reason] and output digest.
+ * cases.txt is kept, but only as a copy that must match the manifest. Fails on a missing manifest, a
+ * missing, truncated or modified .bin, an extra unlisted .bin, a duplicate name, or a cases.txt drift.
+ */
+function loadParityManifest(dir) {
+  const label = dir.split("/").pop();
+  assert.ok(existsSync(`${dir}/manifest.json`), `${label}: manifest.json missing`);
+  const m = JSON.parse(readFileSync(`${dir}/manifest.json`, "utf8"));
+  const cases = m.cases;
+  assert.ok(Array.isArray(cases) && cases.length > 0, `${label}: manifest has no cases`);
+  assert.equal(m.count, cases.length, `${label}: manifest count differs from its case list`);
+  const listed = new Set();
+  for (const k of cases) {
+    assert.match(k.name, /^[A-Za-z0-9._-]+$/, `${label}: bad case name ${k.name}`);
+    assert.ok(!listed.has(k.name), `${label}: duplicate case ${k.name}`);
+    listed.add(k.name);
+    assert.ok(k.kind === "bundle" || k.kind === "event", `${label}: bad kind for ${k.name}`);
+    assert.match(k.sha256, /^[0-9a-f]{64}$/, `${label}: bad sha256 for ${k.name}`);
+  }
+  const onDisk = readdirSync(dir).filter((f) => f.endsWith(".bin")).sort();
+  const extra = onDisk.filter((f) => !listed.has(f.slice(0, -4)));
+  assert.deepEqual(extra, [], `${label}: unlisted .bin files`);
+  for (const k of cases) {
+    assert.ok(existsSync(`${dir}/${k.name}.bin`), `${label}: ${k.name}.bin missing`);
+    const sha = createHash("sha256").update(readFileSync(`${dir}/${k.name}.bin`)).digest("hex");
+    assert.equal(sha, k.sha256, `${label}: ${k.name}.bin SHA-256 differs from manifest`);
+  }
+  // cases.txt kept in sync: same names, order, kinds and contexts as the manifest.
+  assert.ok(existsSync(`${dir}/cases.txt`), `${label}: cases.txt missing`);
+  const rows = readFileSync(`${dir}/cases.txt`, "utf8").split("\n").filter((l) => l.trim() !== "").map((line) => {
     const [name, kind, ctxRaw] = line.split("\t");
-    const ctx = ctxRaw ? JSON.parse(ctxRaw) : {};
-    const bytes = readFileSync(`${dir}/${name}.bin`);
+    return JSON.stringify([name, kind, ctxRaw ? JSON.parse(ctxRaw) : {}]);
+  });
+  const fromManifest = cases.map((k) => JSON.stringify([k.name, k.kind, k.context ?? {}]));
+  assert.deepEqual(rows, fromManifest, `${label}: cases.txt differs from manifest.json`);
+  return cases;
+}
+function parityDir(dir) {
+  return loadParityManifest(dir).map((k) => {
+    const ctx = k.context ?? {};
+    const bytes = readFileSync(`${dir}/${k.name}.bin`);
+    let line;
     try {
-      const r = kind === "event" ? validateEventBytes(c, bytes, ctx) : validateBundleBytes(c, bytes, ctx);
-      const digest = kind === "bundle" ? outputDigest(r.output, forwardedForm(c, r.output)) : outputDigest(r.output);
-      return `${name}\t${r.verdict}\t${digest}`;
+      const r = k.kind === "event" ? validateEventBytes(c, bytes, ctx) : validateBundleBytes(c, bytes, ctx);
+      const digest = k.kind === "bundle" ? outputDigest(r.output, forwardedForm(c, r.output)) : outputDigest(r.output);
+      line = `${k.name}\t${r.verdict}\t${digest}`;
     } catch (e) {
-      if (e instanceof Reject) return `${name}\treject:${e.reason}\t-`;
-      return `${name}\tCRASH:${e?.constructor?.name}\t-`;
+      if (e instanceof Reject) line = `${k.name}\treject:${e.reason}\t-`;
+      else line = `${k.name}\tCRASH:${e?.constructor?.name}\t-`;
     }
+    assert.equal(line, `${k.name}\t${k.verdict}\t${k.output}`, `${dir.split("/").pop()}: ${k.name} differs from manifest expectation`);
+    return line;
   });
 }
 
 test("parity corpus: Guardian's 100 fuzz cases are committed under schema/parity", () => {
-  const rows = readFileSync(`${PARITY}/cases.txt`, "utf8").split("\n").filter((l) => l.trim() !== "");
+  const rows = loadParityManifest(PARITY);
   assert.equal(rows.length, 100);
-  for (const line of rows) assert.ok(existsSync(`${PARITY}/${line.split("\t")[0]}.bin`), line);
   for (const l of parityLines()) assert.ok(!l.includes("CRASH"), l);
 });
 

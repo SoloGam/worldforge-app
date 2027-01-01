@@ -1,0 +1,126 @@
+{
+  "corpus": "rejection-order",
+  "note": "ask-s7e7zk: per-file SHA-256 and expected verdict[:reason] and output digest. Source of truth for this corpus; cases.txt is kept in sync and checked against it.",
+  "count": 17,
+  "cases": [
+    {
+      "name": "o01-bom-lone-surrogate-major2",
+      "kind": "bundle",
+      "sha256": "71990483d269e0c542b6ad86a596a39523996acf525ba47a256879991b1186a7",
+      "verdict": "reject:bom",
+      "output": "-"
+    },
+    {
+      "name": "o02-lone-surrogate-epoch10000-major2",
+      "kind": "bundle",
+      "sha256": "bf14ca2a2691433266e2b1b7bf02cab7183e35e2fc1a8a18b363e2dbc4423482",
+      "verdict": "reject:lone-surrogate",
+      "output": "-"
+    },
+    {
+      "name": "o03-bad-format-lone-surrogate",
+      "kind": "bundle",
+      "sha256": "dbbf8d28fb0a223fa7465cb13473302586c8f9505ce9419132d3c01c5e90dc52",
+      "verdict": "reject:lone-surrogate",
+      "output": "-"
+    },
+    {
+      "name": "o04-int-1.0-denylist",
+      "kind": "bundle",
+      "sha256": "6df1adaf8888a8fec4d1e43ddd86064cbccaa93fa2468979eb7b19098f061654",
+      "verdict": "reject:schema",
+      "output": "-"
+    },
+    {
+      "name": "o05-int-1.0-major2",
+      "kind": "bundle",
+      "sha256": "2893a459d6e7641e775a7d8cddf1bdab77930d3cc6d5dcb364ca0c384be57fe7",
+      "verdict": "reject:schema",
+      "output": "-"
+    },
+    {
+      "name": "o06-epoch10000-major2",
+      "kind": "bundle",
+      "sha256": "95f0cd9fcc019b0723b6ecc3724f2c68e24cf22202e1f08c307e3802c7cc12e5",
+      "verdict": "reject:epoch-cap",
+      "output": "-"
+    },
+    {
+      "name": "o07-nonascii-key-65-keys",
+      "kind": "bundle",
+      "sha256": "24446f6532ee3d84fa670f8d84254dec13a9377fefe0e69096550732f80c3b1f",
+      "verdict": "reject:too-many-keys",
+      "output": "-"
+    },
+    {
+      "name": "o08-schemaversion-major2-long",
+      "kind": "bundle",
+      "sha256": "1e639112a0bd8f3fa633a377e0406685503eb61cea49eeed74fbe36d083520de",
+      "verdict": "reject:schema",
+      "output": "-"
+    },
+    {
+      "name": "o09-array-lone-surrogate",
+      "kind": "bundle",
+      "sha256": "69119aac5ce42bc93c1667db0454297ffaa342c431efa2dfdf48af101c035106",
+      "verdict": "reject:lone-surrogate",
+      "output": "-"
+    },
+    {
+      "name": "o10-event-array-lone-surrogate",
+      "kind": "event",
+      "sha256": "69119aac5ce42bc93c1667db0454297ffaa342c431efa2dfdf48af101c035106",
+      "verdict": "reject:lone-surrogate",
+      "output": "-"
+    },
+    {
+      "name": "o11-event-lone-surrogate-tag-mismatch",
+      "kind": "event",
+      "sha256": "429fc765aa30b04be883fa8d7dd47fbfa9ee73d8aa91c96300997e9d224e9fe9",
+      "verdict": "reject:lone-surrogate",
+      "output": "-"
+    },
+    {
+      "name": "o12-event-int-1.0-denylist",
+      "kind": "event",
+      "sha256": "df1b9f8a63cca336704e5c2d64b79b937de2d8b78a6b79c4bd6d7e9a12c55db0",
+      "verdict": "reject:schema",
+      "output": "-"
+    },
+    {
+      "name": "o13-bom-bad-format",
+      "kind": "bundle",
+      "sha256": "54e0c6ed1a9f8009aecf6c790776e88adf5d29372229a11b530201bac9e0b084",
+      "verdict": "reject:bom",
+      "output": "-"
+    },
+    {
+      "name": "o14-epoch10000-denylist",
+      "kind": "bundle",
+      "sha256": "d8d0ecfb63498226a30a7253d5a4fada58d782b1609a7f24ce0d7665ec72e9ba",
+      "verdict": "reject:epoch-cap",
+      "output": "-"
+    },
+    {
+      "name": "o15-bad-format-lone-surrogate-loader",
+      "kind": "bundle",
+      "sha256": "6af18c314b5af334d39cdd9b3298ecceb4c3d7175e11fc94818643374d0cd00d",
+      "verdict": "reject:lone-surrogate",
+      "output": "-"
+    },
+    {
+      "name": "o16-major2-epoch10000-compact",
+      "kind": "bundle",
+      "sha256": "62f3bea66515bbed89348463f2d8a7ce0a58669bdad929bd713053966410546a",
+      "verdict": "reject:epoch-cap",
+      "output": "-"
+    },
+    {
+      "name": "o17-bad-format-offset-0.0",
+      "kind": "bundle",
+      "sha256": "c9c6a53a6b86810e0a75183cfb280144995e580d72b2d4d5c44d20cd8d47cc4d",
+      "verdict": "reject:schema",
+      "output": "-"
+    }
+  ]
+}

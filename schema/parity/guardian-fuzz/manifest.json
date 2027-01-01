@@ -1,0 +1,728 @@
+{
+  "corpus": "guardian-fuzz",
+  "note": "ask-s7e7zk: per-file SHA-256 and expected verdict[:reason] and output digest. Source of truth for this corpus; cases.txt is kept in sync and checked against it.",
+  "count": 100,
+  "cases": [
+    {
+      "name": "esc-name",
+      "kind": "bundle",
+      "sha256": "ad56831057a743fb4f78059b3925496297a74aa5f929c583f5bc8fa6e9a5f89b",
+      "verdict": "reject:denylisted-field",
+      "output": "-"
+    },
+    {
+      "name": "esc-uuid",
+      "kind": "bundle",
+      "sha256": "88033f23116c37881d2ed2a60adcfee7c94408bbaa0bdfcd6f7c208b0d6a261c",
+      "verdict": "reject:denylisted-field",
+      "output": "-"
+    },
+    {
+      "name": "esc-player_id",
+      "kind": "bundle",
+      "sha256": "5b868c1085098a61d9499ac9e446cffb3e8b8f7b4c2d351641443d1e44e2c58c",
+      "verdict": "reject:denylisted-field",
+      "output": "-"
+    },
+    {
+      "name": "esc-non-ascii-dotted-I",
+      "kind": "bundle",
+      "sha256": "c463c3e8b2799a5fb4d9c38946eb05ffab5425e01d3e202b162f677e74d7ee85",
+      "verdict": "reject:non-ascii-key",
+      "output": "-"
+    },
+    {
+      "name": "esc-non-ascii-fullwidth",
+      "kind": "bundle",
+      "sha256": "c034bb5898b9f0e6ead7184f489f0545ff071cd5115882aa745c3d1f54f2dde6",
+      "verdict": "reject:non-ascii-key",
+      "output": "-"
+    },
+    {
+      "name": "esc-ascii-unknown",
+      "kind": "bundle",
+      "sha256": "3dfa31b9dc07b42e645dff835b5d24f0d37fbf9ce9ebbd21760d9e243aa399b6",
+      "verdict": "accept-stripped",
+      "output": "c8821ccbd5c53b3619ea9e494be3401297e273be26c5adee347e08f9c720afb2"
+    },
+    {
+      "name": "dup-unknown",
+      "kind": "bundle",
+      "sha256": "3b0e5b2efff9e53878924145a276e133112526d52532ca867e67bd1609310f3d",
+      "verdict": "reject:duplicate-key",
+      "output": "-"
+    },
+    {
+      "name": "dup-escaped-name",
+      "kind": "bundle",
+      "sha256": "71e49acf50016f60bdf5a6c4fbde546a8fe7a86f46007b176bf5dc76225bea13",
+      "verdict": "reject:duplicate-key",
+      "output": "-"
+    },
+    {
+      "name": "dup-escaped-offset",
+      "kind": "bundle",
+      "sha256": "6629138ebd6640af3d362d61c32f3e324ea9264276d35fa12894ecc218c446a5",
+      "verdict": "reject:duplicate-key",
+      "output": "-"
+    },
+    {
+      "name": "dup-format",
+      "kind": "bundle",
+      "sha256": "e8a9cdc2de0660ede54469662893d152d27de25c656bc4c28b510e2ebf0e7fec",
+      "verdict": "reject:duplicate-key",
+      "output": "-"
+    },
+    {
+      "name": "proto-envelope",
+      "kind": "bundle",
+      "sha256": "fa216b38272a17049dea68d5b6456e51a8cf45a594ba6ec103fcb9e484c050ac",
+      "verdict": "accept-stripped",
+      "output": "c8821ccbd5c53b3619ea9e494be3401297e273be26c5adee347e08f9c720afb2"
+    },
+    {
+      "name": "proto-payload",
+      "kind": "bundle",
+      "sha256": "b5ef898c0e82366fef34d3baeef70ee963daa7edc90dd5c318a521fd775e1ecc",
+      "verdict": "accept-stripped",
+      "output": "c8821ccbd5c53b3619ea9e494be3401297e273be26c5adee347e08f9c720afb2"
+    },
+    {
+      "name": "constructor-payload",
+      "kind": "bundle",
+      "sha256": "09f1e118ec84d74e4b1f6f3fe97245d247ece7db1a20b72bfe434b12995627de",
+      "verdict": "accept-stripped",
+      "output": "c8821ccbd5c53b3619ea9e494be3401297e273be26c5adee347e08f9c720afb2"
+    },
+    {
+      "name": "toString-payload",
+      "kind": "bundle",
+      "sha256": "5ffd7c983b10bd1bad853ca7561e6db186f1e8300d057608cf6e5f2de932bf93",
+      "verdict": "accept-stripped",
+      "output": "c8821ccbd5c53b3619ea9e494be3401297e273be26c5adee347e08f9c720afb2"
+    },
+    {
+      "name": "type-toString",
+      "kind": "bundle",
+      "sha256": "e124360d4b8a0c32e14cd388b7d14c1f0a4626035fc10f63635603a97479074f",
+      "verdict": "accept",
+      "output": "017db0bac860495f76d2ecfc3a914fc17ace877dbf979cc1f860cc5bb9d1251b"
+    },
+    {
+      "name": "type-constructor",
+      "kind": "bundle",
+      "sha256": "c97a5791c3c56f56a0a40ce3c5e65d31478d80303a0d800aae747b08231770c6",
+      "verdict": "accept",
+      "output": "5076e7cf4b202870fe29ca22a3446b3b954e5d95acdb413e0ca44d85c14667dc"
+    },
+    {
+      "name": "type-proto",
+      "kind": "bundle",
+      "sha256": "5304e56dd8af8b0a750e2ce133b96906bc437bf63012cae81a2972310641c189",
+      "verdict": "reject:opaque-type",
+      "output": "-"
+    },
+    {
+      "name": "placeholder-proto",
+      "kind": "bundle",
+      "sha256": "5a3df7402f7ede397046d1295a07c38a3db0efb7299905cf6f4850b958f1d26c",
+      "verdict": "reject:placeholder-shape",
+      "output": "-"
+    },
+    {
+      "name": "key-nul-in-name",
+      "kind": "bundle",
+      "sha256": "826f31686fd802380fe32c6b1dd60104ba8d20bff8dae98f4964d71205a8d876",
+      "verdict": "reject:invalid-key-char",
+      "output": "-"
+    },
+    {
+      "name": "key-space-trail",
+      "kind": "bundle",
+      "sha256": "c9b67107b6243d6851b460aab9aa1d6c112788c35fadc992c79b3bf99b5d94d4",
+      "verdict": "reject:invalid-key-char",
+      "output": "-"
+    },
+    {
+      "name": "key-space-lead",
+      "kind": "bundle",
+      "sha256": "1b8c670e3981078385f9e7bcd5d2dd95edb4b93afa58e77fdfdcc157b4fb65ac",
+      "verdict": "reject:invalid-key-char",
+      "output": "-"
+    },
+    {
+      "name": "key-tab-in-name",
+      "kind": "bundle",
+      "sha256": "7cf6097f5b1fab113cdf7815b65b6938d1b32ac099681366d492ba4128c88d64",
+      "verdict": "reject:invalid-key-char",
+      "output": "-"
+    },
+    {
+      "name": "key-del-in-name",
+      "kind": "bundle",
+      "sha256": "e0288d22f25fdb422cb8a87a051e093f612b4e8747a63bcdac8c0ba7d1b68293",
+      "verdict": "reject:invalid-key-char",
+      "output": "-"
+    },
+    {
+      "name": "key-empty",
+      "kind": "bundle",
+      "sha256": "180b5530245e05051058f99c0f8533d8fc9f2828cc0d47109855d323882cc727",
+      "verdict": "reject:invalid-key-char",
+      "output": "-"
+    },
+    {
+      "name": "key-raw-nul",
+      "kind": "bundle",
+      "sha256": "2f6acb5f20e56f87deccabdb4f071915b72c445c81b2747e6c5e2c7b8314e608",
+      "verdict": "reject:bad-json",
+      "output": "-"
+    },
+    {
+      "name": "norm-IP",
+      "kind": "bundle",
+      "sha256": "a4ec9b145c78fa123b16c366342094ca767ca5ccf253abb349c23f9a62b0966d",
+      "verdict": "reject:denylisted-field",
+      "output": "-"
+    },
+    {
+      "name": "norm-PLAYER-ID",
+      "kind": "bundle",
+      "sha256": "58fa8c8142df3af6a17162fb1610b768388b8aa7f793c5f34050217c77fd0756",
+      "verdict": "reject:denylisted-field",
+      "output": "-"
+    },
+    {
+      "name": "norm-dashes-underscores",
+      "kind": "bundle",
+      "sha256": "8ea79332ca30acf47c002d0cb5872aba92bee76e5652b2e217d180b0a6ffef55",
+      "verdict": "reject:denylisted-field",
+      "output": "-"
+    },
+    {
+      "name": "norm-GAME_PROFILE",
+      "kind": "bundle",
+      "sha256": "40168d5883bbe76eb4d723827e25ebfbe17808218aaf29babd08ab14c11c8122",
+      "verdict": "reject:denylisted-field",
+      "output": "-"
+    },
+    {
+      "name": "surrogate-pair-chat-ok",
+      "kind": "event",
+      "sha256": "59d80099af46f82a9ab2ac6b7e42aac81dbcad7c3dcc0481fc3e102e0542dadd",
+      "verdict": "accept",
+      "output": "292b224c314332fa878a4ad90fae953d4eb1298d39e794926df429dde6a724e9"
+    },
+    {
+      "name": "surrogate-pair-chat-256",
+      "kind": "event",
+      "sha256": "4cbbba30d4d368c14e888485b2146156acde1c6476c65b787a52d4924d1fed01",
+      "verdict": "accept",
+      "output": "cdef021cd15de58040b16f5ae2bba14477d9df633239954aee77c1300d36a9aa"
+    },
+    {
+      "name": "surrogate-pair-chat-257",
+      "kind": "event",
+      "sha256": "b41f16b946d7b5f85601a1f37bb8a392eae47b5f7def774cc7142855b75bf663",
+      "verdict": "reject:chat-too-long",
+      "output": "-"
+    },
+    {
+      "name": "surrogate-pair-key",
+      "kind": "bundle",
+      "sha256": "3d3ca5cdfb19da2a92ad21052a8ba43b8078f07596982bf5b0e6bf80dd730a05",
+      "verdict": "reject:non-ascii-key",
+      "output": "-"
+    },
+    {
+      "name": "lone-high-surrogate-key",
+      "kind": "bundle",
+      "sha256": "5135e1539a07e49ab2cf11660ca5f0cfced1f7f7b1bd6aabb94f99b39fd48eab",
+      "verdict": "reject:lone-surrogate",
+      "output": "-"
+    },
+    {
+      "name": "lone-low-surrogate-key",
+      "kind": "bundle",
+      "sha256": "076ac3cc07e6c39b1d821eee46b526acdae6c4e830a115f6b6f5d2aed7196b6e",
+      "verdict": "reject:lone-surrogate",
+      "output": "-"
+    },
+    {
+      "name": "lone-high-surrogate-val",
+      "kind": "event",
+      "sha256": "831b4b12e3a8e0e4550314f2f0607575af423c3f5d7b061a0f9763433ad7295c",
+      "verdict": "reject:lone-surrogate",
+      "output": "-"
+    },
+    {
+      "name": "depth-16-ok",
+      "kind": "bundle",
+      "sha256": "2f3a9af4b18e6f817d8659220888ec354f18b0ebd1849cce9d231faade0de78d",
+      "verdict": "accept-stripped",
+      "output": "c8821ccbd5c53b3619ea9e494be3401297e273be26c5adee347e08f9c720afb2"
+    },
+    {
+      "name": "depth-17-fail",
+      "kind": "bundle",
+      "sha256": "ec00fb89de023f429ae66ea297786e288ffbc96f3e1ce1ea8877bc9d4ec90944",
+      "verdict": "reject:too-deep",
+      "output": "-"
+    },
+    {
+      "name": "depth-16-denylist",
+      "kind": "bundle",
+      "sha256": "a163fe35570c281307cb9959d14da58eea94106f7ba4ca7942255588fff1b63d",
+      "verdict": "reject:denylisted-field",
+      "output": "-"
+    },
+    {
+      "name": "size-exact-262144",
+      "kind": "bundle",
+      "sha256": "bee22fe67f4fb66da7c9c58b6ab1ba1fc7286b7f5096585f20de2fa847bd9a02",
+      "verdict": "accept-stripped",
+      "output": "c8821ccbd5c53b3619ea9e494be3401297e273be26c5adee347e08f9c720afb2"
+    },
+    {
+      "name": "size-262145",
+      "kind": "bundle",
+      "sha256": "a9691eada43828a2832152fb47b3ae94d4960bfb4d7f899d1714e8f3fb932a62",
+      "verdict": "accept-stripped",
+      "output": "c8821ccbd5c53b3619ea9e494be3401297e273be26c5adee347e08f9c720afb2"
+    },
+    {
+      "name": "num-offset-0-dot-0",
+      "kind": "bundle",
+      "sha256": "8cb1af11a086c8e0910733e543b1e52d07ab8639449651c6e24290fb01ef7550",
+      "verdict": "reject:schema",
+      "output": "-"
+    },
+    {
+      "name": "num-offset-1e0",
+      "kind": "bundle",
+      "sha256": "6b4936f105fd6f6196ddf2388989c5755ccbc2e9e5ab2a083624f78edb7c3ca2",
+      "verdict": "reject:schema",
+      "output": "-"
+    },
+    {
+      "name": "num-coord-1e309",
+      "kind": "event",
+      "sha256": "0c8bab37c9fe06fab81b193d16aa31606023c09e04b290ed1a143ba5d7e31f7c",
+      "verdict": "reject:bad-json",
+      "output": "-"
+    },
+    {
+      "name": "num-coord-NaN",
+      "kind": "event",
+      "sha256": "6ae36e72527f584bd3dd46bd29ada2cce89af5bdbb2dc9259497c32e3275b963",
+      "verdict": "reject:bad-json",
+      "output": "-"
+    },
+    {
+      "name": "num-coord-arabic-digit",
+      "kind": "event",
+      "sha256": "4e3f6c88b70578dc4950c441ea17da6e95687fe2626102f72510e26a6c310662",
+      "verdict": "reject:bad-json",
+      "output": "-"
+    },
+    {
+      "name": "num-offset-max-safe",
+      "kind": "event",
+      "sha256": "a59a572927833f15ccf1e1650a8e323065bdc8ce79a46802570fa4c45e79e249",
+      "verdict": "accept",
+      "output": "d06d634a7e2373a95c105e5448f8fcdae7046da4f7d66f9c8835d03718ebcb7f"
+    },
+    {
+      "name": "num-offset-2pow53",
+      "kind": "event",
+      "sha256": "98603708a7ae5e0b08469c80afb567e33685e1010ae3c9d7837fc60f27fb7af7",
+      "verdict": "reject:schema",
+      "output": "-"
+    },
+    {
+      "name": "num-offset-2pow53-plus1",
+      "kind": "event",
+      "sha256": "47fc2c75d0d265a148159d83914e5aca55d876c475910c48271c8345a3e6203e",
+      "verdict": "reject:schema",
+      "output": "-"
+    },
+    {
+      "name": "bom-utf8-leading",
+      "kind": "bundle",
+      "sha256": "23428d897b5b6bec51ab4d4c80b0b20c2384ba16bf4a2a20dd4476113c07f786",
+      "verdict": "reject:bom",
+      "output": "-"
+    },
+    {
+      "name": "num-leading-zero",
+      "kind": "event",
+      "sha256": "6ec61c6c1b454079f0c51a88408f27166c3ac4a6eef6b216248ce3f67a01d63d",
+      "verdict": "reject:bad-json",
+      "output": "-"
+    },
+    {
+      "name": "opaque-disabled-cat",
+      "kind": "bundle",
+      "context": {
+        "receiverCategories": {
+          "npc": false
+        }
+      },
+      "sha256": "f565718bfa14a18584baa92a7a75d82cdface4161705d78df52c79cf4459862d",
+      "verdict": "accept",
+      "output": "6ca546cc7d96eb50c9f74f4f75ea2c03d8d356e8677e7c97e18920bee5bfe3f9"
+    },
+    {
+      "name": "opaque-denylist-top",
+      "kind": "bundle",
+      "sha256": "7fca5a6a2eb6540a8a0ad51ecd5bfd321a52114d6379b169222bdb8ca494157d",
+      "verdict": "reject:denylisted-field",
+      "output": "-"
+    },
+    {
+      "name": "placeholder-extra-unknown",
+      "kind": "bundle",
+      "sha256": "a3a3a1a1202fdfb1aa70137fb2e932e2330bdeefc260e8d3b6783dfa24f2927d",
+      "verdict": "reject:placeholder-shape",
+      "output": "-"
+    },
+    {
+      "name": "obj-65-keys",
+      "kind": "bundle",
+      "sha256": "646b55fb7dd91a9eff3b206a974380c71ef8c98bfac6124844ce9a59c89a40d8",
+      "verdict": "reject:too-many-keys",
+      "output": "-"
+    },
+    {
+      "name": "chat-pos-and-pref-off",
+      "kind": "event",
+      "context": {
+        "receiverCategories": {
+          "position_exact": false,
+          "player_ref": false
+        }
+      },
+      "sha256": "719b2bf60cce76a5c07d64b2e1012892303cccd688764449756ed7d6bf5fc99c",
+      "verdict": "accept-stripped",
+      "output": "18a1235b3c500874c05d197cf11c718da4ebce4afe4e88ea3fb1db982b0d5941"
+    },
+    {
+      "name": "chat-cat-off",
+      "kind": "event",
+      "context": {
+        "receiverCategories": {
+          "chat": false
+        }
+      },
+      "sha256": "719b2bf60cce76a5c07d64b2e1012892303cccd688764449756ed7d6bf5fc99c",
+      "verdict": "accept-stripped",
+      "output": "e0c18692ad5cfd79714fd3c3d438ad24e7f13b22c35ee8f99e07e059ee443e28"
+    },
+    {
+      "name": "bom-middle",
+      "kind": "bundle",
+      "sha256": "63f3c45f211b23938de56582f4e4ae40eab3c73edf0dd19c1a24c55c6a3256e3",
+      "verdict": "reject:bad-json",
+      "output": "-"
+    },
+    {
+      "name": "bom-middle-bytes",
+      "kind": "bundle",
+      "sha256": "75fa59e38677956b18f83009b0576ea906d2c5fa13f128ca60638e18edc963ca",
+      "verdict": "reject:bad-format",
+      "output": "-"
+    },
+    {
+      "name": "utf16le-bom",
+      "kind": "bundle",
+      "sha256": "e20829cdb156a2cd32c51d3f72c56612cc2d50b0292dfeed347fba2cb54a4f60",
+      "verdict": "reject:bad-utf8",
+      "output": "-"
+    },
+    {
+      "name": "utf16be-bom",
+      "kind": "bundle",
+      "sha256": "42b3fa2878c7c1e580d716624c5f59075f8ca9a93e2242134701f1574cbe1483",
+      "verdict": "reject:bad-utf8",
+      "output": "-"
+    },
+    {
+      "name": "bom-leading-again",
+      "kind": "bundle",
+      "sha256": "23428d897b5b6bec51ab4d4c80b0b20c2384ba16bf4a2a20dd4476113c07f786",
+      "verdict": "reject:bom",
+      "output": "-"
+    },
+    {
+      "name": "int-offset--0",
+      "kind": "bundle",
+      "sha256": "974cd73abe101830bb59cb4d62ba4d2fbc2c9ef89478380a44419bdce45ed87f",
+      "verdict": "accept",
+      "output": "c8821ccbd5c53b3619ea9e494be3401297e273be26c5adee347e08f9c720afb2"
+    },
+    {
+      "name": "int-offset-1E2",
+      "kind": "bundle",
+      "sha256": "8e91ef4efee0a2edc0763a43e94759ccbb10a0f5fee3c8df655afb9f0c122d63",
+      "verdict": "reject:schema",
+      "output": "-"
+    },
+    {
+      "name": "int-offset-1.0",
+      "kind": "bundle",
+      "sha256": "e53d09b91e189a2de175bab083c00e8dbc61e0361db8c3da323f6ab40fc2eede",
+      "verdict": "reject:schema",
+      "output": "-"
+    },
+    {
+      "name": "int-offset-1e0",
+      "kind": "bundle",
+      "sha256": "58733e2fb52d5e2b3ade00fe74b19c3d91e8ceafa156d519f94040cc5bd624b7",
+      "verdict": "reject:schema",
+      "output": "-"
+    },
+    {
+      "name": "int-offset--0.0",
+      "kind": "bundle",
+      "sha256": "a281700b0fa738d0db34383aed6ca1b9f2d34a2a1de54a922ce55a28bd60e1c2",
+      "verdict": "reject:schema",
+      "output": "-"
+    },
+    {
+      "name": "float-x--0",
+      "kind": "event",
+      "sha256": "e837dce2b77277e1ca0b6a3950d9c9d2456d8350804a9951020d06bc96da82d1",
+      "verdict": "accept",
+      "output": "1fa05569f2ed7db5ce76ddeac766df30a8faabca035dc27eb6b34499d2af24be"
+    },
+    {
+      "name": "float-x-1E2",
+      "kind": "event",
+      "sha256": "f1733b52d8372a0f27f0dd5ea98d3ec660797b1568cd4757da00f1bc6d171c83",
+      "verdict": "accept",
+      "output": "ebb1949b36a8b106ae863c2a6422df5d1e3d54e4c071e3dd2f6db27b160391f3"
+    },
+    {
+      "name": "float-x-1.0",
+      "kind": "event",
+      "sha256": "697951ef44ec6a1201c80b14eadc8ea1556c920da40b3c47dadd560fc35e76b9",
+      "verdict": "accept",
+      "output": "2829ca46a456a2c2f1c457872194f85adeded6ab0b54bc4f41e9fd4a2d18f575"
+    },
+    {
+      "name": "float-x-1e0",
+      "kind": "event",
+      "sha256": "49ac694104c5c8a918f652e125b143e869b710384d09739b7245d98a8edda824",
+      "verdict": "accept",
+      "output": "2829ca46a456a2c2f1c457872194f85adeded6ab0b54bc4f41e9fd4a2d18f575"
+    },
+    {
+      "name": "int-tick-1.0",
+      "kind": "event",
+      "sha256": "1dd072d6e2a5e770575080ddb8374a4c8b2190ae27556b48e640516206cc9704",
+      "verdict": "reject:schema",
+      "output": "-"
+    },
+    {
+      "name": "int-time-1e0",
+      "kind": "event",
+      "sha256": "750a7351bc67079212a0b37a69f033d77764534dae6a31f1c0b280bb39d8b2e1",
+      "verdict": "reject:schema",
+      "output": "-"
+    },
+    {
+      "name": "keys-64",
+      "kind": "bundle",
+      "sha256": "581fe4407257cfc84f9036cf8ead2a0b243bf4f21fd290ca212f0de54acfdd17",
+      "verdict": "accept-stripped",
+      "output": "c8821ccbd5c53b3619ea9e494be3401297e273be26c5adee347e08f9c720afb2"
+    },
+    {
+      "name": "keys-65",
+      "kind": "bundle",
+      "sha256": "a9cc73018ab3c50f38668c287ae9b245ac14c2a8bbbcec3fa3e5627aee419825",
+      "verdict": "reject:too-many-keys",
+      "output": "-"
+    },
+    {
+      "name": "keys-64-plus-dup",
+      "kind": "bundle",
+      "sha256": "e2c2cf1ce3cab483adc5c53493d096cadaae0a84d29302e69eb5f193dfe5ea70",
+      "verdict": "reject:duplicate-key",
+      "output": "-"
+    },
+    {
+      "name": "keys-65-plus-dup",
+      "kind": "bundle",
+      "sha256": "7e7310304295ebb986db7060945d2576559e1b118e9add7cb6c1778871fbf9da",
+      "verdict": "reject:duplicate-key",
+      "output": "-"
+    },
+    {
+      "name": "key-del",
+      "kind": "bundle",
+      "sha256": "85003675e869da4f97534388dc40d0276fa4d63ef0eb16659c32f31e68df84a9",
+      "verdict": "reject:invalid-key-char",
+      "output": "-"
+    },
+    {
+      "name": "key-space",
+      "kind": "bundle",
+      "sha256": "c976afa6abc6c4319c72e162d31a37523e7aa5390a879833c704cebb956b7ffa",
+      "verdict": "reject:invalid-key-char",
+      "output": "-"
+    },
+    {
+      "name": "key-tab",
+      "kind": "bundle",
+      "sha256": "73295495bdfcbd5448f22bb41b2985fecb4c96b6d59c74dea8d68aa96b66c94f",
+      "verdict": "reject:invalid-key-char",
+      "output": "-"
+    },
+    {
+      "name": "key-lone-high",
+      "kind": "bundle",
+      "sha256": "5135e1539a07e49ab2cf11660ca5f0cfced1f7f7b1bd6aabb94f99b39fd48eab",
+      "verdict": "reject:lone-surrogate",
+      "output": "-"
+    },
+    {
+      "name": "key-lone-low",
+      "kind": "bundle",
+      "sha256": "076ac3cc07e6c39b1d821eee46b526acdae6c4e830a115f6b6f5d2aed7196b6e",
+      "verdict": "reject:lone-surrogate",
+      "output": "-"
+    },
+    {
+      "name": "key-pair",
+      "kind": "bundle",
+      "sha256": "3d3ca5cdfb19da2a92ad21052a8ba43b8078f07596982bf5b0e6bf80dd730a05",
+      "verdict": "reject:non-ascii-key",
+      "output": "-"
+    },
+    {
+      "name": "chat-pair-256",
+      "kind": "event",
+      "sha256": "4cbbba30d4d368c14e888485b2146156acde1c6476c65b787a52d4924d1fed01",
+      "verdict": "accept",
+      "output": "cdef021cd15de58040b16f5ae2bba14477d9df633239954aee77c1300d36a9aa"
+    },
+    {
+      "name": "chat-pair-257",
+      "kind": "event",
+      "sha256": "b41f16b946d7b5f85601a1f37bb8a392eae47b5f7def774cc7142855b75bf663",
+      "verdict": "reject:chat-too-long",
+      "output": "-"
+    },
+    {
+      "name": "chat-ascii-256",
+      "kind": "event",
+      "sha256": "98ee3ac339b743c0ddc9b44adfff9c7a7f6cfa0a27c46c8c468ccf460d20605f",
+      "verdict": "accept",
+      "output": "93c8553ce259bf59201ca87ac2963f5f1af94b819f92577016f9c2c77942f559"
+    },
+    {
+      "name": "epoch-9999",
+      "kind": "bundle",
+      "sha256": "8c26875289e40b74d16bcc5b78804d6f92823837dfeba44a19a1d5b67629d545",
+      "verdict": "accept",
+      "output": "3ba4f0b4ad768cc850f956eb23a2a2d81a53cc4e0f9142913c4e60a3ad49da0c"
+    },
+    {
+      "name": "epoch-10000",
+      "kind": "bundle",
+      "sha256": "f2b10968ae0f4bfca6e38d499f8277056ae702f10c7d8a53e5d418d526d6bba3",
+      "verdict": "reject:epoch-cap",
+      "output": "-"
+    },
+    {
+      "name": "rollback-fixture",
+      "kind": "bundle",
+      "sha256": "0d0ddddb90d380cfc80c57b202c998dd8e4ccdc333ed3ec3a18d00ff897f07a2",
+      "verdict": "accept",
+      "output": "20329a5daf5d7ee683b0edb85a29c381845cea7efaa5a0b737651ddc82170d65"
+    },
+    {
+      "name": "cause-string-name",
+      "kind": "event",
+      "sha256": "5842e99cece1ca8eb22a78f32ce375503a49357a27f7a7ba22bc1c8cb2d17380",
+      "verdict": "reject:schema",
+      "output": "-"
+    },
+    {
+      "name": "cause-string-uuid",
+      "kind": "event",
+      "sha256": "d4a917a1cc33f885740dbf9d49ac26a4c2618ea4df15c9058b416cd0f9c613b1",
+      "verdict": "reject:schema",
+      "output": "-"
+    },
+    {
+      "name": "opaque-extra-keys",
+      "kind": "bundle",
+      "sha256": "d45e920ce0946af66ae2329306f0f38c4a9097d6e00aca69269ab96db99df33a",
+      "verdict": "accept",
+      "output": "0366ce39d6b107a25d1e0c7a7ead91a51b0b21383c4ebb1c71b23ee3a00fe78c"
+    },
+    {
+      "name": "opaque-extra-denylist",
+      "kind": "bundle",
+      "sha256": "68560801d4a83c4f445590d4b666338082ad2756a30b2d73633c6979e4f1f5cf",
+      "verdict": "reject:denylisted-field",
+      "output": "-"
+    },
+    {
+      "name": "bad-format-lone-surrogate",
+      "kind": "bundle",
+      "sha256": "7b0c340b8b1a3e2a1101e5b32797c991448ff6d7a6f90f0888070a14641b8cb1",
+      "verdict": "reject:lone-surrogate",
+      "output": "-"
+    },
+    {
+      "name": "opaque-disabled-again",
+      "kind": "bundle",
+      "context": {
+        "receiverCategories": {
+          "npc": false
+        }
+      },
+      "sha256": "f565718bfa14a18584baa92a7a75d82cdface4161705d78df52c79cf4459862d",
+      "verdict": "accept",
+      "output": "6ca546cc7d96eb50c9f74f4f75ea2c03d8d356e8677e7c97e18920bee5bfe3f9"
+    },
+    {
+      "name": "two-epoch-boundaries",
+      "kind": "bundle",
+      "sha256": "57485f3e5b84ce5631928da65a98cc62e8061883cb127ec95549404ea9ed77e8",
+      "verdict": "reject:multiple-epoch-boundaries",
+      "output": "-"
+    },
+    {
+      "name": "placeholder-between",
+      "kind": "bundle",
+      "sha256": "0514e41644d81c60b5d35215247ef19411f7f130e9dfdd4b05d886c7c261a660",
+      "verdict": "accept",
+      "output": "26f562116845d33d0f0dfcd2b28aae421e47bdd09121bf1856b94a341a95ee57"
+    },
+    {
+      "name": "placeholder-with-epoch",
+      "kind": "bundle",
+      "sha256": "d6626ea9aa36a4b5b6878406c27e58b135ca05c4fca783de443647d28b60a3ba",
+      "verdict": "reject:placeholder-shape",
+      "output": "-"
+    },
+    {
+      "name": "epoch-jump-across-placeholder",
+      "kind": "bundle",
+      "sha256": "e5ad66226208fd0305d901f55f4f684e2ec89a0d5fee480c078e7aec613905a4",
+      "verdict": "reject:epoch-without-rollback",
+      "output": "-"
+    },
+    {
+      "name": "placeholder-epoch-backwards",
+      "kind": "bundle",
+      "sha256": "2c3bc12ff96af20c39c2b79cc2ff40591186cce3a0302f586fbbed14e18dafbc",
+      "verdict": "reject:epoch-without-rollback",
+      "output": "-"
+    }
+  ]
+}
