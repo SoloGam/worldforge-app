@@ -338,24 +338,28 @@ function effectiveCategories(header, receiver) {
   return out;
 }
 
-function checkEpochs(events, kinds) {
-  for (let i = 1; i < events.length; i++) {
-    const prev = events[i - 1];
+function checkEpochs(events, kinds, headerEpoch) {
+  // S-N1: track the last NON-placeholder epoch, seeded from the envelope epoch, so a jump across a placeholder is caught.
+  let last = headerEpoch;
+  for (let i = 0; i < events.length; i++) {
+    if (kinds[i] === "placeholder") continue;
     const cur = events[i];
-    if (kinds[i] === "placeholder" || kinds[i - 1] === "placeholder") continue;
-    if (cur.epoch === prev.epoch) {
-      if (kinds[i] === "event" && cur.type === "Rollback") reject("rollback-epoch", "Rollback without epoch change");
-      continue;
+    const isRollback = kinds[i] === "event" && cur.type === "Rollback";
+    if (i === 0 && isRollback) {
+      // first event of the batch is a Rollback: its fromEpoch is not in the batch; payload checked below
+    } else if (cur.epoch === last) {
+      if (isRollback) reject("rollback-epoch", "Rollback without epoch change");
+    } else {
+      if (!isRollback) reject("epoch-without-rollback");
+      const p = cur.payload;
+      if (p.fromEpoch !== last) reject("rollback-epoch");
     }
-    if (kinds[i] !== "event" || cur.type !== "Rollback") reject("epoch-without-rollback");
-    const p = cur.payload;
-    if (p.toEpoch !== p.fromEpoch + 1 || cur.epoch !== p.toEpoch || p.fromEpoch !== prev.epoch) reject("rollback-epoch");
-    if (!(p.targetOffset < p.branchFromOffset) || p.branchFromOffset !== cur.offset) reject("rollback-target");
-  }
-  if (events.length && kinds[0] === "event" && events[0].type === "Rollback") {
-    const p = events[0].payload;
-    if (p.toEpoch !== p.fromEpoch + 1 || events[0].epoch !== p.toEpoch) reject("rollback-epoch");
-    if (!(p.targetOffset < p.branchFromOffset) || p.branchFromOffset !== events[0].offset) reject("rollback-target");
+    if (isRollback) {
+      const p = cur.payload;
+      if (p.toEpoch !== p.fromEpoch + 1 || cur.epoch !== p.toEpoch) reject("rollback-epoch");
+      if (!(p.targetOffset < p.branchFromOffset) || p.branchFromOffset !== cur.offset) reject("rollback-target");
+    }
+    last = cur.epoch;
   }
 }
 
@@ -441,7 +445,7 @@ export function validateBundle(c, doc, context = {}) {
   if (doc.events.length && doc.fromOffset !== doc.events[0].offset) reject("from-offset-mismatch");
   if (doc.events.length && "epoch" in doc.events[0] && doc.epoch !== doc.events[0].epoch) reject("epoch-mismatch");
   checkContinuity(doc.events);
-  checkEpochs(doc.events, kinds);
+  checkEpochs(doc.events, kinds, doc.epoch);
   if (context.storedNextOffset !== undefined && doc.events.length) {
     if (doc.events[0].offset > context.storedNextOffset) reject("upload-gap");
   }

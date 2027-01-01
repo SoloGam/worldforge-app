@@ -443,23 +443,24 @@ final class Contract {
         }
     }
 
-    void checkEpochs(List<Object> events, List<String> kinds) {
-        for (int i = 1; i < events.size(); i++) {
-            Map<String, Object> prev = obj(events.get(i - 1));
+    void checkEpochs(List<Object> events, List<String> kinds, Object headerEpoch) {
+        // S-N1: track the last NON-placeholder epoch, seeded from the envelope epoch, so a jump across a placeholder is caught.
+        Object last = headerEpoch;
+        for (int i = 0; i < events.size(); i++) {
+            if (kinds.get(i).equals("placeholder")) continue;
             Map<String, Object> cur = obj(events.get(i));
-            if (kinds.get(i).equals("placeholder") || kinds.get(i - 1).equals("placeholder")) continue;
             boolean isRollback = kinds.get(i).equals("event") && "Rollback".equals(cur.get("type"));
-            if (deepEquals(cur.get("epoch"), prev.get("epoch"))) {
+            if (i == 0 && isRollback) {
+                // first event of the batch is a Rollback: its fromEpoch is not in the batch
+            } else if (deepEquals(cur.get("epoch"), last)) {
                 if (isRollback) reject("rollback-epoch");
-                continue;
+            } else {
+                if (!isRollback) reject("epoch-without-rollback");
+                Map<String, Object> p = obj(cur.get("payload"));
+                if (!deepEquals(p.get("fromEpoch"), last)) reject("rollback-epoch");
             }
-            if (!isRollback) reject("epoch-without-rollback");
-            checkRollback(cur);
-            Map<String, Object> p = obj(cur.get("payload"));
-            if (!deepEquals(p.get("fromEpoch"), prev.get("epoch"))) reject("rollback-epoch");
-        }
-        if (!events.isEmpty() && kinds.get(0).equals("event") && "Rollback".equals(obj(events.get(0)).get("type"))) {
-            checkRollback(obj(events.get(0)));
+            if (isRollback) checkRollback(cur);
+            last = cur.get("epoch");
         }
     }
 
@@ -515,7 +516,7 @@ final class Contract {
         if (!events.isEmpty() && !deepEquals(doc.get("fromOffset"), obj(events.get(0)).get("offset"))) reject("from-offset-mismatch");
         if (!events.isEmpty() && obj(events.get(0)).containsKey("epoch") && !deepEquals(doc.get("epoch"), obj(events.get(0)).get("epoch"))) reject("epoch-mismatch");
         checkContinuity(events);
-        checkEpochs(events, kinds);
+        checkEpochs(events, kinds, doc.get("epoch"));
         if (context != null && context.get("storedNextOffset") instanceof Long next && !events.isEmpty()) {
             if (lng(obj(events.get(0)).get("offset")) > next) reject("upload-gap");
         }

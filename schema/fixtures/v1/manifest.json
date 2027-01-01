@@ -1,7 +1,7 @@
 {
   "contract": "CONTRACT-v1",
   "fixtureSet": "v1",
-  "count": 100,
+  "count": 101,
   "fixtures": [
     {
       "id": "V01",
@@ -1405,6 +1405,16 @@
       "expect": "accept-stripped",
       "scope": "contract",
       "note": "F5 (ask-r6s4pn): unknown object with exactly 64 keys is accepted and stripped"
+    },
+    {
+      "id": "I67",
+      "file": "invalid/epoch-jump-across-placeholder.json",
+      "kind": "bundle",
+      "context": {},
+      "expect": "reject",
+      "rejectReason": "epoch-without-rollback",
+      "scope": "contract",
+      "note": "S-N1 (ask-vs47gd): envelope epoch 0, WorldStarted ep0, placeholder, WorldStopped ep5"
     }
   ]
 }
