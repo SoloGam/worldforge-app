@@ -262,10 +262,14 @@ export const auth = betterAuth({
   // `http://localhost`, so local dev still works.)
   advanced: {
     useSecureCookies: false,
-    // Honor X-Forwarded-Host / -Proto from the sandbox proxy. The dynamic
-    // baseURL still only accepts hosts in `allowedHosts` (preview wildcard +
-    // loopback); any other forwarded host falls back to localhost:8080.
-    trustedProxyHeaders: true,
+    // Honor X-Forwarded-Host / -Proto only under `vite dev` in the sandbox
+    // workspace (NODE_ENV=development and no deployer marker GROK_PROJECT_ID),
+    // which is where the live preview runs. Everywhere else forwarded headers
+    // are ignored and the Host header decides. The live preview also works
+    // from the Host header alone: the sandbox proxy passes the public
+    // *.grok-sandbox.com host as Host, and forceSandboxHttps pins https.
+    trustedProxyHeaders:
+      process.env.NODE_ENV === "development" && isWorkspacePreview(),
     defaultCookieAttributes: { secure: true, sameSite: "lax", path: "/" },
     cookies: {
       session_token: { name: SESSION_TOKEN_COOKIE },
