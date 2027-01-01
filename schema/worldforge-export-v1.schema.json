@@ -81,7 +81,7 @@
       },
       "additionalProperties": false,
       "propertyNames": {
-        "pattern": "^[\\x21-\\x7E]*$"
+        "pattern": "^[\\x21-\\x7E]+$"
       },
       "maxProperties": 64
     },
@@ -151,12 +151,12 @@
           "type": "object",
           "maxProperties": 0,
           "propertyNames": {
-            "pattern": "^[\\x21-\\x7E]*$"
+            "pattern": "^[\\x21-\\x7E]+$"
           }
         }
       },
       "propertyNames": {
-        "pattern": "^[\\x21-\\x7E]*$"
+        "pattern": "^[\\x21-\\x7E]+$"
       },
       "maxProperties": 64
     },
@@ -172,7 +172,7 @@
       },
       "additionalProperties": false,
       "propertyNames": {
-        "pattern": "^[\\x21-\\x7E]*$"
+        "pattern": "^[\\x21-\\x7E]+$"
       },
       "maxProperties": 64
     },
@@ -227,7 +227,7 @@
         }
       },
       "propertyNames": {
-        "pattern": "^[\\x21-\\x7E]*$"
+        "pattern": "^[\\x21-\\x7E]+$"
       },
       "maxProperties": 64
     },
@@ -255,7 +255,7 @@
             "type"
           ],
           "propertyNames": {
-            "pattern": "^[\\x21-\\x7E]*$"
+            "pattern": "^[\\x21-\\x7E]+$"
           },
           "maxProperties": 64
         },
@@ -392,7 +392,7 @@
         }
       },
       "propertyNames": {
-        "pattern": "^[\\x21-\\x7E]*$"
+        "pattern": "^[\\x21-\\x7E]+$"
       },
       "maxProperties": 64
     },
@@ -426,7 +426,7 @@
         }
       },
       "propertyNames": {
-        "pattern": "^[\\x21-\\x7E]*$"
+        "pattern": "^[\\x21-\\x7E]+$"
       },
       "maxProperties": 64
     },
@@ -441,7 +441,7 @@
         }
       },
       "propertyNames": {
-        "pattern": "^[\\x21-\\x7E]*$"
+        "pattern": "^[\\x21-\\x7E]+$"
       },
       "maxProperties": 64
     },
@@ -474,7 +474,7 @@
         }
       },
       "propertyNames": {
-        "pattern": "^[\\x21-\\x7E]*$"
+        "pattern": "^[\\x21-\\x7E]+$"
       },
       "maxProperties": 64
     },
@@ -489,7 +489,7 @@
         }
       },
       "propertyNames": {
-        "pattern": "^[\\x21-\\x7E]*$"
+        "pattern": "^[\\x21-\\x7E]+$"
       },
       "maxProperties": 64
     },
@@ -519,7 +519,7 @@
         }
       },
       "propertyNames": {
-        "pattern": "^[\\x21-\\x7E]*$"
+        "pattern": "^[\\x21-\\x7E]+$"
       },
       "maxProperties": 64
     },
@@ -550,7 +550,7 @@
         }
       },
       "propertyNames": {
-        "pattern": "^[\\x21-\\x7E]*$"
+        "pattern": "^[\\x21-\\x7E]+$"
       },
       "maxProperties": 64
     }

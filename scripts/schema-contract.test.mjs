@@ -126,15 +126,15 @@ export function evaluate(f) {
 
 const results = {};
 
-test("manifest lists all 107 fixtures (35 valid, 72 invalid) and every file exists", () => {
-  assert.equal(manifest.fixtures.length, 107);
+test("manifest lists all 109 fixtures (35 valid, 74 invalid) and every file exists", () => {
+  assert.equal(manifest.fixtures.length, 109);
   assert.equal(manifest.fixtures.filter((f) => f.file.startsWith("valid/")).length, 35);
-  assert.equal(manifest.fixtures.filter((f) => f.file.startsWith("invalid/")).length, 72);
-  assert.equal(new Set(manifest.fixtures.map((f) => f.file)).size, 107);
+  assert.equal(manifest.fixtures.filter((f) => f.file.startsWith("invalid/")).length, 74);
+  assert.equal(new Set(manifest.fixtures.map((f) => f.file)).size, 109);
   for (const f of manifest.fixtures) assert.ok(existsSync(`${FIX}/${f.file}`), f.file);
   const ids = manifest.fixtures.map((f) => f.id);
   for (let i = 1; i <= 35; i++) assert.ok(ids.includes(`V${String(i).padStart(2, "0")}`));
-  for (let i = 1; i <= 72; i++) assert.ok(ids.includes(`I${String(i).padStart(2, "0")}`));
+  for (let i = 1; i <= 74; i++) assert.ok(ids.includes(`I${String(i).padStart(2, "0")}`));
 });
 
 for (const f of manifest.fixtures) {

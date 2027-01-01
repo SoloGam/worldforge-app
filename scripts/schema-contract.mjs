@@ -205,7 +205,8 @@ function checkDenylist(c, v) {
     for (const k of Object.keys(v)) {
       if ([...k].some((ch) => ch.codePointAt(0) > 0x7f)) reject("non-ascii-key", k);
       // F5: keys are printable ASCII (no space, no control characters, no DEL).
-      if ([...k].some((ch) => ch.codePointAt(0) < 0x21 || ch.codePointAt(0) === 0x7f)) reject("invalid-key-char", k);
+      // G3: an empty key "" is not a printable-ASCII key either.
+      if (k.length === 0 || [...k].some((ch) => ch.codePointAt(0) < 0x21 || ch.codePointAt(0) === 0x7f)) reject("invalid-key-char", k);
       if (c.deny.has(normaliseKey(k))) reject("denylisted-field", k);
       checkDenylist(c, v[k]);
     }

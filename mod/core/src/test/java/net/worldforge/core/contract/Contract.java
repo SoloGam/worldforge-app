@@ -227,7 +227,8 @@ final class Contract {
             for (Object k : m.keySet()) {
                 if (!((String) k).chars().allMatch(ch -> ch < 0x80)) reject("non-ascii-key");
                 // F5: keys are printable ASCII (no space, no control characters, no DEL).
-                if (!((String) k).chars().allMatch(ch -> ch >= 0x21 && ch <= 0x7e)) reject("invalid-key-char");
+                // G3: an empty key "" is not a printable-ASCII key either.
+                if (((String) k).isEmpty() || !((String) k).chars().allMatch(ch -> ch >= 0x21 && ch <= 0x7e)) reject("invalid-key-char");
                 if (deny.contains(normaliseKey((String) k))) reject("denylisted-field");
                 checkDenylist(m.get(k));
             }

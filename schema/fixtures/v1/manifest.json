@@ -1,7 +1,7 @@
 {
   "contract": "CONTRACT-v1",
   "fixtureSet": "v1",
-  "count": 107,
+  "count": 109,
   "fixtures": [
     {
       "id": "V01",
@@ -1474,6 +1474,26 @@
       "rejectReason": "epoch-cap",
       "scope": "contract",
       "note": "N8 (ask-vs47gd): event epoch 10000"
+    },
+    {
+      "id": "I73",
+      "file": "invalid/empty-key.json",
+      "kind": "bundle",
+      "context": {},
+      "expect": "reject",
+      "rejectReason": "invalid-key-char",
+      "scope": "contract",
+      "note": "G3 (ask-y64hbz): empty key \"\" in an event payload"
+    },
+    {
+      "id": "I74",
+      "file": "invalid/empty-key-nested.json",
+      "kind": "bundle",
+      "context": {},
+      "expect": "reject",
+      "rejectReason": "invalid-key-char",
+      "scope": "contract",
+      "note": "G3 (ask-y64hbz): nested empty key \"\" inside an unknown object in an array"
     }
   ]
 }
