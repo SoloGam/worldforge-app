@@ -9,7 +9,7 @@ This repository contains two independent components:
 
 ## Web app
 
-Requirements: **Node.js >= 22.12** (see `engines` in `package.json`; `.nvmrc` selects Node 22, so `nvm use` works).
+Requirements: **Node.js 22 and npm 10** (see `engines` in `package.json`: `node >=22 <23`, `npm >=10 <11`; `.nvmrc` selects Node 22, so `nvm use` works). Use Node 22 with its bundled npm 10 (npm 10.9.9 was used to write `package-lock.json`). npm 11 rewrites the lockfile: `npm install --package-lock-only` drops the unused optional peer entry `nitro/node_modules/lru-cache`, and npm 10 adds it back, so running npm 11 produces a lockfile diff.
 
 ```bash
 npm ci              # install exact locked dependencies
