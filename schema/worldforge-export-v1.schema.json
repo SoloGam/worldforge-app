@@ -10,6 +10,11 @@
       "minimum": 0,
       "maximum": 9007199254740991
     },
+    "epoch": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9999
+    },
     "uuid": {
       "type": "string",
       "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
@@ -108,7 +113,7 @@
           "$ref": "#/$defs/uuid"
         },
         "epoch": {
-          "$ref": "#/$defs/safeInt"
+          "$ref": "#/$defs/epoch"
         },
         "fromOffset": {
           "$ref": "#/$defs/safeInt"
@@ -201,7 +206,7 @@
           "$ref": "#/$defs/safeInt"
         },
         "epoch": {
-          "$ref": "#/$defs/safeInt"
+          "$ref": "#/$defs/epoch"
         },
         "category": {
           "$ref": "#/$defs/category"
@@ -368,7 +373,7 @@
           "$ref": "#/$defs/safeInt"
         },
         "epoch": {
-          "$ref": "#/$defs/safeInt"
+          "$ref": "#/$defs/epoch"
         },
         "type": {
           "type": "string",
@@ -450,10 +455,10 @@
       ],
       "properties": {
         "fromEpoch": {
-          "$ref": "#/$defs/safeInt"
+          "$ref": "#/$defs/epoch"
         },
         "toEpoch": {
-          "$ref": "#/$defs/safeInt"
+          "$ref": "#/$defs/epoch"
         },
         "targetOffset": {
           "$ref": "#/$defs/safeInt"
