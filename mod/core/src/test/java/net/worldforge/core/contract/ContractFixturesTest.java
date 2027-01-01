@@ -10,6 +10,7 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
@@ -467,7 +468,19 @@ class ContractFixturesTest {
         assertEquals(new HashSet<>(javaLines), new HashSet<>(tsLines), "Java/TS verdict sets differ");
         List<String> javaParity = pb.toString().lines().toList();
         List<String> tsParity = Files.readAllLines(tsp);
-        assertEquals(57, javaParity.size(), "parity corpus size");
+        long guardian = Files.readAllLines(root.resolve("schema/parity/guardian-fuzz/cases.txt")).stream().filter(l -> !l.isBlank()).count();
+        long order = Files.readAllLines(root.resolve("schema/parity/rejection-order/cases.txt")).stream().filter(l -> !l.isBlank()).count();
+        assertEquals(57, guardian, "Guardian parity corpus size");
+        assertEquals(14, order, "rejection-order corpus size");
+        assertEquals(guardian + order, javaParity.size(), "parity corpus size");
+        // D3: each rejection-order case reports the first reason required by CONTRACT-v1 §12.
+        Map<String, String> javaByName = new HashMap<>();
+        for (String line : javaParity) javaByName.put(line.split("\t")[0], line.split("\t")[1]);
+        for (String line : Files.readAllLines(root.resolve("schema/parity/rejection-order/expected.txt"))) {
+            if (line.isBlank()) continue;
+            String[] parts = line.split("\t");
+            assertEquals(parts[1], javaByName.get(parts[0]), "§12 first reason: " + parts[0]);
+        }
         assertEquals(javaParity.size(), tsParity.size(), "TS parity count differs");
         assertEquals(tsParity, javaParity, "Java and TS parity corpus results differ");
         assertEquals(new HashSet<>(javaParity), new HashSet<>(tsParity), "Java/TS parity sets differ");
@@ -486,7 +499,14 @@ class ContractFixturesTest {
 
     @SuppressWarnings("unchecked")
     List<String> parityLines() throws IOException {
-        Path dir = root.resolve("schema/parity/guardian-fuzz");
+        List<String> out = parityDir(root.resolve("schema/parity/guardian-fuzz"));
+        // D3 (ask-u6nwb2): multi-error cases pinning the §12 rejection order (first reason).
+        out.addAll(parityDir(root.resolve("schema/parity/rejection-order")));
+        return out;
+    }
+
+    @SuppressWarnings("unchecked")
+    List<String> parityDir(Path dir) throws IOException {
         List<String> out = new ArrayList<>();
         for (String line : Files.readAllLines(dir.resolve("cases.txt"))) {
             if (line.isBlank()) continue;

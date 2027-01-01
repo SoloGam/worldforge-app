@@ -1,0 +1,14 @@
+o01-bom-lone-surrogate-major2	bundle	
+o02-lone-surrogate-epoch10000-major2	bundle	
+o03-bad-format-lone-surrogate	bundle	
+o04-int-1.0-denylist	bundle	
+o05-int-1.0-major2	bundle	
+o06-epoch10000-major2	bundle	
+o07-nonascii-key-65-keys	bundle	
+o08-schemaversion-major2-long	bundle	
+o09-array-lone-surrogate	bundle	
+o10-event-array-lone-surrogate	event	
+o11-event-lone-surrogate-tag-mismatch	event	
+o12-event-int-1.0-denylist	event	
+o13-bom-bad-format	bundle	
+o14-epoch10000-denylist	bundle	

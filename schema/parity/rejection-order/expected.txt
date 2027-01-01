@@ -1,0 +1,14 @@
+o01-bom-lone-surrogate-major2	reject:bom	BOM + lone surrogate + major 2
+o02-lone-surrogate-epoch10000-major2	reject:lone-surrogate	lone surrogate + epoch 10000 + major 2
+o03-bad-format-lone-surrogate	reject:lone-surrogate	bad format + lone surrogate (G1)
+o04-int-1.0-denylist	reject:schema	integer offset 1.0 + denylisted key
+o05-int-1.0-major2	reject:schema	integer offset 1.0 + major 2
+o06-epoch10000-major2	reject:epoch-cap	epoch 10000 + major 2
+o07-nonascii-key-65-keys	reject:too-many-keys	non-ASCII key + 66 keys in one object
+o08-schemaversion-major2-long	reject:schema	schemaVersion major 2 and longer than 64
+o09-array-lone-surrogate	reject:lone-surrogate	top-level array (not an object) holding a lone surrogate
+o10-event-array-lone-surrogate	reject:lone-surrogate	single event: top-level array holding a lone surrogate
+o11-event-lone-surrogate-tag-mismatch	reject:lone-surrogate	single event: lone surrogate + category tag mismatch
+o12-event-int-1.0-denylist	reject:schema	single event: integer offset 1.0 + denylisted key
+o13-bom-bad-format	reject:bom	BOM + bad format
+o14-epoch10000-denylist	reject:epoch-cap	epoch 10000 + denylisted key

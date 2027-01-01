@@ -353,12 +353,17 @@ function fixtureLine(f) {
 }
 
 const PARITY = `${ROOT}/schema/parity/guardian-fuzz`;
+// D3 (ask-u6nwb2): multi-error cases pinning the §12 rejection order (first reason).
+const ORDER = `${ROOT}/schema/parity/rejection-order`;
 function parityLines() {
-  const rows = readFileSync(`${PARITY}/cases.txt`, "utf8").split("\n").filter((l) => l.trim() !== "");
+  return [...parityDir(PARITY), ...parityDir(ORDER)];
+}
+function parityDir(dir) {
+  const rows = readFileSync(`${dir}/cases.txt`, "utf8").split("\n").filter((l) => l.trim() !== "");
   return rows.map((line) => {
     const [name, kind, ctxRaw] = line.split("\t");
     const ctx = ctxRaw ? JSON.parse(ctxRaw) : {};
-    const bytes = readFileSync(`${PARITY}/${name}.bin`);
+    const bytes = readFileSync(`${dir}/${name}.bin`);
     try {
       const r = kind === "event" ? validateEventBytes(c, bytes, ctx) : validateBundleBytes(c, bytes, ctx);
       const digest = kind === "bundle" ? outputDigest(r.output, forwardedForm(c, r.output)) : outputDigest(r.output);
@@ -375,6 +380,17 @@ test("parity corpus: Guardian's 57 fuzz cases are committed under schema/parity"
   assert.equal(rows.length, 57);
   for (const line of rows) assert.ok(existsSync(`${PARITY}/${line.split("\t")[0]}.bin`), line);
   for (const l of parityLines()) assert.ok(!l.includes("CRASH"), l);
+});
+
+test("rejection order (D3, ask-u6nwb2): multi-error cases report the first reason required by CONTRACT-v1 §12", () => {
+  const got = new Map(parityDir(ORDER).map((l) => l.split("\t")).map(([n, v]) => [n, v]));
+  const exp = readFileSync(`${ORDER}/expected.txt`, "utf8").split("\n").filter((l) => l.trim() !== "");
+  assert.equal(exp.length, 14);
+  assert.equal(got.size, exp.length);
+  for (const line of exp) {
+    const [n, v] = line.split("\t");
+    assert.equal(got.get(n), v, n);
+  }
 });
 
 test("N1 (ask-wf7ksr): keys are normalised (lowercase, remove _ and -) before the denylist match", () => {

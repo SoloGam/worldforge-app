@@ -175,6 +175,34 @@ final class Contract {
         }
     }
 
+    /**
+     * F3 / §12 step 3: integer-typed fields must be written as integer literals. A fraction or exponent form
+     * parses to a Double (an integer literal that does not fit a long also does, and is rejected later as
+     * out of range), so a Double on one of these fields is a non-integer lexical form. Same field list and
+     * order as the TS checkIntegerLexical.
+     */
+    static void checkIntegerLexical(Object doc, boolean bundle) {
+        if (!isObj(doc)) return;
+        Map<String, Object> d = obj(doc);
+        if (bundle) {
+            for (String k : List.of("epoch", "fromOffset", "exportedAt")) if (d.get(k) instanceof Double) reject("schema");
+            if (d.get("events") instanceof List<?> evs) for (Object e : evs) checkIntegerLexicalEvent(e);
+        } else {
+            checkIntegerLexicalEvent(d);
+        }
+    }
+
+    static void checkIntegerLexicalEvent(Object ev) {
+        if (!isObj(ev)) return;
+        Map<String, Object> e = obj(ev);
+        for (String k : List.of("offset", "epoch", "tick", "time")) if (e.get(k) instanceof Double) reject("schema");
+        if (e.get("causeIds") instanceof List<?> ids) for (Object id : ids) if (id instanceof Double) reject("schema");
+        if (isObj(e.get("payload"))) {
+            Map<String, Object> p = obj(e.get("payload"));
+            for (String k : List.of("logFormat", "fromEpoch", "toEpoch", "targetOffset", "branchFromOffset")) if (p.get(k) instanceof Double) reject("schema");
+        }
+    }
+
     /** N8: epochs are 0..9999 (cap of 10 000 epochs per world, §7). */
     static void checkEpochCap(Object doc, boolean bundle) {
         if (!isObj(doc)) return;
@@ -493,6 +521,8 @@ final class Contract {
         try {
             if (bytes.length > MAX_BYTES) reject("too-large");
             Object doc = Json.parse(bytes);
+            // §12 step 3: lexical checks on the received bytes, before the format and version checks.
+            checkIntegerLexical(doc, true);
             return validateBundle(doc, context);
         } catch (Json.Reject r) {
             return Result.reject(r.reason);
@@ -500,13 +530,17 @@ final class Contract {
     }
 
     Result validateBundle(Object doc0, Map<String, Object> context) {
+        // §12 step 3: lone surrogates and the epoch cap, before the format and version checks.
+        checkWellFormed(doc0);
+        checkEpochCap(doc0, true);
         if (!isObj(doc0)) reject("schema");
         Map<String, Object> doc = obj(doc0);
         if (!"worldforge-export".equals(doc.get("format"))) reject("bad-format");
         if (!(doc.get("schemaVersion") instanceof String sv) || !SEMVER.matcher(sv).matches()) reject("bad-schema-version");
+        // S-N3 / §12 step 4: schemaVersion length is checked before the major.
+        String svText = (String) doc.get("schemaVersion");
+        if (svText.codePointCount(0, svText.length()) > 64) reject("schema");
         if (!((String) doc.get("schemaVersion")).split("\\.")[0].equals("1")) reject("unsupported-major");
-        checkWellFormed(doc);
-        checkEpochCap(doc, true);
         checkDenylist(doc);
         int stripped = stripUnknown(doc);
         List<Object> events = doc.get("events") instanceof List<?> l ? arr(doc.get("events")) : new ArrayList<>();
@@ -562,10 +596,12 @@ final class Contract {
         try {
             if (bytes.length > MAX_BYTES) reject("too-large");
             Object e0 = Json.parse(bytes);
+            // §12 step 3: lone surrogates, integer lexical forms and the epoch cap, before any schema check.
+            checkWellFormed(e0);
+            checkIntegerLexical(e0, false);
+            checkEpochCap(e0, false);
             if (!isObj(e0)) reject("schema");
             Map<String, Object> e = obj(e0);
-            checkWellFormed(e);
-            checkEpochCap(e, false);
             checkDenylist(e);
             int stripped = stripEvent(e);
             Map<String, Boolean> enabled = receiverCategories(context);
