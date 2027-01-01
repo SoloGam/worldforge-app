@@ -24,17 +24,28 @@ const reject = (reason, detail) => {
 export function parseStrict(bytes) {
   let text;
   try {
-    text = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+    text = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(bytes);
   } catch {
     reject("bad-utf8");
   }
-  const p = { s: text, i: 0 };
+  if (text.charCodeAt(0) === 0xfeff) reject("bom", "leading UTF-8 BOM");
+  const p = { s: text, i: 0, nonInt: new WeakMap() };
   ws(p);
   const v = value(p, 1);
   ws(p);
   if (p.i !== p.s.length) reject("bad-json", "trailing data");
   return v;
 }
+/** F3: remember containers holding a number written with a fraction or exponent (lexical, lost after parsing). */
+export const NON_INTEGER_LEXICAL = new WeakMap();
+function markNonInt(p, container, key) {
+  let set = p.nonInt.get(container);
+  if (!set) p.nonInt.set(container, (set = new Set()));
+  set.add(key);
+  NON_INTEGER_LEXICAL.set(container, set);
+}
+export const isNonIntegerLexical = (container, key) => NON_INTEGER_LEXICAL.get(container)?.has(key) === true;
+
 function ws(p) {
   while (p.i < p.s.length && " \t\n\r".includes(p.s[p.i])) p.i++;
 }
@@ -56,6 +67,7 @@ function value(p, depth) {
     p.i += m[0].length;
     const n = Number(m[0]);
     if (!Number.isFinite(n)) reject("bad-json", "non-finite number");
+    if (m[2] !== undefined || m[3] !== undefined) p.nonIntLiteral = true;
     return n;
   }
   reject("bad-json", `unexpected character at ${p.i}`);
@@ -79,7 +91,10 @@ function object(p, depth) {
     if (p.s[p.i] !== ":") reject("bad-json", "expected :");
     p.i++;
     ws(p);
-    Object.defineProperty(out, k, { value: value(p, depth + 1), enumerable: true, writable: true, configurable: true });
+    p.nonIntLiteral = false;
+    const ov = value(p, depth + 1);
+    if (p.nonIntLiteral) markNonInt(p, out, k);
+    Object.defineProperty(out, k, { value: ov, enumerable: true, writable: true, configurable: true });
     ws(p);
     if (p.s[p.i] === ",") {
       p.i++;
@@ -102,7 +117,10 @@ function array(p, depth) {
   }
   for (;;) {
     ws(p);
-    out.push(value(p, depth + 1));
+    p.nonIntLiteral = false;
+    const av = value(p, depth + 1);
+    if (p.nonIntLiteral) markNonInt(p, out, out.length);
+    out.push(av);
     ws(p);
     if (p.s[p.i] === ",") {
       p.i++;
@@ -351,10 +369,27 @@ function ajvFail(validate, v) {
   if (!validate(v)) reject("schema", JSON.stringify(validate.errors?.slice(0, 3)));
 }
 
+
+/** F3: integer-typed fields must be written as integer literals (no fraction or exponent). */
+function checkIntegerLexical(doc, isBundle) {
+  const bad = (o, k) => isObj(o) && k in o && isNonIntegerLexical(o, k);
+  const checkEvent = (e) => {
+    if (!isObj(e)) return;
+    for (const k of ["offset", "epoch", "tick", "time"]) if (bad(e, k)) reject("schema", `${k} must be an integer literal`);
+    if (Array.isArray(e.causeIds)) e.causeIds.forEach((_, i) => { if (isNonIntegerLexical(e.causeIds, i)) reject("schema", "causeIds must be integer literals"); });
+    if (isObj(e.payload)) for (const k of ["logFormat", "fromEpoch", "toEpoch", "targetOffset", "branchFromOffset"]) if (bad(e.payload, k)) reject("schema", `${k} must be an integer literal`);
+  };
+  if (isBundle) {
+    for (const k of ["epoch", "fromOffset", "exportedAt"]) if (bad(doc, k)) reject("schema", `${k} must be an integer literal`);
+    if (Array.isArray(doc.events)) doc.events.forEach(checkEvent);
+  } else checkEvent(doc);
+}
+
 /** Validate a bundle. Returns { verdict, output, stripped }. Throws Reject. */
 export function validateBundleBytes(c, bytes, context = {}) {
   if (bytes.length > MAX_BYTES) reject("too-large");
   const doc = parseStrict(bytes);
+  checkIntegerLexical(doc, true);
   return validateBundle(c, doc, context);
 }
 
@@ -408,6 +443,7 @@ export function validateBundle(c, doc, context = {}) {
 export function validateEventBytes(c, bytes, context = {}) {
   if (bytes.length > MAX_BYTES) reject("too-large");
   const e = parseStrict(bytes);
+  checkIntegerLexical(e, false);
   if (!isObj(e)) reject("schema", "event is not an object");
   checkDenylist(c, e);
   const stripped = stripEvent(c, e);

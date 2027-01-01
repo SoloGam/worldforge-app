@@ -1,7 +1,7 @@
 {
   "contract": "CONTRACT-v1",
   "fixtureSet": "v1",
-  "count": 88,
+  "count": 93,
   "fixtures": [
     {
       "id": "V01",
@@ -1286,6 +1286,56 @@
       "rejectReason": "non-ascii-key",
       "scope": "contract",
       "note": "ask-3cbc73: Cyrillic a (U+0430) in аddress at envelope level"
+    },
+    {
+      "id": "I56",
+      "file": "invalid/bom-utf8-leading.json",
+      "kind": "bundle",
+      "context": {},
+      "expect": "reject",
+      "rejectReason": "bom",
+      "scope": "contract",
+      "note": "F3 (ask-r6s4pn): leading UTF-8 BOM rejected"
+    },
+    {
+      "id": "I57",
+      "file": "invalid/integer-lexical-offset-fraction.json",
+      "kind": "bundle",
+      "context": {},
+      "expect": "reject",
+      "rejectReason": "schema",
+      "scope": "contract",
+      "note": "F3 (ask-r6s4pn): offset written as 0.0"
+    },
+    {
+      "id": "I58",
+      "file": "invalid/integer-lexical-offset-exponent.json",
+      "kind": "bundle",
+      "context": {},
+      "expect": "reject",
+      "rejectReason": "schema",
+      "scope": "contract",
+      "note": "F3 (ask-r6s4pn): offset written as 0e0"
+    },
+    {
+      "id": "I59",
+      "file": "invalid/integer-lexical-offset-negative-zero-fraction.json",
+      "kind": "bundle",
+      "context": {},
+      "expect": "reject",
+      "rejectReason": "schema",
+      "scope": "contract",
+      "note": "F3 (ask-r6s4pn): offset written as -0.0"
+    },
+    {
+      "id": "I60",
+      "file": "invalid/integer-lexical-tick-exponent.json",
+      "kind": "bundle",
+      "context": {},
+      "expect": "reject",
+      "rejectReason": "schema",
+      "scope": "contract",
+      "note": "F3 (ask-r6s4pn): tick written as 1E2"
     }
   ]
 }

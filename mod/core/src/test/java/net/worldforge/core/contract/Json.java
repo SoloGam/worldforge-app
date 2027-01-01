@@ -34,6 +34,7 @@ final class Json {
         } catch (CharacterCodingException e) {
             throw new Reject("bad-utf8");
         }
+        if (!text.isEmpty() && text.charAt(0) == '\uFEFF') throw new Reject("bom");
         Parser p = new Parser(text);
         p.ws();
         Object v = p.value(1);
