@@ -1,8 +1,5 @@
 // Contract v1 validation pipeline (CONTRACT-v1 §12), used by scripts/schema-contract.test.mjs.
-// Order: byte cap -> strict parse (UTF-8, duplicate keys, depth) -> format/major ->
-// denylist (R1, any depth, before stripping) -> strip unknown fields -> schema (Ajv)
-// -> map checks (tag, categories, placeholder/opaque shape R2, pseudonyms) ->
-// category rules -> continuity and epoch rules.
+// Validation and rejection order: see CONTRACT-v1 §12.
 import { readFileSync } from "node:fs";
 import Ajv2020 from "ajv/dist/2020.js";
 

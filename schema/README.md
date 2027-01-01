@@ -10,16 +10,7 @@ Contract v1 is defined in the planning document `CONTRACT-v1.md` (WF-RB-010). Th
 
 ## Validation order (receivers)
 
-1. Pre-parse: content type, auth, streamed byte cap.
-2. Parse with depth <= 16, duplicate-key rejection and UTF-8 check.
-3. `format` and `schemaVersion` major check; a different major is rejected.
-4. Reject denylisted field names (R1, N1): each key is normalised (lowercased, then every `_` and `-` removed) before matching the normalised denylist, at any depth, including inside unknown objects and arrays and inside unknown event types. This runs **before** stripping, so a denylisted key is never silently stripped.
-5. Strip other unknown fields (only the count is logged).
-6. Schema validation, then field-category map checks: tag match, known categories, placeholder and opaque-record shape (R2), pseudonym format.
-7. Category rules: a disabled primary category becomes an offset-only placeholder; a disabled cross-category field is removed.
-8. Continuity and epoch rules.
-9. Receiver-side redaction (N3): repeat IP, UUID and pattern redaction on free text, before canonicalisation.
-10. Canonicalise (RFC 8785).
+See CONTRACT-v1 §12 for the validation and rejection order.
 
 ## Versioning
 
