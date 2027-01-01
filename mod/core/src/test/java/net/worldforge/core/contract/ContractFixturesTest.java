@@ -445,19 +445,67 @@ class ContractFixturesTest {
     @Test
     void javaAndTsAgree() throws IOException {
         StringBuilder sb = new StringBuilder();
-        for (Map<String, Object> f : fixtures) sb.append(f.get("id")).append('\t').append(evaluate(f).key()).append('\n');
+        for (Map<String, Object> f : fixtures) sb.append(f.get("id")).append('\t').append(fixtureLine(f)).append('\n');
         String dir = System.getenv("WF_CONTRACT_VERDICTS");
         Path out = dir != null && !dir.isBlank() ? Path.of(dir) : root.resolve("mod/core/build/contract");
         Files.createDirectories(out);
         Files.writeString(out.resolve("java-verdicts.tsv"), sb.toString());
-        Path ts = out.resolve("ts-verdicts.tsv");
+        StringBuilder pb = new StringBuilder();
+        for (String line : parityLines()) pb.append(line).append('\n');
+        Files.writeString(out.resolve("java-parity.tsv"), pb.toString());
         boolean required = "1".equals(System.getenv("WF_CONTRACT_REQUIRE_TS"));
-        if (!Files.exists(ts) && !required) return; // standalone ./gradlew build without a prior npm test
+        Path ts = out.resolve("ts-verdicts.tsv");
+        Path tsp = out.resolve("ts-parity.tsv");
+        if (!Files.exists(ts) && !Files.exists(tsp) && !required) return; // standalone ./gradlew build without a prior npm test
         assertTrue(Files.exists(ts), "ts-verdicts.tsv missing in " + out + " (run npm test first)");
+        assertTrue(Files.exists(tsp), "ts-parity.tsv missing in " + out + " (run npm test first)");
         List<String> tsLines = Files.readAllLines(ts);
         List<String> javaLines = sb.toString().lines().toList();
         assertEquals(fixtures.size(), tsLines.size(), "TS verdict count differs from manifest");
-        assertEquals(tsLines, javaLines, "Java and TS verdicts differ");
+        assertEquals(tsLines, javaLines, "Java and TS verdicts or outputs differ");
+        // Both directions: every Java line must be in the TS file and every TS line in the Java file.
+        assertEquals(new HashSet<>(javaLines), new HashSet<>(tsLines), "Java/TS verdict sets differ");
+        List<String> javaParity = pb.toString().lines().toList();
+        List<String> tsParity = Files.readAllLines(tsp);
+        assertEquals(57, javaParity.size(), "parity corpus size");
+        assertEquals(javaParity.size(), tsParity.size(), "TS parity count differs");
+        assertEquals(tsParity, javaParity, "Java and TS parity corpus results differ");
+        assertEquals(new HashSet<>(javaParity), new HashSet<>(tsParity), "Java/TS parity sets differ");
+    }
+
+    /** verdict[:reason] TAB output digest (stored output, plus forwarded form for bundles). */
+    String fixtureLine(Map<String, Object> f) throws IOException {
+        R r = evaluate(f);
+        String digest = "-";
+        if (r.output != null && !"reject".equals(r.verdict)) {
+            boolean bundle = "bundle".equals(f.get("kind"));
+            digest = ParityCanonical.outputDigest(r.output, bundle ? c.forwardedForm(r.output) : null, bundle);
+        }
+        return r.key() + "\t" + digest;
+    }
+
+    @SuppressWarnings("unchecked")
+    List<String> parityLines() throws IOException {
+        Path dir = root.resolve("schema/parity/guardian-fuzz");
+        List<String> out = new ArrayList<>();
+        for (String line : Files.readAllLines(dir.resolve("cases.txt"))) {
+            if (line.isBlank()) continue;
+            String[] parts = line.split("\t", -1);
+            String name = parts[0];
+            String kind = parts[1];
+            Map<String, Object> ctx = parts.length > 2 && !parts[2].isEmpty()
+                    ? obj(Json.parse(parts[2].getBytes(StandardCharsets.UTF_8))) : Map.of();
+            byte[] bytes = Files.readAllBytes(dir.resolve(name + ".bin"));
+            Contract.Result res = kind.equals("event") ? c.validateEventBytes(bytes, ctx) : c.validateBundleBytes(bytes, ctx);
+            if (res.reason != null || res.output == null) {
+                out.add(name + "\treject:" + res.reason + "\t-");
+            } else {
+                boolean bundle = kind.equals("bundle");
+                out.add(name + "\t" + res.verdict + "\t"
+                        + ParityCanonical.outputDigest(res.output, bundle ? c.forwardedForm(res.output) : null, bundle));
+            }
+        }
+        return out;
     }
 
     @Test

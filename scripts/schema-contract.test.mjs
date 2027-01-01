@@ -6,6 +6,7 @@ import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
+import { outputDigest } from "./parity-canonical.mjs";
 import { loadContract, parseStrict, validateBundle, validateBundleBytes, validateEventBytes, forwardedForm, normaliseKey, Reject } from "./schema-contract.mjs";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url)).replace(/\/$/, "");
@@ -334,11 +335,46 @@ test("javaAndTsAgree: write TS verdicts for the Java test", async () => {
   // Always written (default mod/core/build/contract), so the Java comparison can require it.
   const out = process.env.WF_CONTRACT_VERDICTS || ROOT + "/mod/core/build/contract";
   mkdirSync(out, { recursive: true });
-  const lines = manifest.fixtures.map((f) => {
-    const r = evaluate(f);
-    return `${f.id}\t${r.reason ? `${r.verdict}:${r.reason}` : r.verdict}`;
-  });
+  const lines = manifest.fixtures.map((f) => `${f.id}\t${fixtureLine(f)}`);
   writeFileSync(`${out}/ts-verdicts.tsv`, lines.join("\n") + "\n");
+  // Guardian fuzz corpus (non-contract parity cases) under schema/parity/guardian-fuzz.
+  writeFileSync(`${out}/ts-parity.tsv`, parityLines().join("\n") + "\n");
+});
+
+/** verdict[:reason] TAB output digest (stored output, plus forwarded form for bundles). */
+function fixtureLine(f) {
+  const r = evaluate(f);
+  const verdict = r.reason ? `${r.verdict}:${r.reason}` : r.verdict;
+  let digest = "-";
+  if (r.output !== undefined && r.output !== null && r.verdict !== "reject") {
+    digest = f.kind === "bundle" ? outputDigest(r.output, forwardedForm(c, r.output)) : outputDigest(r.output);
+  }
+  return `${verdict}\t${digest}`;
+}
+
+const PARITY = `${ROOT}/schema/parity/guardian-fuzz`;
+function parityLines() {
+  const rows = readFileSync(`${PARITY}/cases.txt`, "utf8").split("\n").filter((l) => l.trim() !== "");
+  return rows.map((line) => {
+    const [name, kind, ctxRaw] = line.split("\t");
+    const ctx = ctxRaw ? JSON.parse(ctxRaw) : {};
+    const bytes = readFileSync(`${PARITY}/${name}.bin`);
+    try {
+      const r = kind === "event" ? validateEventBytes(c, bytes, ctx) : validateBundleBytes(c, bytes, ctx);
+      const digest = kind === "bundle" ? outputDigest(r.output, forwardedForm(c, r.output)) : outputDigest(r.output);
+      return `${name}\t${r.verdict}\t${digest}`;
+    } catch (e) {
+      if (e instanceof Reject) return `${name}\treject:${e.reason}\t-`;
+      return `${name}\tCRASH:${e?.constructor?.name}\t-`;
+    }
+  });
+}
+
+test("parity corpus: Guardian's 57 fuzz cases are committed under schema/parity", () => {
+  const rows = readFileSync(`${PARITY}/cases.txt`, "utf8").split("\n").filter((l) => l.trim() !== "");
+  assert.equal(rows.length, 57);
+  for (const line of rows) assert.ok(existsSync(`${PARITY}/${line.split("\t")[0]}.bin`), line);
+  for (const l of parityLines()) assert.ok(!l.includes("CRASH"), l);
 });
 
 test("N1 (ask-wf7ksr): keys are normalised (lowercase, remove _ and -) before the denylist match", () => {
