@@ -421,6 +421,7 @@ export function validateBundle(c, doc, context = {}) {
   if (!isObj(doc)) reject("schema", "bundle is not an object");
   if (doc.format !== "worldforge-export") reject("bad-format");
   if (typeof doc.schemaVersion !== "string" || !SEMVER.test(doc.schemaVersion)) reject("bad-schema-version");
+  if ([...doc.schemaVersion].length > 64) reject("schema", "schemaVersion longer than 64");
   if (Number(doc.schemaVersion.split(".")[0]) !== 1) reject("unsupported-major");
   checkDenylist(c, doc);
   const stripped = stripUnknown(c, doc);

@@ -1,7 +1,7 @@
 {
   "contract": "CONTRACT-v1",
   "fixtureSet": "v1",
-  "count": 102,
+  "count": 103,
   "fixtures": [
     {
       "id": "V01",
@@ -1425,6 +1425,16 @@
       "rejectReason": "schema",
       "scope": "contract",
       "note": "S-N2 (ask-vs47gd): causeIds element is the string \"1\""
+    },
+    {
+      "id": "I69",
+      "file": "invalid/schema-version-too-long.json",
+      "kind": "bundle",
+      "context": {},
+      "expect": "reject",
+      "rejectReason": "schema",
+      "scope": "contract",
+      "note": "S-N3 (ask-vs47gd): schemaVersion of 66 chars"
     }
   ]
 }
