@@ -1,0 +1,20 @@
+pluginManagement {
+    repositories {
+        gradlePluginPortal()
+    }
+    plugins {
+        // Version comes from moddevgradle_version in gradle.properties.
+        id 'net.neoforged.moddev' version moddevgradle_version
+        id 'org.gradle.toolchains.foojay-resolver-convention' version foojay_resolver_version
+    }
+}
+
+plugins {
+    id 'org.gradle.toolchains.foojay-resolver-convention'
+}
+
+rootProject.name = 'worldforge'
+
+// Pure-Java simulation core: no Minecraft or NeoForge on its classpath, so it is
+// unit-testable on a plain JVM. The NeoForge mod (this root project) depends on it.
+include 'core'

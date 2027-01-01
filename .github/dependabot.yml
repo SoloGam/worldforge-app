@@ -3,12 +3,8 @@
 # Dependabot PRs go through the normal review chain and the required CI checks
 # (web, mod, audit, secrets, mod-source sync). Nothing here auto-merges them.
 #
-# Gradle (worldforge-mod/) is deliberately NOT configured: worldforge-mod/ must
-# stay byte-identical to the shipped worldforge-0.4.0 zip and the MOD_SOURCE
-# copy (the required "mod-source sync" check compares them byte for byte), and
-# Dependabot can only edit worldforge-mod/. Every Gradle PR would therefore fail
-# that check. Bump the mod's Gradle/ForgeGradle versions by hand, together with
-# a new release zip and MOD_SOURCE.
+# Gradle (mod/) is not configured yet; the v2 NeoForge mod pins its versions in
+# mod/gradle.properties.
 version: 2
 updates:
   # SHA-pinned actions in .github/workflows/: Dependabot bumps the SHA and the

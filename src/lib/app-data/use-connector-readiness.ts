@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { isFramed } from "./login.ts";
 import { getConnectorReadiness } from "./readiness.ts";
 import {
@@ -15,6 +15,11 @@ export type ConnectorWaitStatus =
   | "not_embedded";
 
 export const READINESS_PROBE_TIMEOUT_MS = 10_000;
+
+/** `useSyncExternalStore` subscribe for a value that never changes. */
+function subscribeNever(): () => void {
+  return () => {};
+}
 
 function withTimeout<T>(promise: Promise<T>, ms: number): Promise<T | null> {
   return new Promise((resolve) => {
@@ -53,7 +58,16 @@ export function useRefetchWhenConnectorReady(
 ): ConnectorWaitStatus {
   const refetchRef = useRef(refetch);
   const [timedOut, setTimedOut] = useState(false);
-  const [notEmbedded, setNotEmbedded] = useState(false);
+  // Derived from the browser environment, not stored: `isFramed()` never
+  // changes for a page, so read it through useSyncExternalStore (server
+  // snapshot `false`, matching the old initial state) instead of calling
+  // setState inside an effect.
+  const framed = useSyncExternalStore(
+    subscribeNever,
+    () => isFramed(),
+    () => true,
+  );
+  const notEmbedded = !framed;
 
   useEffect(() => {
     refetchRef.current = refetch;
@@ -62,8 +76,7 @@ export function useRefetchWhenConnectorReady(
   useEffect(() => {
     if (!waiting) return;
     if (!isFramed()) {
-      setNotEmbedded(true);
-      return () => setNotEmbedded(false);
+      return;
     }
     let cancelled = false;
     let refetching = false;

@@ -11,6 +11,34 @@ import { grokPwaPlugin } from "./scripts/grok-pwa-plugin.mjs";
 // @ts-expect-error JS plugin alongside the TS vite config
 import { appEnvPlugin } from "./scripts/app-env-plugin.mjs";
 import { isMigrationFile } from "./scripts/migration-plan.mjs";
+import { isAuthEnabled } from "./src/lib/auth/flag";
+
+/**
+ * Build-time evaluation of the `/api/auth/*` route gate.
+ *
+ * The route calls `isAuthEnabled(import.meta.env.VITE_AUTH_ENABLED)` so it
+ * shares the one flag definition in `src/lib/auth/flag.ts`. Bundlers replace
+ * `import.meta.env.VITE_AUTH_ENABLED` with a string literal but do not inline
+ * the imported helper, so without this plugin the `await import()` of the auth
+ * server would stay in an auth-off build. On `vite build`, replace that exact
+ * call with the literal `true` or `false`, computed with the same helper, so
+ * the bundler can drop the auth server when sign-in is off. Dev keeps the
+ * runtime call.
+ */
+const AUTH_FLAG_CALL = "isAuthEnabled(import.meta.env.VITE_AUTH_ENABLED)";
+function authFlagBuildPlugin(): Plugin {
+  return {
+    name: "worldforge:auth-flag-build",
+    apply: "build",
+    enforce: "pre",
+    transform(code, id) {
+      if (!id.replace(/\\/g, "/").includes("/src/routes/api/auth/")) return null;
+      if (!code.includes(AUTH_FLAG_CALL)) return null;
+      const on = isAuthEnabled(process.env.VITE_AUTH_ENABLED);
+      return { code: code.split(AUTH_FLAG_CALL).join(on ? "true" : "false"), map: null };
+    },
+  };
+}
 
 /** The files `src/lib/db.ts` globs — same directory, same non-recursive scope. */
 function hasGlobbedMigrations(root: string): boolean {
@@ -158,6 +186,7 @@ export default defineConfig(({ command, isPreview }) => ({
   },
   resolve: { tsconfigPaths: true },
   plugins: [
+    authFlagBuildPlugin(),
     pgliteBootstrapPlugin(),
     // Before tanstackStart so /auth/popup never falls through to the SPA.
     authPopupPlugin(),

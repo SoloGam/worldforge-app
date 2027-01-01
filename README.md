@@ -5,11 +5,11 @@ This repository contains two independent components:
 | Path | What | Toolchain |
 | --- | --- | --- |
 | `/` (repo root) | WorldForge web app (TanStack Start + Vite + React + TypeScript, Vercel output) | Node.js >= 22.12, npm |
-| `worldforge-mod/` | WorldForge Minecraft mod 0.4.0 (Minecraft 1.21.1, Forge 52.1.0) | JDK 21 (Gradle wrapper included) |
+| `mod/` | WorldForge Minecraft mod v2 (NeoForge, Minecraft 1.21.1) | JDK 21 (Gradle wrapper included) |
 
 ## Web app
 
-Requirements: **Node.js >= 22.12** (see `engines` in `package.json`; `.nvmrc` selects Node 22, so `nvm use` works).
+Requirements: **Node.js 22 and npm 10** (see `engines` in `package.json`: `node >=22 <23`, `npm >=10 <11`; `.nvmrc` selects Node 22, so `nvm use` works). Use Node 22 with its bundled npm 10 (npm 10.9.9 was used to write `package-lock.json`). npm 11 rewrites the lockfile: `npm install --package-lock-only` drops the unused optional peer entry `nitro/node_modules/lru-cache`, and npm 10 adds it back, so running npm 11 produces a lockfile diff.
 
 ```bash
 npm ci              # install exact locked dependencies
@@ -30,10 +30,10 @@ Notes:
 Requirements: **JDK 21** (`JAVA_HOME` must point at a JDK 21 install).
 
 ```bash
-cd worldforge-mod
-./gradlew build
+cd mod
+./gradlew build              # compiles, runs unit tests
+./gradlew runGameTestServer  # runs the GameTests
+./gradlew runServer          # dev dedicated server (needs run/eula.txt with eula=true)
 ```
 
-The jar is written to `worldforge-mod/build/libs/worldforge-0.4.0.jar`. The first run downloads Gradle, Minecraft mappings and Forge, so expect several minutes. The mod has no automated tests. See [worldforge-mod/README.md](worldforge-mod/README.md) for more details.
-
-The `worldforge-0.2.0` / `worldforge-0.3.0` source zips (repo root and `public/downloads/`) and `public/downloads/worldforge-0.4.0-forge-1.21.1.zip` are archived snapshots. They do not compile as-is against Forge 52.1.0 (`SavedData.Factory` needs a third `DataFixTypes` argument in 1.21.1).
+The jar is written to `mod/build/libs/worldforge-<version>.jar`; the version lives only in `mod/gradle.properties`. `mod/` is the single mod source: CI fails if a committed `*.zip`, a `worldforge-mod/` directory or a `MOD_SOURCE` copy reappears (`npm run check:no-mod-copies`). The v1 Forge mod and its source zips are kept under the `legacy-v1` tag.

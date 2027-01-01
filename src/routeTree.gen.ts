@@ -16,9 +16,9 @@ import { Route as DiscoveryRouteImport } from './routes/discovery'
 import { Route as EventsRouteImport } from './routes/events'
 import { Route as KnowledgeRouteImport } from './routes/knowledge'
 import { Route as RoadmapRouteImport } from './routes/roadmap'
-import { Route as SourceRouteImport } from './routes/source'
 import { Route as SystemsRouteImport } from './routes/systems'
 import { Route as WorldRouteImport } from './routes/world'
+import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -55,11 +55,6 @@ const RoadmapRoute = RoadmapRouteImport.update({
   path: '/roadmap',
   getParentRoute: () => rootRouteImport,
 } as any)
-const SourceRoute = SourceRouteImport.update({
-  id: '/source',
-  path: '/source',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const SystemsRoute = SystemsRouteImport.update({
   id: '/systems',
   path: '/systems',
@@ -68,6 +63,11 @@ const SystemsRoute = SystemsRouteImport.update({
 const WorldRoute = WorldRouteImport.update({
   id: '/world',
   path: '/world',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
+  id: '/api/auth/$',
+  path: '/api/auth/$',
   getParentRoute: () => rootRouteImport,
 } as any)
 
@@ -79,9 +79,9 @@ export interface FileRoutesByFullPath {
   '/events': typeof EventsRoute
   '/knowledge': typeof KnowledgeRoute
   '/roadmap': typeof RoadmapRoute
-  '/source': typeof SourceRoute
   '/systems': typeof SystemsRoute
   '/world': typeof WorldRoute
+  '/api/auth/$': typeof ApiAuthSplatRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -91,9 +91,9 @@ export interface FileRoutesByTo {
   '/events': typeof EventsRoute
   '/knowledge': typeof KnowledgeRoute
   '/roadmap': typeof RoadmapRoute
-  '/source': typeof SourceRoute
   '/systems': typeof SystemsRoute
   '/world': typeof WorldRoute
+  '/api/auth/$': typeof ApiAuthSplatRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -104,9 +104,9 @@ export interface FileRoutesById {
   '/events': typeof EventsRoute
   '/knowledge': typeof KnowledgeRoute
   '/roadmap': typeof RoadmapRoute
-  '/source': typeof SourceRoute
   '/systems': typeof SystemsRoute
   '/world': typeof WorldRoute
+  '/api/auth/$': typeof ApiAuthSplatRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -118,9 +118,9 @@ export interface FileRouteTypes {
     | '/events'
     | '/knowledge'
     | '/roadmap'
-    | '/source'
     | '/systems'
     | '/world'
+    | '/api/auth/$'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -130,9 +130,9 @@ export interface FileRouteTypes {
     | '/events'
     | '/knowledge'
     | '/roadmap'
-    | '/source'
     | '/systems'
     | '/world'
+    | '/api/auth/$'
   id:
     | '__root__'
     | '/'
@@ -142,9 +142,9 @@ export interface FileRouteTypes {
     | '/events'
     | '/knowledge'
     | '/roadmap'
-    | '/source'
     | '/systems'
     | '/world'
+    | '/api/auth/$'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -155,9 +155,9 @@ export interface RootRouteChildren {
   EventsRoute: typeof EventsRoute
   KnowledgeRoute: typeof KnowledgeRoute
   RoadmapRoute: typeof RoadmapRoute
-  SourceRoute: typeof SourceRoute
   SystemsRoute: typeof SystemsRoute
   WorldRoute: typeof WorldRoute
+  ApiAuthSplatRoute: typeof ApiAuthSplatRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -211,13 +211,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RoadmapRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/source': {
-      id: '/source'
-      path: '/source'
-      fullPath: '/source'
-      preLoaderRoute: typeof SourceRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/systems': {
       id: '/systems'
       path: '/systems'
@@ -232,6 +225,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WorldRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/auth/$': {
+      id: '/api/auth/$'
+      path: '/api/auth/$'
+      fullPath: '/api/auth/$'
+      preLoaderRoute: typeof ApiAuthSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -243,9 +243,9 @@ const rootRouteChildren: RootRouteChildren = {
   EventsRoute: EventsRoute,
   KnowledgeRoute: KnowledgeRoute,
   RoadmapRoute: RoadmapRoute,
-  SourceRoute: SourceRoute,
   SystemsRoute: SystemsRoute,
   WorldRoute: WorldRoute,
+  ApiAuthSplatRoute: ApiAuthSplatRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

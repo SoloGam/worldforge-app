@@ -18,20 +18,19 @@
 # CI fails on any tracked .gitleaksignore; own them anywhere so one in a PR is noticed.
 .gitleaksignore                 @SoloGam
 
-# Git attributes change how files are checked out and diffed (the mod-source
-# byte-exact check, and the gitleaks history scan's view of past commits).
+# Git attributes change how files are checked out and diffed (including the
+# gitleaks history scan's view of past commits).
 .gitattributes                  @SoloGam
 
 # Auth: the whole directory (shared live-preview client, server-side fallback,
 # session verification, middleware, and anything added there later).
 /src/lib/auth/                  @SoloGam
 
-# Mod-source sync check (script + test): the gate keeping worldforge-mod/, the
-# 0.4.0 zip and MOD_SOURCE identical. `*` matches within a file name
-# (gitignore syntax, supported by CODEOWNERS).
-/scripts/check-mod-source-sync*.mjs @SoloGam
-
 # Dependencies and the Node version: supply chain and Dependabot PRs.
 /package.json                   @SoloGam
 /package-lock.json              @SoloGam
 /.nvmrc                         @SoloGam
+
+# CI guard that keeps the v1 mod copies (worldforge-mod/, zips/archives, MOD_SOURCE) out.
+/scripts/check-no-mod-copies.mjs       @SoloGam
+/scripts/check-no-mod-copies.test.mjs  @SoloGam

@@ -3,7 +3,7 @@ name: CI
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [main, rebuild]
 
 # Read-only token for every job; nothing here writes to the repo.
 permissions:
@@ -36,7 +36,6 @@ jobs:
       - run: npm ci
       - run: npm run typecheck
       - run: npm run lint
-      # Includes scripts/check-mod-source-sync.test.mjs.
       - run: npm test
       # `npm run build` = vite build && npm run db:migrate. With DATABASE_URL
       # unset, scripts/migrate.mjs logs a skip and exits 0, so CI never touches
@@ -59,15 +58,28 @@ jobs:
           java-version: "21"
           cache: gradle
           cache-dependency-path: |
-            worldforge-mod/*.gradle
-            worldforge-mod/gradle.properties
-            worldforge-mod/gradle/wrapper/gradle-wrapper.properties
+            mod/*.gradle
+            mod/core/*.gradle
+            mod/gradle.properties
+            mod/gradle/wrapper/gradle-wrapper.properties
       - name: ./gradlew build
-        working-directory: worldforge-mod
+        working-directory: mod
         run: ./gradlew build --no-daemon
-      - name: Check the jar was produced
-        working-directory: worldforge-mod
-        run: ls -l build/libs/worldforge-0.4.0.jar
+      # The jar name carries the mod version from mod/gradle.properties, so find it
+      # by glob instead of hardcoding a version. Exactly one mod jar is expected
+      # (core/build/libs holds the plain core jar, which is bundled into the mod jar).
+      - name: Check the mod jar was produced
+        working-directory: mod
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          jars=(build/libs/*.jar)
+          if [ "${#jars[@]}" -ne 1 ]; then
+            echo "::error title=mod jar::expected exactly 1 jar in mod/build/libs, found ${#jars[@]}"
+            ls -la build/libs || true
+            exit 1
+          fi
+          ls -l "${jars[@]}"
 
   audit:
     name: audit (npm audit --audit-level=high)
@@ -176,8 +188,10 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      # The check uses only Node built-ins, so no npm ci and no cache.
+      # The check uses only Node built-ins and git, so no npm ci and no cache.
+      # Repurposed for v2: mod/ is the single mod source. Fails if a committed
+      # *.zip archive, a worldforge-mod/ directory or a MOD_SOURCE copy returns.
       - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
         with:
           node-version-file: .nvmrc
-      - run: npm run check:mod-source -- --verbose
+      - run: npm run check:no-mod-copies

@@ -32,7 +32,7 @@
  * components read the user via `@/lib/auth/use-current-user`; server functions get
  * a verified id via `@/lib/auth/middleware`.
  */
-import { betterAuth } from "better-auth";
+import { betterAuth, type BetterAuthPlugin } from "better-auth";
 import { bearer, genericOAuth } from "better-auth/plugins";
 import { tanstackStartCookies } from "better-auth/tanstack-start";
 import { getCookie } from "@tanstack/react-start/server";
@@ -190,6 +190,28 @@ const grokOAuthPlugin = authConfigured
     })
   : null;
 
+/**
+ * Sets `callbackPath` on the grok broker providers to the path the shared
+ * preview client is registered for. `callbackPath` is relative to the
+ * per-request baseURL, so the dynamic preview origin is kept. The served route
+ * (`src/routes/api/auth/$.ts`) maps the incoming legacy path back onto Better
+ * Auth's `/callback/:id` handler, which keeps state + PKCE validation intact.
+ */
+export const PREVIEW_CALLBACK_PREFIX = "/oauth2/callback/";
+function previewBrokerCallbackPath(): BetterAuthPlugin {
+  const ids = new Set<string>(GROK_PROVIDERS.map((p) => p.providerId));
+  return {
+    id: "preview-broker-callback-path",
+    init(ctx) {
+      for (const provider of ctx.socialProviders) {
+        if (ids.has(provider.id)) {
+          provider.callbackPath = `${PREVIEW_CALLBACK_PREFIX}${provider.id}`;
+        }
+      }
+    },
+  };
+}
+
 export const auth = betterAuth({
   baseURL,
   // Deployed apps inject BETTER_AUTH_SECRET. Preview: process-stable secret on
@@ -240,6 +262,14 @@ export const auth = betterAuth({
   // `http://localhost`, so local dev still works.)
   advanced: {
     useSecureCookies: false,
+    // Honor X-Forwarded-Host / -Proto only under `vite dev` in the sandbox
+    // workspace (NODE_ENV=development and no deployer marker GROK_PROJECT_ID),
+    // which is where the live preview runs. Everywhere else forwarded headers
+    // are ignored and the Host header decides. The live preview also works
+    // from the Host header alone: the sandbox proxy passes the public
+    // *.grok-sandbox.com host as Host, and forceSandboxHttps pins https.
+    trustedProxyHeaders:
+      process.env.NODE_ENV === "development" && isWorkspacePreview(),
     defaultCookieAttributes: { secure: true, sameSite: "lax", path: "/" },
     cookies: {
       session_token: { name: SESSION_TOKEN_COOKIE },
@@ -255,6 +285,15 @@ export const auth = betterAuth({
     // One genericOAuth provider per upstream (when auth is on), all federating
     // to the broker with the SAME client and differing only by the `idp` hint.
     ...(grokOAuthPlugin ? [grokOAuthPlugin] : []),
+
+    // Shared preview client: the broker only accepts the pre-1.7 callback path
+    // `/api/auth/oauth2/callback/<providerId>` (see `./preview`). Point the grok
+    // providers' callbackPath there so both the authorize `redirect_uri` and the
+    // token exchange use it. Only for the preview client; a deployed per-app
+    // client keeps Better Auth's default `/api/auth/callback/<providerId>`.
+    ...(brokerClient.configured && brokerClient.source === "preview"
+      ? [previewBrokerCallbackPath()]
+      : []),
 
     // Accept `Authorization: Bearer <session-token>` as an alternative to the
     // cookie. Needed for the LIVE PREVIEW: the app runs in an embedded iframe

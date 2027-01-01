@@ -2,7 +2,9 @@
  * Pick the broker OAuth client for `server.ts` (pure, dependency-free, so it is
  * unit-testable without loading Better Auth / pg / PGLite).
  *
- * - `VITE_AUTH_ENABLED=false` -> auth off (unchanged).
+ * - `VITE_AUTH_ENABLED` is "false" (see `isAuthEnabled` in `./flag`: `String(value)`
+ *   trimmed and lower-cased equals "false") -> auth off. Any other value,
+ *   including unset, leaves sign-in on, subject to the credential rules below.
  * - Both `GROK_AUTH_CLIENT_ID` and `GROK_AUTH_CLIENT_SECRET` set -> per-app client.
  * - Only one of them set -> fail closed. Never mixed with the preview values.
  * - Neither set -> the shared preview client ONLY in the sandbox live preview or
@@ -19,6 +21,8 @@
  * used here. Better Auth's dynamic baseURL still pins callbacks to the preview
  * allowlist + loopback.
  */
+
+import { isAuthEnabled } from "./flag.ts";
 
 export interface AuthClientCredentials {
   clientId: string;
@@ -50,7 +54,7 @@ export function resolveAuthClient(
   preview: AuthClientCredentials,
   { workspacePreview }: ResolveAuthClientOptions,
 ): AuthClientResolution {
-  if (read(env, "VITE_AUTH_ENABLED") === "false") {
+  if (!isAuthEnabled(env.VITE_AUTH_ENABLED)) {
     return { configured: false, reason: "disabled" };
   }
 

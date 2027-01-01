@@ -9,7 +9,6 @@ import {
   Map,
   Menu,
   Radio,
-  SquareStack,
   Swords,
 } from "lucide-react";
 import { type ReactNode, useEffect } from "react";
@@ -25,12 +24,11 @@ const NAV = [
   { to: "/systems", label: "Systems", icon: Swords },
   { to: "/world", label: "World", icon: Globe },
   { to: "/events", label: "Events", icon: Radio },
-  { to: "/source", label: "Source", icon: SquareStack },
   { to: "/config", label: "Config", icon: Cog },
   { to: "/roadmap", label: "Roadmap", icon: Map },
 ] as const;
 
-const MOBILE_PRIMARY = ["/", "/discovery", "/systems", "/source"] as const;
+const MOBILE_PRIMARY = ["/", "/discovery", "/systems", "/world"] as const;
 
 export function AppShell({ children }: { children: ReactNode }) {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
