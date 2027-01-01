@@ -1,7 +1,7 @@
 {
   "contract": "CONTRACT-v1",
   "fixtureSet": "v1",
-  "count": 103,
+  "count": 104,
   "fixtures": [
     {
       "id": "V01",
@@ -1435,6 +1435,16 @@
       "rejectReason": "schema",
       "scope": "contract",
       "note": "S-N3 (ask-vs47gd): schemaVersion of 66 chars"
+    },
+    {
+      "id": "I70",
+      "file": "invalid/two-epoch-boundaries.json",
+      "kind": "bundle",
+      "context": {},
+      "expect": "reject",
+      "rejectReason": "multiple-epoch-boundaries",
+      "scope": "contract",
+      "note": "N7 (ask-vs47gd): two Rollback events in one batch"
     }
   ]
 }

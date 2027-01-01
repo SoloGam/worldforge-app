@@ -343,8 +343,11 @@ function effectiveCategories(header, receiver) {
 function checkEpochs(events, kinds, headerEpoch) {
   // S-N1: track the last NON-placeholder epoch, seeded from the envelope epoch, so a jump across a placeholder is caught.
   let last = headerEpoch;
+  // N7: a batch may cross at most one epoch boundary (one Rollback).
+  let boundaries = 0;
   for (let i = 0; i < events.length; i++) {
     if (kinds[i] === "placeholder") continue;
+    if (kinds[i] === "event" && events[i].type === "Rollback" && ++boundaries > 1) reject("multiple-epoch-boundaries");
     const cur = events[i];
     const isRollback = kinds[i] === "event" && cur.type === "Rollback";
     if (i === 0 && isRollback) {

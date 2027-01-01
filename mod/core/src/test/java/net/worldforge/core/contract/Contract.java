@@ -446,8 +446,11 @@ final class Contract {
     void checkEpochs(List<Object> events, List<String> kinds, Object headerEpoch) {
         // S-N1: track the last NON-placeholder epoch, seeded from the envelope epoch, so a jump across a placeholder is caught.
         Object last = headerEpoch;
+        // N7: a batch may cross at most one epoch boundary (one Rollback).
+        int boundaries = 0;
         for (int i = 0; i < events.size(); i++) {
             if (kinds.get(i).equals("placeholder")) continue;
+            if (kinds.get(i).equals("event") && "Rollback".equals(obj(events.get(i)).get("type")) && ++boundaries > 1) reject("multiple-epoch-boundaries");
             Map<String, Object> cur = obj(events.get(i));
             boolean isRollback = kinds.get(i).equals("event") && "Rollback".equals(cur.get("type"));
             if (i == 0 && isRollback) {

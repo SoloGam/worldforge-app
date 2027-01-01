@@ -217,17 +217,17 @@ class ContractFixturesTest {
 
     @Test
     void manifestListsAllFixtures() {
-        assertEquals(103, fixtures.size());
+        assertEquals(104, fixtures.size());
         assertEquals(34, fixtures.stream().filter(f -> ((String) f.get("file")).startsWith("valid/")).count());
-        assertEquals(69, fixtures.stream().filter(f -> ((String) f.get("file")).startsWith("invalid/")).count());
+        assertEquals(70, fixtures.stream().filter(f -> ((String) f.get("file")).startsWith("invalid/")).count());
         Set<Object> files = new HashSet<>();
         for (Map<String, Object> f : fixtures) {
             files.add(f.get("file"));
             assertTrue(Files.exists(fix.resolve((String) f.get("file"))), (String) f.get("file"));
         }
-        assertEquals(103, files.size());
+        assertEquals(104, files.size());
         for (int i = 1; i <= 34; i++) assertTrue(byId(String.format("V%02d", i)) != null);
-        for (int i = 1; i <= 69; i++) assertTrue(byId(String.format("I%02d", i)) != null);
+        for (int i = 1; i <= 70; i++) assertTrue(byId(String.format("I%02d", i)) != null);
     }
 
     @Test
