@@ -1,12 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowUpRight, Download, RefreshCw } from "lucide-react";
+import { ArrowUpRight, RefreshCw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { knowledgeCounts } from "@/lib/worldforge/engine";
 import { useEngine } from "@/lib/worldforge/store";
 
 export const Route = createFileRoute("/")({ component: CorePage });
-
-const ZIP = "/downloads/worldforge-0.4.0-forge-1.21.1.zip";
 
 const LAYERS = [
   {
@@ -22,7 +20,7 @@ const LAYERS = [
   {
     name: "WorldForge Core",
     hint: "Services, logging, bootstrap, API façade",
-    to: "/source",
+    to: "/systems",
   },
   {
     name: "World / simulation",
@@ -83,12 +81,6 @@ function CorePage() {
           <Button variant="secondary" onClick={discover}>
             <RefreshCw className="size-4" />
             Rediscover
-          </Button>
-          <Button variant="ghost" asChild>
-            <a href={ZIP}>
-              <Download className="size-4" />
-              Gradle project
-            </a>
           </Button>
         </div>
       </header>

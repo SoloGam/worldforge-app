@@ -16,7 +16,6 @@ import { Route as DiscoveryRouteImport } from './routes/discovery'
 import { Route as EventsRouteImport } from './routes/events'
 import { Route as KnowledgeRouteImport } from './routes/knowledge'
 import { Route as RoadmapRouteImport } from './routes/roadmap'
-import { Route as SourceRouteImport } from './routes/source'
 import { Route as SystemsRouteImport } from './routes/systems'
 import { Route as WorldRouteImport } from './routes/world'
 
@@ -55,11 +54,6 @@ const RoadmapRoute = RoadmapRouteImport.update({
   path: '/roadmap',
   getParentRoute: () => rootRouteImport,
 } as any)
-const SourceRoute = SourceRouteImport.update({
-  id: '/source',
-  path: '/source',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const SystemsRoute = SystemsRouteImport.update({
   id: '/systems',
   path: '/systems',
@@ -79,7 +73,6 @@ export interface FileRoutesByFullPath {
   '/events': typeof EventsRoute
   '/knowledge': typeof KnowledgeRoute
   '/roadmap': typeof RoadmapRoute
-  '/source': typeof SourceRoute
   '/systems': typeof SystemsRoute
   '/world': typeof WorldRoute
 }
@@ -91,7 +84,6 @@ export interface FileRoutesByTo {
   '/events': typeof EventsRoute
   '/knowledge': typeof KnowledgeRoute
   '/roadmap': typeof RoadmapRoute
-  '/source': typeof SourceRoute
   '/systems': typeof SystemsRoute
   '/world': typeof WorldRoute
 }
@@ -104,7 +96,6 @@ export interface FileRoutesById {
   '/events': typeof EventsRoute
   '/knowledge': typeof KnowledgeRoute
   '/roadmap': typeof RoadmapRoute
-  '/source': typeof SourceRoute
   '/systems': typeof SystemsRoute
   '/world': typeof WorldRoute
 }
@@ -118,7 +109,6 @@ export interface FileRouteTypes {
     | '/events'
     | '/knowledge'
     | '/roadmap'
-    | '/source'
     | '/systems'
     | '/world'
   fileRoutesByTo: FileRoutesByTo
@@ -130,7 +120,6 @@ export interface FileRouteTypes {
     | '/events'
     | '/knowledge'
     | '/roadmap'
-    | '/source'
     | '/systems'
     | '/world'
   id:
@@ -142,7 +131,6 @@ export interface FileRouteTypes {
     | '/events'
     | '/knowledge'
     | '/roadmap'
-    | '/source'
     | '/systems'
     | '/world'
   fileRoutesById: FileRoutesById
@@ -155,7 +143,6 @@ export interface RootRouteChildren {
   EventsRoute: typeof EventsRoute
   KnowledgeRoute: typeof KnowledgeRoute
   RoadmapRoute: typeof RoadmapRoute
-  SourceRoute: typeof SourceRoute
   SystemsRoute: typeof SystemsRoute
   WorldRoute: typeof WorldRoute
 }
@@ -211,13 +198,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RoadmapRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/source': {
-      id: '/source'
-      path: '/source'
-      fullPath: '/source'
-      preLoaderRoute: typeof SourceRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/systems': {
       id: '/systems'
       path: '/systems'
@@ -243,7 +223,6 @@ const rootRouteChildren: RootRouteChildren = {
   EventsRoute: EventsRoute,
   KnowledgeRoute: KnowledgeRoute,
   RoadmapRoute: RoadmapRoute,
-  SourceRoute: SourceRoute,
   SystemsRoute: SystemsRoute,
   WorldRoute: WorldRoute,
 }

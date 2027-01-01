@@ -49,7 +49,6 @@ export interface EngineStore {
   combat: CombatSnapshot;
   busSubscribers: number;
   selectedModId: string | null;
-  selectedSource: string;
   boot: () => void;
   shutdown: () => void;
   discover: () => void;
@@ -57,7 +56,6 @@ export interface EngineStore {
   setConfig: (patch: Partial<WorldForgeConfig>) => void;
   setIntegration: (key: keyof WorldForgeConfig["integrations"], value: boolean) => void;
   selectMod: (modId: string | null) => void;
-  selectSource: (path: string) => void;
   tick: () => void;
   emitPlayer: (name: string, joining: boolean) => void;
   addRegion: (name: string) => void;
@@ -114,7 +112,6 @@ export const useEngine = create<EngineStore>()((set, get) => ({
       combat: emptyCombat(),
       busSubscribers: 1,
       selectedModId: "worldforge",
-      selectedSource: "src/main/java/net/worldforge/WorldForgeMod.java",
 
       boot: () => {
         const { config } = get();
@@ -234,7 +231,6 @@ export const useEngine = create<EngineStore>()((set, get) => ({
       },
 
       selectMod: (modId) => set({ selectedModId: modId }),
-      selectSource: (path) => set({ selectedSource: path }),
 
       tick: () => {
         const { engine, world, config } = get();
