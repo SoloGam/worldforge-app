@@ -125,15 +125,15 @@ export function evaluate(f) {
 
 const results = {};
 
-test("manifest lists all 93 fixtures (33 valid, 60 invalid) and every file exists", () => {
-  assert.equal(manifest.fixtures.length, 93);
-  assert.equal(manifest.fixtures.filter((f) => f.file.startsWith("valid/")).length, 33);
-  assert.equal(manifest.fixtures.filter((f) => f.file.startsWith("invalid/")).length, 60);
-  assert.equal(new Set(manifest.fixtures.map((f) => f.file)).size, 93);
+test("manifest lists all 100 fixtures (34 valid, 66 invalid) and every file exists", () => {
+  assert.equal(manifest.fixtures.length, 100);
+  assert.equal(manifest.fixtures.filter((f) => f.file.startsWith("valid/")).length, 34);
+  assert.equal(manifest.fixtures.filter((f) => f.file.startsWith("invalid/")).length, 66);
+  assert.equal(new Set(manifest.fixtures.map((f) => f.file)).size, 100);
   for (const f of manifest.fixtures) assert.ok(existsSync(`${FIX}/${f.file}`), f.file);
   const ids = manifest.fixtures.map((f) => f.id);
-  for (let i = 1; i <= 33; i++) assert.ok(ids.includes(`V${String(i).padStart(2, "0")}`));
-  for (let i = 1; i <= 60; i++) assert.ok(ids.includes(`I${String(i).padStart(2, "0")}`));
+  for (let i = 1; i <= 34; i++) assert.ok(ids.includes(`V${String(i).padStart(2, "0")}`));
+  for (let i = 1; i <= 66; i++) assert.ok(ids.includes(`I${String(i).padStart(2, "0")}`));
 });
 
 for (const f of manifest.fixtures) {
@@ -353,7 +353,7 @@ test("N1 (ask-wf7ksr): keys are normalised (lowercase, remove _ and -) before th
     assert.throws(() => validateBundle(c, b), (e) => e.reason === "denylisted-field", key);
   }
   // Separators other than _ and - are not removed, and near names stay unknown fields.
-  for (const key of ["player.name", "player name", "names", "profileId"]) {
+  for (const key of ["player.name", "player+name", "names", "profileId"]) {
     const b = structuredClone(base);
     b.events[0].payload[key] = "x";
     assert.equal(validateBundle(c, b).verdict, "accept-stripped", key);

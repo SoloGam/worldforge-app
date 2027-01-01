@@ -1,7 +1,7 @@
 {
   "contract": "CONTRACT-v1",
   "fixtureSet": "v1",
-  "count": 93,
+  "count": 100,
   "fixtures": [
     {
       "id": "V01",
@@ -1336,6 +1336,75 @@
       "rejectReason": "schema",
       "scope": "contract",
       "note": "F3 (ask-r6s4pn): tick written as 1E2"
+    },
+    {
+      "id": "I61",
+      "file": "invalid/key-space.json",
+      "kind": "bundle",
+      "context": {},
+      "expect": "reject",
+      "rejectReason": "invalid-key-char",
+      "scope": "contract",
+      "note": "F5 (ask-r6s4pn): space in an unknown key"
+    },
+    {
+      "id": "I62",
+      "file": "invalid/key-control-char.json",
+      "kind": "bundle",
+      "context": {},
+      "expect": "reject",
+      "rejectReason": "invalid-key-char",
+      "scope": "contract",
+      "note": "F5 (ask-r6s4pn): NUL escape in an unknown key"
+    },
+    {
+      "id": "I63",
+      "file": "invalid/key-del.json",
+      "kind": "bundle",
+      "context": {},
+      "expect": "reject",
+      "rejectReason": "invalid-key-char",
+      "scope": "contract",
+      "note": "F5 (ask-r6s4pn): DEL (U+007F) in an unknown key"
+    },
+    {
+      "id": "I64",
+      "file": "invalid/lone-surrogate-value.json",
+      "kind": "event",
+      "context": {},
+      "expect": "reject",
+      "rejectReason": "lone-surrogate",
+      "scope": "contract",
+      "note": "F5 (ask-r6s4pn): lone high surrogate escape in chat text"
+    },
+    {
+      "id": "I65",
+      "file": "invalid/lone-surrogate-key.json",
+      "kind": "bundle",
+      "context": {},
+      "expect": "reject",
+      "rejectReason": "lone-surrogate",
+      "scope": "contract",
+      "note": "F5 (ask-r6s4pn): lone low surrogate escape in a key"
+    },
+    {
+      "id": "I66",
+      "file": "invalid/object-65-keys.json",
+      "kind": "bundle",
+      "context": {},
+      "expect": "reject",
+      "rejectReason": "too-many-keys",
+      "scope": "contract",
+      "note": "F5 (ask-r6s4pn): unknown object with 65 keys"
+    },
+    {
+      "id": "V34",
+      "file": "valid/object-64-keys-stripped.json",
+      "kind": "bundle",
+      "context": {},
+      "expect": "accept-stripped",
+      "scope": "contract",
+      "note": "F5 (ask-r6s4pn): unknown object with exactly 64 keys is accepted and stripped"
     }
   ]
 }

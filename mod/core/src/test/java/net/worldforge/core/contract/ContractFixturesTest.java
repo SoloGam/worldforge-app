@@ -217,17 +217,17 @@ class ContractFixturesTest {
 
     @Test
     void manifestListsAllFixtures() {
-        assertEquals(93, fixtures.size());
-        assertEquals(33, fixtures.stream().filter(f -> ((String) f.get("file")).startsWith("valid/")).count());
-        assertEquals(60, fixtures.stream().filter(f -> ((String) f.get("file")).startsWith("invalid/")).count());
+        assertEquals(100, fixtures.size());
+        assertEquals(34, fixtures.stream().filter(f -> ((String) f.get("file")).startsWith("valid/")).count());
+        assertEquals(66, fixtures.stream().filter(f -> ((String) f.get("file")).startsWith("invalid/")).count());
         Set<Object> files = new HashSet<>();
         for (Map<String, Object> f : fixtures) {
             files.add(f.get("file"));
             assertTrue(Files.exists(fix.resolve((String) f.get("file"))), (String) f.get("file"));
         }
-        assertEquals(93, files.size());
-        for (int i = 1; i <= 33; i++) assertTrue(byId(String.format("V%02d", i)) != null);
-        for (int i = 1; i <= 60; i++) assertTrue(byId(String.format("I%02d", i)) != null);
+        assertEquals(100, files.size());
+        for (int i = 1; i <= 34; i++) assertTrue(byId(String.format("V%02d", i)) != null);
+        for (int i = 1; i <= 66; i++) assertTrue(byId(String.format("I%02d", i)) != null);
     }
 
     @Test
@@ -374,7 +374,7 @@ class ContractFixturesTest {
             obj(obj(((List<?>) b.get("events")).get(0)).get("payload")).put(key, "x");
             assertEquals("denylisted-field", bundleOf(c, b, Map.of()).reason, key);
         }
-        for (String key : List.of("player.name", "player name", "names", "profileId")) {
+        for (String key : List.of("player.name", "player+name", "names", "profileId")) {
             Map<String, Object> b = obj(Contract.clone(base));
             obj(obj(((List<?>) b.get("events")).get(0)).get("payload")).put(key, "x");
             assertEquals("accept-stripped", bundleOf(c, b, Map.of()).verdict, key);

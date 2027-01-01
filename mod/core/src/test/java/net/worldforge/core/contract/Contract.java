@@ -153,12 +153,37 @@ final class Contract {
         return k.toLowerCase(java.util.Locale.ROOT).replace("_", "").replace("-", "");
     }
 
+    /** F5: strings and keys must be well-formed UTF-16 (no lone surrogates). */
+    static void checkWellFormed(Object v) {
+        if (v instanceof String str) {
+            for (int i = 0; i < str.length(); i++) {
+                char ch = str.charAt(i);
+                if (Character.isHighSurrogate(ch)) {
+                    if (i + 1 >= str.length() || !Character.isLowSurrogate(str.charAt(i + 1))) reject("lone-surrogate");
+                    i++;
+                } else if (Character.isLowSurrogate(ch)) {
+                    reject("lone-surrogate");
+                }
+            }
+        } else if (v instanceof List<?> l) {
+            for (Object x : l) checkWellFormed(x);
+        } else if (v instanceof Map<?, ?> m) {
+            for (Map.Entry<?, ?> en : m.entrySet()) {
+                checkWellFormed(en.getKey());
+                checkWellFormed(en.getValue());
+            }
+        }
+    }
+
     void checkDenylist(Object v) {
         if (v instanceof List<?> l) {
             for (Object x : l) checkDenylist(x);
         } else if (v instanceof Map<?, ?> m) {
+            if (m.size() > 64) reject("too-many-keys");
             for (Object k : m.keySet()) {
                 if (!((String) k).chars().allMatch(ch -> ch < 0x80)) reject("non-ascii-key");
+                // F5: keys are printable ASCII (no space, no control characters, no DEL).
+                if (!((String) k).chars().allMatch(ch -> ch >= 0x21 && ch <= 0x7e)) reject("invalid-key-char");
                 if (deny.contains(normaliseKey((String) k))) reject("denylisted-field");
                 checkDenylist(m.get(k));
             }
@@ -460,6 +485,7 @@ final class Contract {
         if (!"worldforge-export".equals(doc.get("format"))) reject("bad-format");
         if (!(doc.get("schemaVersion") instanceof String sv) || !SEMVER.matcher(sv).matches()) reject("bad-schema-version");
         if (!((String) doc.get("schemaVersion")).split("\\.")[0].equals("1")) reject("unsupported-major");
+        checkWellFormed(doc);
         checkDenylist(doc);
         int stripped = stripUnknown(doc);
         List<Object> events = doc.get("events") instanceof List<?> l ? arr(doc.get("events")) : new ArrayList<>();
@@ -517,6 +543,7 @@ final class Contract {
             Object e0 = Json.parse(bytes);
             if (!isObj(e0)) reject("schema");
             Map<String, Object> e = obj(e0);
+            checkWellFormed(e);
             checkDenylist(e);
             int stripped = stripEvent(e);
             Map<String, Boolean> enabled = receiverCategories(context);

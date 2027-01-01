@@ -201,8 +201,11 @@ function checkDenylist(c, v) {
   if (Array.isArray(v)) {
     for (const x of v) checkDenylist(c, x);
   } else if (isObj(v)) {
+    if (Object.keys(v).length > 64) reject("too-many-keys");
     for (const k of Object.keys(v)) {
       if ([...k].some((ch) => ch.codePointAt(0) > 0x7f)) reject("non-ascii-key", k);
+      // F5: keys are printable ASCII (no space, no control characters, no DEL).
+      if ([...k].some((ch) => ch.codePointAt(0) < 0x21 || ch.codePointAt(0) === 0x7f)) reject("invalid-key-char", k);
       if (c.deny.has(normaliseKey(k))) reject("denylisted-field", k);
       checkDenylist(c, v[k]);
     }
@@ -371,6 +374,20 @@ function ajvFail(validate, v) {
 
 
 /** F3: integer-typed fields must be written as integer literals (no fraction or exponent). */
+/** F5: strings and keys must be well-formed Unicode (no lone surrogates). */
+function checkWellFormed(v) {
+  if (typeof v === "string") {
+    if (!v.isWellFormed()) reject("lone-surrogate");
+  } else if (Array.isArray(v)) {
+    for (const x of v) checkWellFormed(x);
+  } else if (isObj(v)) {
+    for (const k of Object.keys(v)) {
+      if (!k.isWellFormed()) reject("lone-surrogate");
+      checkWellFormed(v[k]);
+    }
+  }
+}
+
 function checkIntegerLexical(doc, isBundle) {
   const bad = (o, k) => isObj(o) && k in o && isNonIntegerLexical(o, k);
   const checkEvent = (e) => {
@@ -389,6 +406,7 @@ function checkIntegerLexical(doc, isBundle) {
 export function validateBundleBytes(c, bytes, context = {}) {
   if (bytes.length > MAX_BYTES) reject("too-large");
   const doc = parseStrict(bytes);
+  checkWellFormed(doc);
   checkIntegerLexical(doc, true);
   return validateBundle(c, doc, context);
 }
@@ -443,6 +461,7 @@ export function validateBundle(c, doc, context = {}) {
 export function validateEventBytes(c, bytes, context = {}) {
   if (bytes.length > MAX_BYTES) reject("too-large");
   const e = parseStrict(bytes);
+  checkWellFormed(e);
   checkIntegerLexical(e, false);
   if (!isObj(e)) reject("schema", "event is not an object");
   checkDenylist(c, e);

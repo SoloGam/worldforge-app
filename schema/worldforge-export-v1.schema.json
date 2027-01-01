@@ -75,8 +75,9 @@
       },
       "additionalProperties": false,
       "propertyNames": {
-        "pattern": "^[\\x00-\\x7F]*$"
-      }
+        "pattern": "^[\\x21-\\x7E]*$"
+      },
+      "maxProperties": 64
     },
     "bundle": {
       "type": "object",
@@ -144,13 +145,14 @@
           "type": "object",
           "maxProperties": 0,
           "propertyNames": {
-            "pattern": "^[\\x00-\\x7F]*$"
+            "pattern": "^[\\x21-\\x7E]*$"
           }
         }
       },
       "propertyNames": {
-        "pattern": "^[\\x00-\\x7F]*$"
-      }
+        "pattern": "^[\\x21-\\x7E]*$"
+      },
+      "maxProperties": 64
     },
     "placeholder": {
       "type": "object",
@@ -164,8 +166,9 @@
       },
       "additionalProperties": false,
       "propertyNames": {
-        "pattern": "^[\\x00-\\x7F]*$"
-      }
+        "pattern": "^[\\x21-\\x7E]*$"
+      },
+      "maxProperties": 64
     },
     "eventOrPlaceholder": {
       "oneOf": [
@@ -218,8 +221,9 @@
         }
       },
       "propertyNames": {
-        "pattern": "^[\\x00-\\x7F]*$"
-      }
+        "pattern": "^[\\x21-\\x7E]*$"
+      },
+      "maxProperties": 64
     },
     "event": {
       "allOf": [
@@ -245,8 +249,9 @@
             "type"
           ],
           "propertyNames": {
-            "pattern": "^[\\x00-\\x7F]*$"
-          }
+            "pattern": "^[\\x21-\\x7E]*$"
+          },
+          "maxProperties": 64
         },
         {
           "if": {
@@ -380,8 +385,9 @@
         }
       },
       "propertyNames": {
-        "pattern": "^[\\x00-\\x7F]*$"
-      }
+        "pattern": "^[\\x21-\\x7E]*$"
+      },
+      "maxProperties": 64
     },
     "payloadWorldStarted": {
       "type": "object",
@@ -413,8 +419,9 @@
         }
       },
       "propertyNames": {
-        "pattern": "^[\\x00-\\x7F]*$"
-      }
+        "pattern": "^[\\x21-\\x7E]*$"
+      },
+      "maxProperties": 64
     },
     "payloadWorldStopped": {
       "type": "object",
@@ -427,8 +434,9 @@
         }
       },
       "propertyNames": {
-        "pattern": "^[\\x00-\\x7F]*$"
-      }
+        "pattern": "^[\\x21-\\x7E]*$"
+      },
+      "maxProperties": 64
     },
     "payloadRollback": {
       "type": "object",
@@ -459,8 +467,9 @@
         }
       },
       "propertyNames": {
-        "pattern": "^[\\x00-\\x7F]*$"
-      }
+        "pattern": "^[\\x21-\\x7E]*$"
+      },
+      "maxProperties": 64
     },
     "payloadPlayer": {
       "type": "object",
@@ -473,8 +482,9 @@
         }
       },
       "propertyNames": {
-        "pattern": "^[\\x00-\\x7F]*$"
-      }
+        "pattern": "^[\\x21-\\x7E]*$"
+      },
+      "maxProperties": 64
     },
     "payloadPositionSample": {
       "type": "object",
@@ -502,8 +512,9 @@
         }
       },
       "propertyNames": {
-        "pattern": "^[\\x00-\\x7F]*$"
-      }
+        "pattern": "^[\\x21-\\x7E]*$"
+      },
+      "maxProperties": 64
     },
     "payloadChatMessage": {
       "type": "object",
@@ -531,8 +542,9 @@
         }
       },
       "propertyNames": {
-        "pattern": "^[\\x00-\\x7F]*$"
-      }
+        "pattern": "^[\\x21-\\x7E]*$"
+      },
+      "maxProperties": 64
     }
   }
 }
