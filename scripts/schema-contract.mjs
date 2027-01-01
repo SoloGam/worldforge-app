@@ -184,6 +184,7 @@ function checkDenylist(c, v) {
     for (const x of v) checkDenylist(c, x);
   } else if (isObj(v)) {
     for (const k of Object.keys(v)) {
+      if ([...k].some((ch) => ch.codePointAt(0) > 0x7f)) reject("non-ascii-key", k);
       if (c.deny.has(normaliseKey(k))) reject("denylisted-field", k);
       checkDenylist(c, v[k]);
     }

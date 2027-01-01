@@ -217,17 +217,17 @@ class ContractFixturesTest {
 
     @Test
     void manifestListsAllFixtures() {
-        assertEquals(83, fixtures.size());
+        assertEquals(87, fixtures.size());
         assertEquals(32, fixtures.stream().filter(f -> ((String) f.get("file")).startsWith("valid/")).count());
-        assertEquals(51, fixtures.stream().filter(f -> ((String) f.get("file")).startsWith("invalid/")).count());
+        assertEquals(55, fixtures.stream().filter(f -> ((String) f.get("file")).startsWith("invalid/")).count());
         Set<Object> files = new HashSet<>();
         for (Map<String, Object> f : fixtures) {
             files.add(f.get("file"));
             assertTrue(Files.exists(fix.resolve((String) f.get("file"))), (String) f.get("file"));
         }
-        assertEquals(83, files.size());
+        assertEquals(87, files.size());
         for (int i = 1; i <= 32; i++) assertTrue(byId(String.format("V%02d", i)) != null);
-        for (int i = 1; i <= 51; i++) assertTrue(byId(String.format("I%02d", i)) != null);
+        for (int i = 1; i <= 55; i++) assertTrue(byId(String.format("I%02d", i)) != null);
     }
 
     @Test
@@ -458,5 +458,21 @@ class ContractFixturesTest {
         List<String> javaLines = sb.toString().lines().toList();
         assertEquals(fixtures.size(), tsLines.size(), "TS verdict count differs from manifest");
         assertEquals(tsLines, javaLines, "Java and TS verdicts differ");
+    }
+
+    @Test
+    void nonAsciiKeysRejected() throws IOException {
+        for (String id : List.of("I52", "I53", "I54", "I55")) {
+            R r = evaluate(byId(id));
+            assertEquals("reject", r.verdict, id);
+            assertEquals("non-ascii-key", r.reason, id);
+        }
+        Map<String, Object> base = obj(jsonOf(byId("V01")));
+        for (String key : List.of("straße", "Σigma", "ς", "naïve", "Kelvin", "PLAYİD", "playerıd", "ＰlayerId")) {
+            Map<String, Object> b = obj(Contract.clone(base));
+            obj(obj(((List<?>) b.get("events")).get(0)).get("payload")).put(key, "x");
+            assertEquals("non-ascii-key", bundleOf(c, b, Map.of()).reason, key);
+        }
+        assertEquals("playerid", Contract.normaliseKey("Player-Id"));
     }
 }

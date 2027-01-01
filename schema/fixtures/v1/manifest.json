@@ -1,7 +1,7 @@
 {
   "contract": "CONTRACT-v1",
   "fixtureSet": "v1",
-  "count": 83,
+  "count": 87,
   "fixtures": [
     {
       "id": "V01",
@@ -1188,6 +1188,46 @@
       },
       "note": "N5: stored locally as opaque record; forwarded or re-exported form is {offset} only",
       "scope": "contract"
+    },
+    {
+      "id": "I52",
+      "file": "invalid/non-ascii-key-fullwidth.json",
+      "kind": "event",
+      "context": {},
+      "expect": "reject",
+      "rejectReason": "non-ascii-key",
+      "scope": "contract",
+      "note": "ask-3cbc73: fullwidth P in ＰlayerId; homoglyph of playerId"
+    },
+    {
+      "id": "I53",
+      "file": "invalid/non-ascii-key-dotted-capital-i.json",
+      "kind": "event",
+      "context": {},
+      "expect": "reject",
+      "rejectReason": "non-ascii-key",
+      "scope": "contract",
+      "note": "ask-3cbc73: Turkish dotted capital I in PLAYİD"
+    },
+    {
+      "id": "I54",
+      "file": "invalid/non-ascii-key-dotless-i-nested-array.json",
+      "kind": "bundle",
+      "context": {},
+      "expect": "reject",
+      "rejectReason": "non-ascii-key",
+      "scope": "contract",
+      "note": "ask-3cbc73: Turkish dotless i in playerıd, nested inside an unknown object and array"
+    },
+    {
+      "id": "I55",
+      "file": "invalid/non-ascii-key-cyrillic-envelope.json",
+      "kind": "bundle",
+      "context": {},
+      "expect": "reject",
+      "rejectReason": "non-ascii-key",
+      "scope": "contract",
+      "note": "ask-3cbc73: Cyrillic a (U+0430) in аddress at envelope level"
     }
   ]
 }

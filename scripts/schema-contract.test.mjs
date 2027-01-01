@@ -125,15 +125,15 @@ export function evaluate(f) {
 
 const results = {};
 
-test("manifest lists all 83 fixtures (32 valid, 51 invalid) and every file exists", () => {
-  assert.equal(manifest.fixtures.length, 83);
+test("manifest lists all 87 fixtures (32 valid, 55 invalid) and every file exists", () => {
+  assert.equal(manifest.fixtures.length, 87);
   assert.equal(manifest.fixtures.filter((f) => f.file.startsWith("valid/")).length, 32);
-  assert.equal(manifest.fixtures.filter((f) => f.file.startsWith("invalid/")).length, 51);
-  assert.equal(new Set(manifest.fixtures.map((f) => f.file)).size, 83);
+  assert.equal(manifest.fixtures.filter((f) => f.file.startsWith("invalid/")).length, 55);
+  assert.equal(new Set(manifest.fixtures.map((f) => f.file)).size, 87);
   for (const f of manifest.fixtures) assert.ok(existsSync(`${FIX}/${f.file}`), f.file);
   const ids = manifest.fixtures.map((f) => f.id);
   for (let i = 1; i <= 32; i++) assert.ok(ids.includes(`V${String(i).padStart(2, "0")}`));
-  for (let i = 1; i <= 51; i++) assert.ok(ids.includes(`I${String(i).padStart(2, "0")}`));
+  for (let i = 1; i <= 55; i++) assert.ok(ids.includes(`I${String(i).padStart(2, "0")}`));
 });
 
 for (const f of manifest.fixtures) {
@@ -367,4 +367,19 @@ test("N5: opaque records are stored locally and forwarded as offset-only placeho
   assert.ok(deepEqual(r.output, byId.V32.expectedOutput));
   assert.ok(deepEqual(forwardedForm(c, r.output), byId.V32.forwardedOutput));
   assert.deepEqual(forwardedForm(c, r.output).events[1], { offset: 1 });
+});
+
+test("non-ASCII keys are rejected in TS (ask-3cbc73): dotted/dotless i, fullwidth, Cyrillic, sharp s, Greek sigma", () => {
+  for (const id of ["I52", "I53", "I54", "I55"]) {
+    const r = evaluate(byId[id]);
+    assert.deepEqual([r.verdict, r.reason], ["reject", "non-ascii-key"], id);
+  }
+  const base = jsonOf(byId.V01);
+  for (const key of ["straße", "Σigma", "ς", "naïve", "Kelvin"]) {
+    const b = structuredClone(base);
+    b.events[0].payload[key] = "x";
+    assert.throws(() => validateBundle(c, b), (e) => e.reason === "non-ascii-key", JSON.stringify(key));
+  }
+  // JS and Java agree on the ASCII-only inputs; non-ASCII lowercasing is never relied on.
+  assert.equal(normaliseKey("Player-Id"), "playerid");
 });

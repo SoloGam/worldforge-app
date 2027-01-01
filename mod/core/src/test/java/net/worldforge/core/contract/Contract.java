@@ -158,6 +158,7 @@ final class Contract {
             for (Object x : l) checkDenylist(x);
         } else if (v instanceof Map<?, ?> m) {
             for (Object k : m.keySet()) {
+                if (!((String) k).chars().allMatch(ch -> ch < 0x80)) reject("non-ascii-key");
                 if (deny.contains(normaliseKey((String) k))) reject("denylisted-field");
                 checkDenylist(m.get(k));
             }

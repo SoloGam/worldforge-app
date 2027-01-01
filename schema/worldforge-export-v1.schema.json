@@ -73,7 +73,10 @@
           "type": "boolean"
         }
       },
-      "additionalProperties": false
+      "additionalProperties": false,
+      "propertyNames": {
+        "pattern": "^[\\x00-\\x7F]*$"
+      }
     },
     "bundle": {
       "type": "object",
@@ -139,8 +142,14 @@
         },
         "knowledge": {
           "type": "object",
-          "maxProperties": 0
+          "maxProperties": 0,
+          "propertyNames": {
+            "pattern": "^[\\x00-\\x7F]*$"
+          }
         }
+      },
+      "propertyNames": {
+        "pattern": "^[\\x00-\\x7F]*$"
       }
     },
     "placeholder": {
@@ -153,7 +162,10 @@
           "$ref": "#/$defs/safeInt"
         }
       },
-      "additionalProperties": false
+      "additionalProperties": false,
+      "propertyNames": {
+        "pattern": "^[\\x00-\\x7F]*$"
+      }
     },
     "eventOrPlaceholder": {
       "oneOf": [
@@ -204,6 +216,9 @@
         "time": {
           "$ref": "#/$defs/safeInt"
         }
+      },
+      "propertyNames": {
+        "pattern": "^[\\x00-\\x7F]*$"
       }
     },
     "event": {
@@ -228,7 +243,10 @@
           },
           "required": [
             "type"
-          ]
+          ],
+          "propertyNames": {
+            "pattern": "^[\\x00-\\x7F]*$"
+          }
         },
         {
           "if": {
@@ -360,6 +378,9 @@
             ]
           }
         }
+      },
+      "propertyNames": {
+        "pattern": "^[\\x00-\\x7F]*$"
       }
     },
     "payloadWorldStarted": {
@@ -390,6 +411,9 @@
         "logFormat": {
           "const": 1
         }
+      },
+      "propertyNames": {
+        "pattern": "^[\\x00-\\x7F]*$"
       }
     },
     "payloadWorldStopped": {
@@ -401,6 +425,9 @@
             "shutdown"
           ]
         }
+      },
+      "propertyNames": {
+        "pattern": "^[\\x00-\\x7F]*$"
       }
     },
     "payloadRollback": {
@@ -430,6 +457,9 @@
         "reason": {
           "const": "command"
         }
+      },
+      "propertyNames": {
+        "pattern": "^[\\x00-\\x7F]*$"
       }
     },
     "payloadPlayer": {
@@ -441,6 +471,9 @@
         "player": {
           "$ref": "#/$defs/pseudonym"
         }
+      },
+      "propertyNames": {
+        "pattern": "^[\\x00-\\x7F]*$"
       }
     },
     "payloadPositionSample": {
@@ -467,6 +500,9 @@
         "z": {
           "$ref": "#/$defs/coordinate"
         }
+      },
+      "propertyNames": {
+        "pattern": "^[\\x00-\\x7F]*$"
       }
     },
     "payloadChatMessage": {
@@ -493,6 +529,9 @@
         "text": {
           "type": "string"
         }
+      },
+      "propertyNames": {
+        "pattern": "^[\\x00-\\x7F]*$"
       }
     }
   }
