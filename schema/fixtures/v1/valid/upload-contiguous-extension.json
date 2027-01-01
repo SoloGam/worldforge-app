@@ -1,0 +1,55 @@
+{
+  "format": "worldforge-export",
+  "schemaVersion": "1.0.0",
+  "worldId": "0b6f3c2e-7d7a-4c55-9a51-2f7f1d7c9e10",
+  "epoch": 0,
+  "fromOffset": 6,
+  "categories": {
+    "core": true,
+    "npc": true,
+    "player_ref": true,
+    "position_exact": true,
+    "chat": true
+  },
+  "modVersion": "2.0.0-alpha.1",
+  "loader": "neoforge",
+  "mcVersion": "1.21.1",
+  "exportedAt": 1798822800000,
+  "snapshots": [],
+  "events": [
+    {
+      "offset": 6,
+      "epoch": 0,
+      "type": "PlayerPositionSample",
+      "category": "position_exact",
+      "causeIds": [],
+      "tick": 106,
+      "time": 1798822800006,
+      "payload": {
+        "player": "p_U3WzIJZYb8t4BB5jDa_jNkTx_CDpMat0ZiGoVl_wEYI",
+        "dimension": "minecraft:overworld",
+        "x": 12.5,
+        "y": 64.0,
+        "z": -3.25
+      }
+    },
+    {
+      "offset": 7,
+      "epoch": 0,
+      "type": "ChatMessage",
+      "category": "chat",
+      "causeIds": [],
+      "tick": 107,
+      "time": 1798822800007,
+      "payload": {
+        "player": "p_U3WzIJZYb8t4BB5jDa_jNkTx_CDpMat0ZiGoVl_wEYI",
+        "dimension": "minecraft:overworld",
+        "x": 12.5,
+        "y": 64.0,
+        "z": -3.25,
+        "text": "hello"
+      }
+    }
+  ],
+  "knowledge": {}
+}

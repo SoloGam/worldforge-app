@@ -1,0 +1,5 @@
+{
+  "input": "host fe80::1%eth0 and [fe80::1%25eth0]:25565",
+  "playerRef": true,
+  "onlinePlayers": []
+}

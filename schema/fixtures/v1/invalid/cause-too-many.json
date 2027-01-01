@@ -1,0 +1,31 @@
+{
+  "offset": 20,
+  "epoch": 0,
+  "type": "ChatMessage",
+  "category": "chat",
+  "causeIds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+  ],
+  "tick": 120,
+  "time": 1798822800020,
+  "payload": {
+    "player": "p_U3WzIJZYb8t4BB5jDa_jNkTx_CDpMat0ZiGoVl_wEYI",
+    "text": "hi"
+  }
+}
