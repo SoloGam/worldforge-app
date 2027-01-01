@@ -357,6 +357,7 @@
     },
     "opaqueRecord": {
       "type": "object",
+      "additionalProperties": false,
       "required": [
         "offset",
         "epoch",

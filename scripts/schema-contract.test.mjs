@@ -413,3 +413,15 @@ test("S-N4 (ask-vs47gd): ChatMessage.text maxLength 256 is in the schema and enf
   assert.equal(validate({ ...chat.payload, text: "😀".repeat(256) }), true);
   assert.equal(validate({ ...chat.payload, text: "😀".repeat(257) }), false);
 });
+
+test("S-N5 (ask-vs47gd): $defs.opaqueRecord is closed; I44 storedCandidate fails against the raw schema", () => {
+  assert.equal(c.schema.$defs.opaqueRecord.additionalProperties, false);
+  const opaque = c.ajv.compile({ $ref: `${c.schema.$id}#/$defs/opaqueRecord` });
+  const entry = c.ajv.compile({ $ref: `${c.schema.$id}#/$defs/eventOrPlaceholder` });
+  const d = jsonOf(byId.I44);
+  const stored = d.storedCandidate.events[1];
+  assert.equal(opaque(stored), false);
+  assert.equal(entry(stored), false);
+  assert.equal(opaque({ offset: 1, epoch: 0, type: "NpcMoodChanged" }), true);
+  assert.equal(opaque({ offset: 1, epoch: 0, type: "NpcMoodChanged", tick: 5 }), false);
+});

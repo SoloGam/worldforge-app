@@ -374,6 +374,16 @@ function checkContinuity(events) {
   }
 }
 
+function schemaView(c, doc) {
+  if (!Array.isArray(doc.events)) return doc;
+  const events = doc.events.map((e) =>
+    isObj(e) && typeof e.type === "string" && !c.defined.has(e.type) && c.opaqueType.test(e.type)
+      ? { offset: e.offset, epoch: e.epoch, type: e.type }
+      : e,
+  );
+  return { ...doc, events };
+}
+
 function ajvFail(validate, v) {
   if (!validate(v)) reject("schema", JSON.stringify(validate.errors?.slice(0, 3)));
 }
@@ -444,7 +454,9 @@ export function validateBundle(c, doc, context = {}) {
   doc.events?.forEach?.((e, i) => {
     if (kinds[i] === "event") checkKnownEvent(c, e);
   });
-  ajvFail(c.validateBundle, doc);
+  // S-N5: $defs.opaqueRecord is closed (additionalProperties false) and describes the STORED form, so Ajv
+  // sees unknown-type events reduced to { offset, epoch, type }. The received event is reduced later.
+  ajvFail(c.validateBundle, schemaView(c, doc));
   if (doc.events.length && doc.fromOffset !== doc.events[0].offset) reject("from-offset-mismatch");
   if (doc.events.length && "epoch" in doc.events[0] && doc.epoch !== doc.events[0].epoch) reject("epoch-mismatch");
   checkContinuity(doc.events);
@@ -484,6 +496,7 @@ export function validateEventBytes(c, bytes, context = {}) {
     ajvFail(c.validateEvent, e);
   } else {
     for (const k of ["offset", "epoch"]) if (!Number.isSafeInteger(e[k]) || e[k] < 0 || e[k] > SAFE_MAX) reject("schema", k);
+    ajvFail(c.validateEvent, { offset: e.offset, epoch: e.epoch, type: e.type });
   }
   // F4: snapshot before applyCategories, which mutates the event in place (as the bundle path does).
   const beforeCategories = JSON.stringify(e);
