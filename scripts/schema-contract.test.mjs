@@ -401,3 +401,15 @@ test("F4 (ask-r6s4pn): single-event validation reports accept-stripped when cate
   }
   assert.equal(validateEventBytes(c, e, {}).verdict, "accept");
 });
+
+test("S-N4 (ask-vs47gd): ChatMessage.text maxLength 256 is in the schema and enforced by both validators", () => {
+  assert.equal(c.schema.$defs.payloadChatMessage.properties.text.maxLength, 256);
+  const r = evaluate(byId.I25);
+  assert.deepEqual([r.verdict, r.reason], ["reject", "chat-too-long"]);
+  const chat = jsonOf(byId.V03);
+  const validate = c.ajv.compile({ $ref: `${c.schema.$id}#/$defs/payloadChatMessage` });
+  assert.equal(validate({ ...chat.payload, text: "a".repeat(256) }), true);
+  assert.equal(validate({ ...chat.payload, text: "a".repeat(257) }), false);
+  assert.equal(validate({ ...chat.payload, text: "😀".repeat(256) }), true);
+  assert.equal(validate({ ...chat.payload, text: "😀".repeat(257) }), false);
+});

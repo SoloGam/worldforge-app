@@ -539,7 +539,8 @@
           "$ref": "#/$defs/coordinate"
         },
         "text": {
-          "type": "string"
+          "type": "string",
+          "maxLength": 256
         }
       },
       "propertyNames": {

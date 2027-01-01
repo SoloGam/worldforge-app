@@ -487,4 +487,14 @@ class ContractFixturesTest {
         }
         Json.parse(chat.getBytes(StandardCharsets.UTF_8));
     }
+
+    @Test
+    void chatTextMaxLengthInSchemaAndEnforced() throws IOException {
+        Map<String, Object> schema = obj(Json.parse(Files.readAllBytes(root.resolve("schema/worldforge-export-v1.schema.json"))));
+        Map<String, Object> text = obj(obj(obj(obj(schema.get("$defs")).get("payloadChatMessage")).get("properties")).get("text"));
+        assertEquals(256L, text.get("maxLength"));
+        R r = evaluate(byId("I25"));
+        assertEquals("reject", r.verdict);
+        assertEquals("chat-too-long", r.reason);
+    }
 }
