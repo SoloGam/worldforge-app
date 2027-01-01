@@ -1,23 +1,36 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { authApiNotFound, authApiOtherMethodResponse } from "@/lib/auth/api-route-gate";
 
 // Mounts this app's Better Auth at `/api/auth/*` (see the auth skill wiring).
 // `/api/auth/oauth2/callback/:id` is the path the shared preview client on the
 // broker redirects back to; it is handed to Better Auth's `/callback/:id`.
 //
 // AGENTS.md: auth routes only when accounts are enabled. Sign-in is off by
-// default (VITE_AUTH_ENABLED=false), so unless the build-time flag is exactly
+// default (VITE_AUTH_ENABLED=false), so unless the build-time flag is "true"
 // "true" every method gets 404 and the auth server is never loaded. The
 // comparison is inline so the bundler can drop the dynamic import (and
 // everything it pulls in) from an auth-off build.
+//
+// Methods: TanStack Start picks handlers["HEAD"] ?? handlers["GET"] for HEAD,
+// and handlers[method] ?? handlers["ANY"] otherwise. So:
+// - GET and POST go to Better Auth when auth is on.
+// - HEAD gets its own handler: without it TanStack would serve HEAD through
+//   GET, and Better Auth answers HEAD with 404. It returns 404 when auth is
+//   off and 405 with "Allow: GET, POST" when auth is on.
+// - ANY catches PUT, PATCH, DELETE and anything else: same 404 / 405 rule.
+// - OPTIONS never reaches this route in dev: Vite's CORS middleware answers
+//   every OPTIONS request with 204 first (also on "/"). In the built server
+//   output OPTIONS falls through to ANY.
 async function handle({ request }: { request: Request }): Promise<Response> {
   if (import.meta.env.VITE_AUTH_ENABLED === "true") {
     const { handleAuthApiRequest } = await import("@/lib/auth/api-route.server");
     return handleAuthApiRequest(request);
   }
-  return new Response("Not Found", {
-    status: 404,
-    headers: { "content-type": "text/plain; charset=utf-8" },
-  });
+  return authApiNotFound();
+}
+
+function otherMethods(): Response {
+  return authApiOtherMethodResponse(import.meta.env.VITE_AUTH_ENABLED === "true");
 }
 
 export const Route = createFileRoute("/api/auth/$")({
@@ -25,6 +38,8 @@ export const Route = createFileRoute("/api/auth/$")({
     handlers: {
       GET: handle,
       POST: handle,
+      HEAD: otherMethods,
+      ANY: otherMethods,
     },
   },
 });
