@@ -1,0 +1,27 @@
+{
+  "offset": 4,
+  "epoch": 0,
+  "type": "ModificationApplied",
+  "category": "core",
+  "causeIds": [],
+  "tick": 104,
+  "time": 1798822800004,
+  "payload": {
+    "modId": "m1",
+    "actionType": "fill",
+    "blockCount": 3,
+    "diffRef": "d1",
+    "diffHash": "sha256:00",
+    "approverLevel": 2,
+    "approver": "p_U3WzIJZYb8t4BB5jDa_jNkTx_CDpMat0ZiGoVl_wEYI",
+    "dimension": "minecraft:overworld",
+    "bbox": {
+      "minX": 0,
+      "minY": 0,
+      "minZ": 0,
+      "maxX": 1,
+      "maxY": 1,
+      "maxZ": 1
+    }
+  }
+}

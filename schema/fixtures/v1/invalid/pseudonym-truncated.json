@@ -1,0 +1,12 @@
+{
+  "offset": 1,
+  "epoch": 0,
+  "type": "PlayerJoined",
+  "category": "player_ref",
+  "causeIds": [],
+  "tick": 101,
+  "time": 1798822800001,
+  "payload": {
+    "player": "p_aaaaaaaaaaaaaaaaaaaaaa"
+  }
+}

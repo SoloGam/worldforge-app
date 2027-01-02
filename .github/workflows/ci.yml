@@ -65,6 +65,10 @@ jobs:
       - name: ./gradlew build
         working-directory: mod
         run: ./gradlew build --no-daemon
+      # `build` does not start GameTestServer; run the GameTests explicitly (same check name).
+      - name: ./gradlew runGameTestServer
+        working-directory: mod
+        run: ./gradlew runGameTestServer --no-daemon
       # The jar name carries the mod version from mod/gradle.properties, so find it
       # by glob instead of hardcoding a version. Exactly one mod jar is expected
       # (core/build/libs holds the plain core jar, which is bundled into the mod jar).
@@ -183,15 +187,35 @@ jobs:
   mod-source-sync:
     name: mod-source sync (worldforge-mod/, 0.4.0 zip, MOD_SOURCE)
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      # The check uses only Node built-ins and git, so no npm ci and no cache.
+      # The mod-copy guard uses only Node built-ins and git. The schema fixture steps below run npm ci.
       # Repurposed for v2: mod/ is the single mod source. Fails if a committed
       # *.zip archive, a worldforge-mod/ directory or a MOD_SOURCE copy returns.
       - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
         with:
           node-version-file: .nvmrc
       - run: npm run check:no-mod-copies
+      # ADR-008: this check also validates schema/ fixtures. npm test runs every contract
+      # fixture against its manifest expectation and writes mod/core/build/contract/ts-verdicts.tsv.
+      - run: npm ci
+      - run: npm test
+      - uses: actions/setup-java@de7274f081f381c8f8158605e0321c36c376e2e6 # v6.0.1
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: gradle
+          cache-dependency-path: |
+            mod/*.gradle
+            mod/core/*.gradle
+            mod/gradle.properties
+            mod/gradle/wrapper/gradle-wrapper.properties
+      # Java runs every fixture too and fails on any verdict mismatch or a missing ts-verdicts.tsv.
+      - name: Java contract tests and Java/TS agreement
+        working-directory: mod
+        env:
+          WF_CONTRACT_REQUIRE_TS: "1"
+        run: ./gradlew :core:test --no-daemon

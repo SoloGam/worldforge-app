@@ -31,3 +31,18 @@ tasks.named('test', Test) {
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
 }
+
+// Contract fixtures live outside mod/. Re-run the core tests when they or the TS verdicts change,
+// so the Java/TS agreement check never passes on stale results.
+tasks.named('test', Test) {
+    inputs.dir(rootDir.parentFile.toPath().resolve('schema').toFile()).withPathSensitivity(PathSensitivity.RELATIVE)
+    def verdicts = rootDir.parentFile.toPath().resolve('mod/core/build/contract/ts-verdicts.tsv').toFile()
+    inputs.files(verdicts).optional().withPathSensitivity(PathSensitivity.NONE)
+    outputs.file(layout.buildDirectory.file('contract/java-verdicts.tsv'))
+    // The verdicts file lives under build/, which Gradle does not track reliably as an input,
+    // and the comparison depends on environment variables. Always run the core tests.
+    inputs.property('wfContractRequireTs', providers.environmentVariable('WF_CONTRACT_REQUIRE_TS').orElse(''))
+    inputs.property('wfContractVerdicts', providers.environmentVariable('WF_CONTRACT_VERDICTS').orElse(''))
+    outputs.upToDateWhen { false }
+    outputs.cacheIf { false }
+}

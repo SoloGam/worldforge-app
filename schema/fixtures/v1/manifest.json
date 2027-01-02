@@ -1,0 +1,1499 @@
+{
+  "contract": "CONTRACT-v1",
+  "fixtureSet": "v1",
+  "count": 109,
+  "fixtures": [
+    {
+      "id": "V01",
+      "file": "valid/bundle-minimal.json",
+      "kind": "bundle",
+      "context": {},
+      "expect": "accept",
+      "scope": "contract"
+    },
+    {
+      "id": "V02",
+      "file": "valid/bundle-all-types.json",
+      "kind": "bundle",
+      "context": {},
+      "expect": "accept",
+      "scope": "contract"
+    },
+    {
+      "id": "V03",
+      "file": "valid/chat-with-position.json",
+      "kind": "event",
+      "context": {},
+      "expect": "accept",
+      "scope": "contract"
+    },
+    {
+      "id": "V04",
+      "file": "valid/placeholder.json",
+      "kind": "bundle",
+      "context": {},
+      "expect": "accept",
+      "scope": "contract",
+      "note": "offset 2 kept as placeholder"
+    },
+    {
+      "id": "V05",
+      "file": "valid/chat-position-off-stripped.json",
+      "kind": "bundle",
+      "context": {
+        "receiverCategories": {
+          "core": true,
+          "npc": true,
+          "player_ref": true,
+          "position_exact": false,
+          "chat": true
+        }
+      },
+      "expect": "accept-stripped",
+      "expectedOutput": {
+        "format": "worldforge-export",
+        "schemaVersion": "1.0.0",
+        "worldId": "0b6f3c2e-7d7a-4c55-9a51-2f7f1d7c9e10",
+        "epoch": 0,
+        "fromOffset": 0,
+        "categories": {
+          "core": true,
+          "npc": true,
+          "player_ref": true,
+          "position_exact": true,
+          "chat": true
+        },
+        "modVersion": "2.0.0-alpha.1",
+        "loader": "neoforge",
+        "mcVersion": "1.21.1",
+        "exportedAt": 1798822800000,
+        "snapshots": [],
+        "events": [
+          {
+            "offset": 0,
+            "epoch": 0,
+            "type": "WorldStarted",
+            "category": "core",
+            "causeIds": [],
+            "tick": 0,
+            "time": 1798822800000,
+            "payload": {
+              "worldId": "0b6f3c2e-7d7a-4c55-9a51-2f7f1d7c9e10",
+              "modVersion": "2.0.0-alpha.1",
+              "loader": "neoforge",
+              "mcVersion": "1.21.1",
+              "logFormat": 1
+            }
+          },
+          {
+            "offset": 1,
+            "epoch": 0,
+            "type": "ChatMessage",
+            "category": "chat",
+            "causeIds": [],
+            "tick": 101,
+            "time": 1798822800001,
+            "payload": {
+              "player": "p_U3WzIJZYb8t4BB5jDa_jNkTx_CDpMat0ZiGoVl_wEYI",
+              "text": "hello"
+            }
+          }
+        ],
+        "knowledge": {}
+      },
+      "scope": "contract"
+    },
+    {
+      "id": "V06",
+      "file": "valid/player-ref-off.json",
+      "kind": "bundle",
+      "context": {},
+      "expect": "accept",
+      "scope": "contract",
+      "note": "ChatMessage without player; PlayerJoined as placeholder"
+    },
+    {
+      "id": "V07",
+      "file": "valid/rollback-epoch-bump.json",
+      "kind": "bundle",
+      "context": {},
+      "expect": "accept",
+      "expectedOutput": {
+        "superseded": [
+          4,
+          5
+        ]
+      },
+      "scope": "contract"
+    },
+    {
+      "id": "V08",
+      "file": "valid/rollback-second.json",
+      "kind": "log",
+      "context": {},
+      "expect": "accept",
+      "expectedOutput": {
+        "activeBranch": [
+          0,
+          1,
+          2,
+          10,
+          11
+        ]
+      },
+      "scope": "deferred-T5",
+      "note": "active branch computed per CONTRACT-v1 §11"
+    },
+    {
+      "id": "V09",
+      "file": "valid/same-major-unknown-fields.json",
+      "kind": "bundle",
+      "context": {},
+      "expect": "accept-stripped",
+      "expectedOutput": {
+        "format": "worldforge-export",
+        "schemaVersion": "1.3.0",
+        "worldId": "0b6f3c2e-7d7a-4c55-9a51-2f7f1d7c9e10",
+        "epoch": 0,
+        "fromOffset": 0,
+        "categories": {
+          "core": true,
+          "npc": true,
+          "player_ref": true,
+          "position_exact": true,
+          "chat": true
+        },
+        "modVersion": "2.0.0-alpha.1",
+        "loader": "neoforge",
+        "mcVersion": "1.21.1",
+        "exportedAt": 1798822800000,
+        "snapshots": [],
+        "events": [
+          {
+            "offset": 0,
+            "epoch": 0,
+            "type": "WorldStarted",
+            "category": "core",
+            "causeIds": [],
+            "tick": 0,
+            "time": 1798822800000,
+            "payload": {
+              "worldId": "0b6f3c2e-7d7a-4c55-9a51-2f7f1d7c9e10",
+              "modVersion": "2.0.0-alpha.1",
+              "loader": "neoforge",
+              "mcVersion": "1.21.1",
+              "logFormat": 1
+            }
+          },
+          {
+            "offset": 1,
+            "epoch": 0,
+            "type": "PlayerJoined",
+            "category": "player_ref",
+            "causeIds": [],
+            "tick": 101,
+            "time": 1798822800001,
+            "payload": {
+              "player": "p_U3WzIJZYb8t4BB5jDa_jNkTx_CDpMat0ZiGoVl_wEYI"
+            }
+          },
+          {
+            "offset": 2,
+            "epoch": 0,
+            "type": "PlayerPositionSample",
+            "category": "position_exact",
+            "causeIds": [],
+            "tick": 102,
+            "time": 1798822800002,
+            "payload": {
+              "player": "p_U3WzIJZYb8t4BB5jDa_jNkTx_CDpMat0ZiGoVl_wEYI",
+              "dimension": "minecraft:overworld",
+              "x": 12.5,
+              "y": 64.0,
+              "z": -3.25
+            }
+          },
+          {
+            "offset": 3,
+            "epoch": 0,
+            "type": "ChatMessage",
+            "category": "chat",
+            "causeIds": [],
+            "tick": 103,
+            "time": 1798822800003,
+            "payload": {
+              "player": "p_U3WzIJZYb8t4BB5jDa_jNkTx_CDpMat0ZiGoVl_wEYI",
+              "dimension": "minecraft:overworld",
+              "x": 12.5,
+              "y": 64.0,
+              "z": -3.25,
+              "text": "hello"
+            }
+          },
+          {
+            "offset": 4,
+            "epoch": 0,
+            "type": "PlayerLeft",
+            "category": "player_ref",
+            "causeIds": [],
+            "tick": 104,
+            "time": 1798822800004,
+            "payload": {
+              "player": "p_U3WzIJZYb8t4BB5jDa_jNkTx_CDpMat0ZiGoVl_wEYI"
+            }
+          },
+          {
+            "offset": 5,
+            "epoch": 0,
+            "type": "WorldStopped",
+            "category": "core",
+            "causeIds": [],
+            "tick": 105,
+            "time": 1798822800005,
+            "payload": {
+              "reason": "stop"
+            }
+          }
+        ],
+        "knowledge": {}
+      },
+      "scope": "contract",
+      "note": "stripped count = 3",
+      "strippedCount": 3
+    },
+    {
+      "id": "V10",
+      "file": "valid/same-major-unknown-type.json",
+      "kind": "bundle",
+      "context": {},
+      "expect": "accept",
+      "expectedOutput": {
+        "format": "worldforge-export",
+        "schemaVersion": "1.2.0",
+        "worldId": "0b6f3c2e-7d7a-4c55-9a51-2f7f1d7c9e10",
+        "epoch": 0,
+        "fromOffset": 0,
+        "categories": {
+          "core": true,
+          "npc": true,
+          "player_ref": true,
+          "position_exact": true,
+          "chat": true
+        },
+        "modVersion": "2.0.0-alpha.1",
+        "loader": "neoforge",
+        "mcVersion": "1.21.1",
+        "exportedAt": 1798822800000,
+        "snapshots": [],
+        "events": [
+          {
+            "offset": 0,
+            "epoch": 0,
+            "type": "WorldStarted",
+            "category": "core",
+            "causeIds": [],
+            "tick": 0,
+            "time": 1798822800000,
+            "payload": {
+              "worldId": "0b6f3c2e-7d7a-4c55-9a51-2f7f1d7c9e10",
+              "modVersion": "2.0.0-alpha.1",
+              "loader": "neoforge",
+              "mcVersion": "1.21.1",
+              "logFormat": 1
+            }
+          },
+          {
+            "offset": 1,
+            "epoch": 0,
+            "type": "NpcMoodChanged"
+          }
+        ],
+        "knowledge": {}
+      },
+      "scope": "contract",
+      "note": "stored as opaque record {offset, epoch, type} only"
+    },
+    {
+      "id": "V11",
+      "file": "valid/chat-ip-redacted.json",
+      "kind": "redaction",
+      "context": {},
+      "expect": "accept",
+      "expectedOutput": "join [ip] or [ip]",
+      "scope": "deferred-T2"
+    },
+    {
+      "id": "V12",
+      "file": "valid/chat-name-to-pseudonym.json",
+      "kind": "redaction",
+      "context": {},
+      "expect": "accept",
+      "expectedOutput": "hi p_U3WzIJZYb8t4BB5jDa_jNkTx_CDpMat0ZiGoVl_wEYI",
+      "scope": "deferred-T2"
+    },
+    {
+      "id": "V13",
+      "file": "valid/chat-name-removed-player-ref-off.json",
+      "kind": "redaction",
+      "context": {},
+      "expect": "accept",
+      "expectedOutput": "hi [player]",
+      "scope": "deferred-T2"
+    },
+    {
+      "id": "V14",
+      "file": "valid/pseudonym-vector.json",
+      "kind": "pseudonym",
+      "context": {},
+      "expect": "accept",
+      "expectedOutput": "p_U3WzIJZYb8t4BB5jDa_jNkTx_CDpMat0ZiGoVl_wEYI",
+      "scope": "deferred-T2"
+    },
+    {
+      "id": "V15",
+      "file": "valid/pseudonym-uuid-bytes.json",
+      "kind": "pseudonym",
+      "context": {},
+      "expect": "accept",
+      "expectedOutput": "p_U3WzIJZYb8t4BB5jDa_jNkTx_CDpMat0ZiGoVl_wEYI",
+      "scope": "deferred-T2",
+      "note": "hashed input is the 16 UUID bytes, not the string"
+    },
+    {
+      "id": "V16",
+      "file": "valid/replay-identical.json",
+      "kind": "replay",
+      "context": {},
+      "expect": "replay",
+      "scope": "deferred-T2"
+    },
+    {
+      "id": "V17",
+      "file": "valid/replay-unknown-field-differs.json",
+      "kind": "replay",
+      "context": {},
+      "expect": "replay",
+      "scope": "deferred-T2"
+    },
+    {
+      "id": "V18",
+      "file": "valid/replay-key-order-differs.json",
+      "kind": "replay",
+      "context": {},
+      "expect": "replay",
+      "scope": "deferred-T2"
+    },
+    {
+      "id": "V19",
+      "file": "valid/upload-contiguous-extension.json",
+      "kind": "bundle",
+      "context": {
+        "storedNextOffset": 6
+      },
+      "expect": "accept",
+      "scope": "contract"
+    },
+    {
+      "id": "V20",
+      "file": "valid/max-batch.json",
+      "kind": "bundle",
+      "context": {},
+      "expect": "accept",
+      "scope": "contract"
+    },
+    {
+      "id": "V21",
+      "file": "valid/cause-ids.json",
+      "kind": "event",
+      "context": {},
+      "expect": "accept",
+      "scope": "contract"
+    },
+    {
+      "id": "V22",
+      "file": "valid/erasure-chat.json",
+      "kind": "erasure",
+      "context": {},
+      "expect": "accept",
+      "expectedOutput": {
+        "placeholders": [
+          3
+        ]
+      },
+      "scope": "deferred-T5"
+    },
+    {
+      "id": "V23",
+      "file": "valid/erasure-player.json",
+      "kind": "erasure",
+      "context": {},
+      "expect": "accept",
+      "expectedOutput": {
+        "placeholders": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "textReplaced": {
+          "5": "thanks [erased]"
+        }
+      },
+      "scope": "deferred-T5"
+    },
+    {
+      "id": "V24",
+      "file": "valid/reserved-advisor-shape.json",
+      "kind": "event",
+      "context": {},
+      "expect": "accept",
+      "expectedOutput": {
+        "offset": 4,
+        "epoch": 0,
+        "type": "ModificationApplied"
+      },
+      "scope": "contract",
+      "note": "reserved M6 type; in v1 treated as unknown type (V10)"
+    },
+    {
+      "id": "V25",
+      "file": "valid/pseudonym-not-string-form.json",
+      "kind": "pseudonym",
+      "context": {},
+      "expect": "accept",
+      "expectedOutput": "p_U3WzIJZYb8t4BB5jDa_jNkTx_CDpMat0ZiGoVl_wEYI",
+      "scope": "deferred-T2"
+    },
+    {
+      "id": "V26",
+      "file": "valid/chat-uuid-redacted.json",
+      "kind": "redaction",
+      "context": {},
+      "expect": "accept",
+      "expectedOutput": "id [uuid] and [uuid]",
+      "scope": "deferred-T2"
+    },
+    {
+      "id": "V27",
+      "file": "valid/chat-format-and-invisible-chars.json",
+      "kind": "redaction",
+      "context": {},
+      "expect": "accept",
+      "expectedOutput": "hi p_U3WzIJZYb8t4BB5jDa_jNkTx_CDpMat0ZiGoVl_wEYI [ip]",
+      "scope": "deferred-T2"
+    },
+    {
+      "id": "V28",
+      "file": "valid/chat-ipv6-zone-id.json",
+      "kind": "redaction",
+      "context": {},
+      "expect": "accept",
+      "expectedOutput": "host [ip] and [ip]",
+      "scope": "deferred-T2"
+    },
+    {
+      "id": "V29",
+      "file": "valid/unknown-field-still-stripped.json",
+      "kind": "bundle",
+      "context": {},
+      "expect": "accept-stripped",
+      "expectedOutput": {
+        "format": "worldforge-export",
+        "schemaVersion": "1.0.0",
+        "worldId": "0b6f3c2e-7d7a-4c55-9a51-2f7f1d7c9e10",
+        "epoch": 0,
+        "fromOffset": 0,
+        "categories": {
+          "core": true,
+          "npc": true,
+          "player_ref": true,
+          "position_exact": true,
+          "chat": true
+        },
+        "modVersion": "2.0.0-alpha.1",
+        "loader": "neoforge",
+        "mcVersion": "1.21.1",
+        "exportedAt": 1798822800000,
+        "snapshots": [],
+        "events": [
+          {
+            "offset": 0,
+            "epoch": 0,
+            "type": "WorldStarted",
+            "category": "core",
+            "causeIds": [],
+            "tick": 0,
+            "time": 1798822800000,
+            "payload": {
+              "worldId": "0b6f3c2e-7d7a-4c55-9a51-2f7f1d7c9e10",
+              "modVersion": "2.0.0-alpha.1",
+              "loader": "neoforge",
+              "mcVersion": "1.21.1",
+              "logFormat": 1
+            }
+          },
+          {
+            "offset": 1,
+            "epoch": 0,
+            "type": "ChatMessage",
+            "category": "chat",
+            "causeIds": [],
+            "tick": 101,
+            "time": 1798822800001,
+            "payload": {
+              "player": "p_U3WzIJZYb8t4BB5jDa_jNkTx_CDpMat0ZiGoVl_wEYI",
+              "dimension": "minecraft:overworld",
+              "x": 12.5,
+              "y": 64.0,
+              "z": -3.25,
+              "text": "hello"
+            }
+          }
+        ],
+        "knowledge": {}
+      },
+      "scope": "contract",
+      "strippedCount": 1
+    },
+    {
+      "id": "V30",
+      "file": "valid/opaque-type-max-length.json",
+      "kind": "bundle",
+      "context": {},
+      "expect": "accept",
+      "expectedOutput": {
+        "format": "worldforge-export",
+        "schemaVersion": "1.2.0",
+        "worldId": "0b6f3c2e-7d7a-4c55-9a51-2f7f1d7c9e10",
+        "epoch": 0,
+        "fromOffset": 0,
+        "categories": {
+          "core": true,
+          "npc": true,
+          "player_ref": true,
+          "position_exact": true,
+          "chat": true
+        },
+        "modVersion": "2.0.0-alpha.1",
+        "loader": "neoforge",
+        "mcVersion": "1.21.1",
+        "exportedAt": 1798822800000,
+        "snapshots": [],
+        "events": [
+          {
+            "offset": 0,
+            "epoch": 0,
+            "type": "WorldStarted",
+            "category": "core",
+            "causeIds": [],
+            "tick": 0,
+            "time": 1798822800000,
+            "payload": {
+              "worldId": "0b6f3c2e-7d7a-4c55-9a51-2f7f1d7c9e10",
+              "modVersion": "2.0.0-alpha.1",
+              "loader": "neoforge",
+              "mcVersion": "1.21.1",
+              "logFormat": 1
+            }
+          },
+          {
+            "offset": 1,
+            "epoch": 0,
+            "type": "Abbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          }
+        ],
+        "knowledge": {}
+      },
+      "scope": "contract"
+    },
+    {
+      "id": "V31",
+      "file": "valid/erasure-superseded-branch.json",
+      "kind": "erasure",
+      "context": {},
+      "expect": "accept",
+      "expectedOutput": {
+        "placeholders": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          7
+        ]
+      },
+      "scope": "deferred-T5"
+    },
+    {
+      "id": "I01",
+      "file": "invalid/tag-mismatch.json",
+      "kind": "event",
+      "context": {},
+      "expect": "reject",
+      "rejectReason": "tag-mismatch",
+      "scope": "contract"
+    },
+    {
+      "id": "I02",
+      "file": "invalid/unknown-category.json",
+      "kind": "event",
+      "context": {},
+      "expect": "reject",
+      "rejectReason": "unknown-category",
+      "scope": "contract"
+    },
+    {
+      "id": "I03",
+      "file": "invalid/unknown-category-header.json",
+      "kind": "bundle",
+      "context": {},
+      "expect": "reject",
+      "rejectReason": "unknown-category",
+      "scope": "contract"
+    },
+    {
+      "id": "I04",
+      "file": "invalid/core-off.json",
+      "kind": "bundle",
+      "context": {},
+      "expect": "reject",
+      "rejectReason": "core-off",
+      "scope": "contract"
+    },
+    {
+      "id": "I05",
+      "file": "invalid/different-major.json",
+      "kind": "bundle",
+      "context": {},
+      "expect": "reject",
+      "rejectReason": "unsupported-major",
+      "scope": "contract"
+    },
+    {
+      "id": "I06",
+      "file": "invalid/bad-semver.json",
+      "kind": "bundle",
+      "context": {},
+      "expect": "reject",
+      "rejectReason": "bad-schema-version",
+      "scope": "contract"
+    },
+    {
+      "id": "I07",
+      "file": "invalid/oversize-bytes.json",
+      "kind": "bundle",
+      "context": {},
+      "expect": "reject",
+      "rejectReason": "too-large",
+      "scope": "contract",
+      "note": "body is 262145 bytes"
+    },
+    {
+      "id": "I08",
+      "file": "invalid/oversize-events.json",
+      "kind": "bundle",
+      "context": {},
+      "expect": "reject",
+      "rejectReason": "too-many-events",
+      "scope": "contract"
+    },
+    {
+      "id": "I09",
+      "file": "invalid/too-deep.json",
+      "kind": "bundle",
+      "context": {},
+      "expect": "reject",
+      "rejectReason": "too-deep",
+      "scope": "contract",
+      "note": "nesting depth 17 counted from the document root"
+    },
+    {
+      "id": "I10",
+      "file": "invalid/non-contiguous-gap.json",
+      "kind": "bundle",
+      "context": {},
+      "expect": "reject",
+      "rejectReason": "gap",
+      "scope": "contract"
+    },
+    {
+      "id": "I11",
+      "file": "invalid/from-offset-mismatch.json",
+      "kind": "bundle",
+      "context": {},
+      "expect": "reject",
+      "rejectReason": "from-offset-mismatch",
+      "scope": "contract"
+    },
+    {
+      "id": "I12",
+      "file": "invalid/duplicate-offset.json",
+      "kind": "bundle",
+      "context": {},
+      "expect": "reject",
+      "rejectReason": "duplicate-offset",
+      "scope": "contract"
+    },
+    {
+      "id": "I13",
+      "file": "invalid/placeholder-extra-field.json",
+      "kind": "bundle",
+      "context": {},
+      "expect": "reject",
+      "rejectReason": "placeholder-shape",
+      "scope": "contract"
+    },
+    {
+      "id": "I14",
+      "file": "invalid/raw-uuid-player.json",
+      "kind": "event",
+      "context": {},
+      "expect": "reject",
+      "rejectReason": "not-a-pseudonym",
+      "scope": "contract"
+    },
+    {
+      "id": "I15",
+      "file": "invalid/denylist-name-field.json",
+      "kind": "event",
+      "context": {},
+      "expect": "reject",
+      "rejectReason": "denylisted-field",
+      "scope": "contract"
+    },
+    {
+      "id": "I16",
+      "file": "invalid/pseudonym-truncated.json",
+      "kind": "event",
+      "context": {},
+      "expect": "reject",
+      "rejectReason": "not-a-pseudonym",
+      "scope": "contract"
+    },
+    {
+      "id": "I17",
+      "file": "invalid/pseudonym-bad-chars.json",
+      "kind": "event",
+      "context": {},
+      "expect": "reject",
+      "rejectReason": "not-a-pseudonym",
+      "scope": "contract"
+    },
+    {
+      "id": "I18",
+      "file": "invalid/epoch-bump-without-rollback.json",
+      "kind": "bundle",
+      "context": {},
+      "expect": "reject",
+      "rejectReason": "epoch-without-rollback",
+      "scope": "contract"
+    },
+    {
+      "id": "I19",
+      "file": "invalid/rollback-skip-epoch.json",
+      "kind": "bundle",
+      "context": {},
+      "expect": "reject",
+      "rejectReason": "rollback-epoch",
+      "scope": "contract"
+    },
+    {
+      "id": "I20",
+      "file": "invalid/rollback-target-ahead.json",
+      "kind": "bundle",
+      "context": {},
+      "expect": "reject",
+      "rejectReason": "rollback-target",
+      "scope": "contract"
+    },
+    {
+      "id": "I21",
+      "file": "invalid/rollback-target-superseded-invalid.json",
+      "kind": "log",
+      "context": {},
+      "expect": "reject",
+      "rejectReason": "rollback-target-not-on-branch",
+      "scope": "deferred-T5",
+      "note": "offset 5 is on the superseded branch of epoch 0"
+    },
+    {
+      "id": "I22",
+      "file": "invalid/fork-differing.json",
+      "kind": "replay",
+      "context": {},
+      "expect": "fork",
+      "rejectReason": "fork",
+      "scope": "deferred-T2"
+    },
+    {
+      "id": "I23",
+      "file": "invalid/cause-forward.json",
+      "kind": "event",
+      "context": {},
+      "expect": "reject",
+      "rejectReason": "cause-not-earlier",
+      "scope": "contract"
+    },
+    {
+      "id": "I24",
+      "file": "invalid/cause-too-many.json",
+      "kind": "event",
+      "context": {},
+      "expect": "reject",
+      "rejectReason": "too-many-causes",
+      "scope": "contract"
+    },
+    {
+      "id": "I25",
+      "file": "invalid/chat-too-long.json",
+      "kind": "event",
+      "context": {},
+      "expect": "reject",
+      "rejectReason": "chat-too-long",
+      "scope": "contract"
+    },
+    {
+      "id": "I26",
+      "file": "invalid/duplicate-keys.json",
+      "kind": "bundle",
+      "context": {},
+      "expect": "reject",
+      "rejectReason": "duplicate-key",
+      "scope": "contract"
+    },
+    {
+      "id": "I27",
+      "file": "invalid/snapshots-nonempty.json",
+      "kind": "bundle",
+      "context": {},
+      "expect": "reject",
+      "rejectReason": "snapshots-not-empty",
+      "scope": "contract"
+    },
+    {
+      "id": "I28",
+      "file": "invalid/coordinate-string.json",
+      "kind": "event",
+      "context": {},
+      "expect": "reject",
+      "rejectReason": "schema",
+      "scope": "contract"
+    },
+    {
+      "id": "I29",
+      "file": "invalid/upload-compressed.json",
+      "kind": "upload",
+      "context": {},
+      "expect": "reject",
+      "rejectReason": "content-encoding",
+      "scope": "deferred-M3"
+    },
+    {
+      "id": "I30",
+      "file": "invalid/upload-gap.json",
+      "kind": "upload",
+      "context": {
+        "storedNextOffset": 6
+      },
+      "expect": "reject",
+      "rejectReason": "upload-gap",
+      "scope": "deferred-M3"
+    },
+    {
+      "id": "I31",
+      "file": "invalid/whisper-recorded.json",
+      "kind": "log",
+      "context": {},
+      "expect": "reject",
+      "rejectReason": "whisper-recorded",
+      "scope": "gametest-T6",
+      "note": "checked in GameTest, not JSON"
+    },
+    {
+      "id": "I32",
+      "file": "invalid/log-truncated-tail.wflog",
+      "kind": "log",
+      "context": {},
+      "expect": "recovered",
+      "scope": "deferred-T3",
+      "note": "segment cut inside the last record; tail truncated to last good record"
+    },
+    {
+      "id": "I33",
+      "file": "invalid/log-crc-mismatch-middle.wflog",
+      "kind": "log",
+      "context": {},
+      "expect": "refuse-write",
+      "scope": "deferred-T3",
+      "note": "bit flip in a non-tail record; refuse writing, file untouched"
+    },
+    {
+      "id": "I34",
+      "file": "invalid/bad-utf8.json",
+      "kind": "bundle",
+      "context": {},
+      "expect": "reject",
+      "rejectReason": "bad-utf8",
+      "scope": "contract"
+    },
+    {
+      "id": "I35",
+      "file": "invalid/denylist-uppercase.json",
+      "kind": "event",
+      "context": {},
+      "expect": "reject",
+      "rejectReason": "denylisted-field",
+      "scope": "contract"
+    },
+    {
+      "id": "I36",
+      "file": "invalid/denylist-mixed-case-displayname.json",
+      "kind": "event",
+      "context": {},
+      "expect": "reject",
+      "rejectReason": "denylisted-field",
+      "scope": "contract"
+    },
+    {
+      "id": "I37",
+      "file": "invalid/denylist-envelope-depth.json",
+      "kind": "bundle",
+      "context": {},
+      "expect": "reject",
+      "rejectReason": "denylisted-field",
+      "scope": "contract"
+    },
+    {
+      "id": "I38",
+      "file": "invalid/denylist-inside-unknown-object.json",
+      "kind": "bundle",
+      "context": {},
+      "expect": "reject",
+      "rejectReason": "denylisted-field",
+      "scope": "contract"
+    },
+    {
+      "id": "I39",
+      "file": "invalid/denylist-inside-unknown-array.json",
+      "kind": "bundle",
+      "context": {},
+      "expect": "reject",
+      "rejectReason": "denylisted-field",
+      "scope": "contract"
+    },
+    {
+      "id": "I40",
+      "file": "invalid/denylist-deep-known-path.json",
+      "kind": "event",
+      "context": {},
+      "expect": "reject",
+      "rejectReason": "denylisted-field",
+      "scope": "contract"
+    },
+    {
+      "id": "I41",
+      "file": "invalid/opaque-type-starts-with-digit.json",
+      "kind": "bundle",
+      "context": {},
+      "expect": "reject",
+      "rejectReason": "opaque-type",
+      "scope": "contract"
+    },
+    {
+      "id": "I42",
+      "file": "invalid/opaque-type-bad-chars.json",
+      "kind": "bundle",
+      "context": {},
+      "expect": "reject",
+      "rejectReason": "opaque-type",
+      "scope": "contract"
+    },
+    {
+      "id": "I43",
+      "file": "invalid/opaque-type-too-long.json",
+      "kind": "bundle",
+      "context": {},
+      "expect": "reject",
+      "rejectReason": "opaque-type",
+      "scope": "contract"
+    },
+    {
+      "id": "I44",
+      "file": "invalid/opaque-record-stored-with-time.json",
+      "kind": "bundle",
+      "context": {},
+      "expect": "reject",
+      "rejectReason": "opaque-record-shape",
+      "scope": "contract",
+      "note": "receiver output check: a stored opaque record containing time is invalid (R2)"
+    },
+    {
+      "id": "I45",
+      "file": "invalid/placeholder-with-tick.json",
+      "kind": "bundle",
+      "context": {},
+      "expect": "reject",
+      "rejectReason": "placeholder-shape",
+      "scope": "contract"
+    },
+    {
+      "id": "I46",
+      "file": "invalid/denylist-inside-unknown-type.json",
+      "kind": "bundle",
+      "context": {},
+      "expect": "reject",
+      "rejectReason": "denylisted-field",
+      "note": "denylist runs on the full document before opaque reduction",
+      "scope": "contract"
+    },
+    {
+      "id": "I47",
+      "file": "invalid/denylist-player-dash-name.json",
+      "kind": "event",
+      "context": {},
+      "expect": "reject",
+      "rejectReason": "denylisted-field",
+      "note": "N1: player-name normalises to playername",
+      "scope": "contract"
+    },
+    {
+      "id": "I48",
+      "file": "invalid/denylist-playerid.json",
+      "kind": "event",
+      "context": {},
+      "expect": "reject",
+      "rejectReason": "denylisted-field",
+      "note": "N1: PlayerId normalises to playerid",
+      "scope": "contract"
+    },
+    {
+      "id": "I49",
+      "file": "invalid/denylist-textures-profile-nested.json",
+      "kind": "bundle",
+      "context": {},
+      "expect": "reject",
+      "rejectReason": "denylisted-field",
+      "note": "N1 extra: Game-Profile nested inside an unknown object",
+      "scope": "contract"
+    },
+    {
+      "id": "I50",
+      "file": "invalid/denylist-textures-in-array.json",
+      "kind": "bundle",
+      "context": {},
+      "expect": "reject",
+      "rejectReason": "denylisted-field",
+      "note": "N1 extra: PLAYER_TEXTURES inside nested unknown arrays",
+      "scope": "contract"
+    },
+    {
+      "id": "I51",
+      "file": "invalid/denylist-profile-unknown-type.json",
+      "kind": "bundle",
+      "context": {},
+      "expect": "reject",
+      "rejectReason": "denylisted-field",
+      "note": "N1 extra: profile inside an unknown event type payload",
+      "scope": "contract"
+    },
+    {
+      "id": "V32",
+      "file": "valid/opaque-forwarded-as-placeholder.json",
+      "kind": "bundle",
+      "context": {},
+      "expect": "accept",
+      "expectedOutput": {
+        "format": "worldforge-export",
+        "schemaVersion": "1.2.0",
+        "worldId": "0b6f3c2e-7d7a-4c55-9a51-2f7f1d7c9e10",
+        "epoch": 0,
+        "fromOffset": 0,
+        "categories": {
+          "core": true,
+          "npc": true,
+          "player_ref": true,
+          "position_exact": true,
+          "chat": true
+        },
+        "modVersion": "2.0.0-alpha.1",
+        "loader": "neoforge",
+        "mcVersion": "1.21.1",
+        "exportedAt": 1798822800000,
+        "snapshots": [],
+        "events": [
+          {
+            "offset": 0,
+            "epoch": 0,
+            "type": "WorldStarted",
+            "category": "core",
+            "causeIds": [],
+            "tick": 0,
+            "time": 1798822800000,
+            "payload": {
+              "worldId": "0b6f3c2e-7d7a-4c55-9a51-2f7f1d7c9e10",
+              "modVersion": "2.0.0-alpha.1",
+              "loader": "neoforge",
+              "mcVersion": "1.21.1",
+              "logFormat": 1
+            }
+          },
+          {
+            "offset": 1,
+            "epoch": 0,
+            "type": "NpcMoodChanged"
+          }
+        ],
+        "knowledge": {}
+      },
+      "forwardedOutput": {
+        "format": "worldforge-export",
+        "schemaVersion": "1.2.0",
+        "worldId": "0b6f3c2e-7d7a-4c55-9a51-2f7f1d7c9e10",
+        "epoch": 0,
+        "fromOffset": 0,
+        "categories": {
+          "core": true,
+          "npc": true,
+          "player_ref": true,
+          "position_exact": true,
+          "chat": true
+        },
+        "modVersion": "2.0.0-alpha.1",
+        "loader": "neoforge",
+        "mcVersion": "1.21.1",
+        "exportedAt": 1798822800000,
+        "snapshots": [],
+        "events": [
+          {
+            "offset": 0,
+            "epoch": 0,
+            "type": "WorldStarted",
+            "category": "core",
+            "causeIds": [],
+            "tick": 0,
+            "time": 1798822800000,
+            "payload": {
+              "worldId": "0b6f3c2e-7d7a-4c55-9a51-2f7f1d7c9e10",
+              "modVersion": "2.0.0-alpha.1",
+              "loader": "neoforge",
+              "mcVersion": "1.21.1",
+              "logFormat": 1
+            }
+          },
+          {
+            "offset": 1
+          }
+        ],
+        "knowledge": {}
+      },
+      "note": "N5: stored locally as opaque record; forwarded or re-exported form is {offset} only",
+      "scope": "contract"
+    },
+    {
+      "id": "V33",
+      "file": "valid/opaque-disabled-category.json",
+      "kind": "bundle",
+      "context": {
+        "receiverCategories": {
+          "core": true,
+          "npc": false,
+          "player_ref": true,
+          "position_exact": true,
+          "chat": true
+        }
+      },
+      "expect": "accept",
+      "expectedOutput": {
+        "format": "worldforge-export",
+        "schemaVersion": "1.2.0",
+        "worldId": "0b6f3c2e-7d7a-4c55-9a51-2f7f1d7c9e10",
+        "epoch": 0,
+        "fromOffset": 0,
+        "categories": {
+          "core": true,
+          "npc": true,
+          "player_ref": true,
+          "position_exact": true,
+          "chat": true
+        },
+        "modVersion": "2.0.0-alpha.1",
+        "loader": "neoforge",
+        "mcVersion": "1.21.1",
+        "exportedAt": 1798822800000,
+        "snapshots": [],
+        "events": [
+          {
+            "offset": 0,
+            "epoch": 0,
+            "type": "WorldStarted",
+            "category": "core",
+            "causeIds": [],
+            "tick": 0,
+            "time": 1798822800000,
+            "payload": {
+              "worldId": "0b6f3c2e-7d7a-4c55-9a51-2f7f1d7c9e10",
+              "modVersion": "2.0.0-alpha.1",
+              "loader": "neoforge",
+              "mcVersion": "1.21.1",
+              "logFormat": 1
+            }
+          },
+          {
+            "offset": 1
+          }
+        ],
+        "knowledge": {}
+      },
+      "scope": "contract",
+      "note": "F1 (ask-r6s4pn): unknown same-major type whose category (npc) is disabled at the receiver is stored as {offset} only"
+    },
+    {
+      "id": "I52",
+      "file": "invalid/non-ascii-key-fullwidth.json",
+      "kind": "event",
+      "context": {},
+      "expect": "reject",
+      "rejectReason": "non-ascii-key",
+      "scope": "contract",
+      "note": "ask-3cbc73: fullwidth P in ＰlayerId; homoglyph of playerId"
+    },
+    {
+      "id": "I53",
+      "file": "invalid/non-ascii-key-dotted-capital-i.json",
+      "kind": "event",
+      "context": {},
+      "expect": "reject",
+      "rejectReason": "non-ascii-key",
+      "scope": "contract",
+      "note": "ask-3cbc73: Turkish dotted capital I in PLAYİD"
+    },
+    {
+      "id": "I54",
+      "file": "invalid/non-ascii-key-dotless-i-nested-array.json",
+      "kind": "bundle",
+      "context": {},
+      "expect": "reject",
+      "rejectReason": "non-ascii-key",
+      "scope": "contract",
+      "note": "ask-3cbc73: Turkish dotless i in playerıd, nested inside an unknown object and array"
+    },
+    {
+      "id": "I55",
+      "file": "invalid/non-ascii-key-cyrillic-envelope.json",
+      "kind": "bundle",
+      "context": {},
+      "expect": "reject",
+      "rejectReason": "non-ascii-key",
+      "scope": "contract",
+      "note": "ask-3cbc73: Cyrillic a (U+0430) in аddress at envelope level"
+    },
+    {
+      "id": "I56",
+      "file": "invalid/bom-utf8-leading.json",
+      "kind": "bundle",
+      "context": {},
+      "expect": "reject",
+      "rejectReason": "bom",
+      "scope": "contract",
+      "note": "F3 (ask-r6s4pn): leading UTF-8 BOM rejected"
+    },
+    {
+      "id": "I57",
+      "file": "invalid/integer-lexical-offset-fraction.json",
+      "kind": "bundle",
+      "context": {},
+      "expect": "reject",
+      "rejectReason": "schema",
+      "scope": "contract",
+      "note": "F3 (ask-r6s4pn): offset written as 0.0"
+    },
+    {
+      "id": "I58",
+      "file": "invalid/integer-lexical-offset-exponent.json",
+      "kind": "bundle",
+      "context": {},
+      "expect": "reject",
+      "rejectReason": "schema",
+      "scope": "contract",
+      "note": "F3 (ask-r6s4pn): offset written as 0e0"
+    },
+    {
+      "id": "I59",
+      "file": "invalid/integer-lexical-offset-negative-zero-fraction.json",
+      "kind": "bundle",
+      "context": {},
+      "expect": "reject",
+      "rejectReason": "schema",
+      "scope": "contract",
+      "note": "F3 (ask-r6s4pn): offset written as -0.0"
+    },
+    {
+      "id": "I60",
+      "file": "invalid/integer-lexical-tick-exponent.json",
+      "kind": "bundle",
+      "context": {},
+      "expect": "reject",
+      "rejectReason": "schema",
+      "scope": "contract",
+      "note": "F3 (ask-r6s4pn): tick written as 1E2"
+    },
+    {
+      "id": "I61",
+      "file": "invalid/key-space.json",
+      "kind": "bundle",
+      "context": {},
+      "expect": "reject",
+      "rejectReason": "invalid-key-char",
+      "scope": "contract",
+      "note": "F5 (ask-r6s4pn): space in an unknown key"
+    },
+    {
+      "id": "I62",
+      "file": "invalid/key-control-char.json",
+      "kind": "bundle",
+      "context": {},
+      "expect": "reject",
+      "rejectReason": "invalid-key-char",
+      "scope": "contract",
+      "note": "F5 (ask-r6s4pn): NUL escape in an unknown key"
+    },
+    {
+      "id": "I63",
+      "file": "invalid/key-del.json",
+      "kind": "bundle",
+      "context": {},
+      "expect": "reject",
+      "rejectReason": "invalid-key-char",
+      "scope": "contract",
+      "note": "F5 (ask-r6s4pn): DEL (U+007F) in an unknown key"
+    },
+    {
+      "id": "I64",
+      "file": "invalid/lone-surrogate-value.json",
+      "kind": "event",
+      "context": {},
+      "expect": "reject",
+      "rejectReason": "lone-surrogate",
+      "scope": "contract",
+      "note": "F5 (ask-r6s4pn): lone high surrogate escape in chat text"
+    },
+    {
+      "id": "I65",
+      "file": "invalid/lone-surrogate-key.json",
+      "kind": "bundle",
+      "context": {},
+      "expect": "reject",
+      "rejectReason": "lone-surrogate",
+      "scope": "contract",
+      "note": "F5 (ask-r6s4pn): lone low surrogate escape in a key"
+    },
+    {
+      "id": "I66",
+      "file": "invalid/object-65-keys.json",
+      "kind": "bundle",
+      "context": {},
+      "expect": "reject",
+      "rejectReason": "too-many-keys",
+      "scope": "contract",
+      "note": "F5 (ask-r6s4pn): unknown object with 65 keys"
+    },
+    {
+      "id": "V34",
+      "file": "valid/object-64-keys-stripped.json",
+      "kind": "bundle",
+      "context": {},
+      "expect": "accept-stripped",
+      "scope": "contract",
+      "note": "F5 (ask-r6s4pn): unknown object with exactly 64 keys is accepted and stripped"
+    },
+    {
+      "id": "I67",
+      "file": "invalid/epoch-jump-across-placeholder.json",
+      "kind": "bundle",
+      "context": {},
+      "expect": "reject",
+      "rejectReason": "epoch-without-rollback",
+      "scope": "contract",
+      "note": "S-N1 (ask-vs47gd): envelope epoch 0, WorldStarted ep0, placeholder, WorldStopped ep5"
+    },
+    {
+      "id": "I68",
+      "file": "invalid/cause-id-string.json",
+      "kind": "event",
+      "context": {},
+      "expect": "reject",
+      "rejectReason": "schema",
+      "scope": "contract",
+      "note": "S-N2 (ask-vs47gd): causeIds element is the string \"1\""
+    },
+    {
+      "id": "I69",
+      "file": "invalid/schema-version-too-long.json",
+      "kind": "bundle",
+      "context": {},
+      "expect": "reject",
+      "rejectReason": "schema",
+      "scope": "contract",
+      "note": "S-N3 (ask-vs47gd): schemaVersion of 66 chars"
+    },
+    {
+      "id": "I70",
+      "file": "invalid/two-epoch-boundaries.json",
+      "kind": "bundle",
+      "context": {},
+      "expect": "reject",
+      "rejectReason": "multiple-epoch-boundaries",
+      "scope": "contract",
+      "note": "N7 (ask-vs47gd): two Rollback events in one batch"
+    },
+    {
+      "id": "V35",
+      "file": "valid/epoch-9999.json",
+      "kind": "bundle",
+      "context": {},
+      "expect": "accept",
+      "scope": "contract",
+      "note": "N8 (ask-vs47gd): epoch 9999 is the highest allowed epoch"
+    },
+    {
+      "id": "I71",
+      "file": "invalid/epoch-cap-envelope.json",
+      "kind": "bundle",
+      "context": {},
+      "expect": "reject",
+      "rejectReason": "epoch-cap",
+      "scope": "contract",
+      "note": "N8 (ask-vs47gd): envelope and event epoch 10000"
+    },
+    {
+      "id": "I72",
+      "file": "invalid/epoch-cap-event.json",
+      "kind": "bundle",
+      "context": {},
+      "expect": "reject",
+      "rejectReason": "epoch-cap",
+      "scope": "contract",
+      "note": "N8 (ask-vs47gd): event epoch 10000"
+    },
+    {
+      "id": "I73",
+      "file": "invalid/empty-key.json",
+      "kind": "bundle",
+      "context": {},
+      "expect": "reject",
+      "rejectReason": "invalid-key-char",
+      "scope": "contract",
+      "note": "G3 (ask-y64hbz): empty key \"\" in an event payload"
+    },
+    {
+      "id": "I74",
+      "file": "invalid/empty-key-nested.json",
+      "kind": "bundle",
+      "context": {},
+      "expect": "reject",
+      "rejectReason": "invalid-key-char",
+      "scope": "contract",
+      "note": "G3 (ask-y64hbz): nested empty key \"\" inside an unknown object in an array"
+    }
+  ]
+}

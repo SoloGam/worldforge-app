@@ -1,0 +1,10 @@
+{
+  "input": "hi steve",
+  "playerRef": false,
+  "onlinePlayers": [
+    {
+      "name": "Steve",
+      "pseudonym": "p_U3WzIJZYb8t4BB5jDa_jNkTx_CDpMat0ZiGoVl_wEYI"
+    }
+  ]
+}

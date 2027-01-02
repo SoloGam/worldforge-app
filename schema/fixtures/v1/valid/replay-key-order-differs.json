@@ -1,0 +1,20 @@
+{
+  "stored": {
+    "offset": 3,
+    "epoch": 0,
+    "type": "ChatMessage",
+    "category": "chat",
+    "causeIds": [],
+    "tick": 103,
+    "time": 1798822800003,
+    "payload": {
+      "player": "p_U3WzIJZYb8t4BB5jDa_jNkTx_CDpMat0ZiGoVl_wEYI",
+      "dimension": "minecraft:overworld",
+      "x": 12.5,
+      "y": 64.0,
+      "z": -3.25,
+      "text": "hello"
+    }
+  },
+  "incomingRaw": "{\n   \"payload\": {\n      \"player\": \"p_U3WzIJZYb8t4BB5jDa_jNkTx_CDpMat0ZiGoVl_wEYI\",\n      \"dimension\": \"minecraft:overworld\",\n      \"x\": 12.5,\n      \"y\": 64.0,\n      \"z\": -3.25,\n      \"text\": \"hello\"\n   },\n   \"time\": 1798822800003,\n   \"tick\": 103,\n   \"causeIds\": [],\n   \"category\": \"chat\",\n   \"type\": \"ChatMessage\",\n   \"epoch\": 0,\n   \"offset\": 3\n}"
+}

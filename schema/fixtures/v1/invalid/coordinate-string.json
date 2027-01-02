@@ -1,0 +1,16 @@
+{
+  "offset": 2,
+  "epoch": 0,
+  "type": "PlayerPositionSample",
+  "category": "position_exact",
+  "causeIds": [],
+  "tick": 102,
+  "time": 1798822800002,
+  "payload": {
+    "player": "p_U3WzIJZYb8t4BB5jDa_jNkTx_CDpMat0ZiGoVl_wEYI",
+    "dimension": "minecraft:overworld",
+    "x": "12.5",
+    "y": 64.0,
+    "z": -3.25
+  }
+}
